@@ -30,7 +30,9 @@ beyond plain Jekyll — don't add npm build steps, bundlers, or a JS framework.
   to any other branch builds a preview version only (its own
   `*.workers.dev` preview URL, publicly reachable but unlisted) — use a
   branch for testing, merge to `main` to go live. A failed build leaves the
-  previous version live.
+  previous version live. Preview builds run `npx wrangler preview`, which
+  requires the (empty) `"previews": {}` block in `wrangler.jsonc` — don't
+  remove it.
 - Repo-only files (`wrangler.jsonc`, `AGENTS.md`, `.claude`) are listed
   under `exclude:` in `_config.yml` so they don't get published. Add any new
   repo-only file there too. (`Gemfile*` is excluded by Jekyll by default.)

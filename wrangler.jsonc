@@ -12,5 +12,8 @@
     "directory": "_site",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  // Required by `npx wrangler preview` (the preview-branch command in
+  // Cloudflare Workers Builds). Empty = previews reuse the settings above.
+  "previews": {}
 }
