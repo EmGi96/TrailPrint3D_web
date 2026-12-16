@@ -5,9 +5,40 @@ Guidance for AI agents working in this repo.
 ## What this repo is
 
 The marketing/docs website for the **TrailPrint3D** Blender add-on. Static Jekyll
-site, deployed via GitHub Pages to `trailprint3d.com` (see `CNAME`). No build
-tooling beyond stock GitHub Pages Jekyll — don't add plugins, npm build steps,
-or bundlers that GitHub Pages' default Jekyll build won't process.
+site, deployed to `trailprint3d.com` via **Cloudflare Workers** (static assets),
+built by Cloudflare Workers Builds from the GitHub repo. No build tooling
+beyond plain Jekyll — don't add npm build steps, bundlers, or a JS framework.
+
+## Deployment (Cloudflare)
+
+- **`wrangler.jsonc`** is the deploy config: Worker name
+  `trailprint3d-website`, build command
+  `bundle install && bundle exec jekyll build`, and the `_site/` output
+  served as static assets (`not_found_handling: "404-page"` serves
+  `404.html`). There is no Worker script — it's assets only.
+- **`Gemfile` / `Gemfile.lock`** pin Jekyll 4.x. Cloudflare's build image
+  runs Ruby 3.4+, which no longer bundles `bigdecimal` (and others like
+  `csv`, `base64`, `logger`) — Liquid needs `bigdecimal`, so keep it in the
+  Gemfile. If you add a gem, run `bundle install` and make sure
+  `Gemfile.lock` still lists the `x86_64-linux` platform
+  (`bundle lock --add-platform x86_64-linux`), or the Cloudflare build
+  can't use it.
+- Jekyll plugins are allowed now (GitHub Pages' whitelist no longer
+  applies) as long as they're in the Gemfile, but prefer not adding any —
+  the site doesn't need them.
+- **Branches**: a push to `main` builds and deploys to the live site. A push
+  to any other branch builds a preview version only (its own
+  `*.workers.dev` preview URL, publicly reachable but unlisted) — use a
+  branch for testing, merge to `main` to go live. A failed build leaves the
+  previous version live.
+- Repo-only files (`wrangler.jsonc`, `AGENTS.md`, `.claude`) are listed
+  under `exclude:` in `_config.yml` so they don't get published. Add any new
+  repo-only file there too. (`Gemfile*` is excluded by Jekyll by default.)
+- Verify locally with `bundle exec jekyll build` (or `jekyll serve`) and
+  check `_site/` before pushing.
+- DNS for `trailprint3d.com` is on Cloudflare (registrar: Namecheap, with
+  nameservers pointing to Cloudflare). The custom domain is attached to the
+  Worker under its Domains settings — not via DNS records you edit by hand.
 
 The add-on's actual source code lives in a separate repo:
 `https://github.com/EmGi96/TrailPrint3D`. This repo only contains the website.
