@@ -21,6 +21,7 @@
     {% if page.page_styles == 'changelog' %}{% include styles-changelog.html %}{% endif %}
     {% if page.page_styles == 'download' %}{% include styles-download.html %}{% endif %}
     {% if page.page_styles == 'notfound' %}{% include styles-notfound.html %}{% endif %}
+    {% if page.page_styles == 'guide' %}{% include styles-guide.html %}{% endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -32,8 +33,9 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', { analytics_storage: 'denied' });
+      gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       if (localStorage.getItem('cookie_consent') === 'accepted') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-YMJ4P3S5R6';
@@ -46,7 +48,7 @@
 
     {% if page.nav_home %}
     <div class="release-banner">
-        <span>31.07.2026 - Version 3.2 released</span>
+        <a href="/changelog.html#v4-0-1"><span>21.11.2026 - Version 4.0.1 released</span></a>
         <a href="/changelog.html">View Changelog →</a>
     </div>
     {% endif %}
