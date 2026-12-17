@@ -63,6 +63,26 @@
         border-color: rgba(var(--premium-rgb),0.3);
         color: var(--premium);
     }
+    /* How-to: marks Blender add-on-only sections (header badge) and bullets (inline tag) */
+    .cl-version-badge.addon,
+    .ht-addon-tag {
+        background: rgba(232,125,13,0.1);
+        border-color: rgba(232,125,13,0.3);
+        color: #f0913a;
+    }
+    .ht-addon-tag {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(232,125,13,0.3);
+        font-size: 0.72em;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 2px 8px;
+        border-radius: 100px;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
     .cl-video-badge {
         background: rgba(239,68,68,0.1);
         border: 1px solid rgba(239,68,68,0.3);

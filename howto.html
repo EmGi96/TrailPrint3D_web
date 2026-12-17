@@ -1,9 +1,9 @@
 ---
 layout: default
 title: "How to Install & Use TrailPrint3D — Setup Guide"
-description: "Step-by-step guide to installing TrailPrint3D in Blender and turning GPX hiking and cycling tracks into 3D printable terrain maps."
+description: "Step-by-step guide to using TrailPrint3D, in the web app or as a Blender add-on, to turn GPX hiking and cycling tracks into 3D printable terrain maps."
 og_title: "How to Install & Use TrailPrint3D — Setup Guide"
-og_description: "Step-by-step guide to installing TrailPrint3D in Blender and turning GPX hiking and cycling tracks into 3D printable terrain maps."
+og_description: "Step-by-step guide to using TrailPrint3D, in the web app or as a Blender add-on, to turn GPX hiking and cycling tracks into 3D printable terrain maps."
 og_image: "https://trailprint3d.com/images/mainImage.webp"
 og_url: "https://trailprint3d.com/howto.html"
 canonical: "https://trailprint3d.com/howto.html"
@@ -19,12 +19,14 @@ page_styles: changelog
             <div class="cl-header" onclick="toggleBlock('ht-install')">
                 <div class="cl-left">
                     <span class="cl-video-badge">▶ VIDEO</span>
+                    <span class="cl-version-badge addon">ADD-ON</span>
                     <span class="cl-title">Installation</span>
                 </div>
                 <span class="cl-chevron">▼</span>
             </div>
             <div class="cl-body">
                 <ul>
+                    <li>Using the <a href="https://app.trailprint3d.com" target="_blank" rel="noopener">web app</a>? There's nothing to install, just open it in your browser and skip to <a href="#ht-generate">Basic Map Generation</a></li>
                     <li>Download Blender from <a href="https://www.blender.org/download/" target="_blank" rel="noopener">blender.org</a> (Version 5.1 or higher)</li>
                     <li>Download the latest version of the add-on from the <a href="download.html">download page</a>. Don't unzip it, Blender installs the <code>.zip</code> file directly</li>
                     <li>Open Blender and go to <strong>Edit → Preferences</strong></li>
@@ -79,26 +81,28 @@ page_styles: changelog
             </div>
             <div class="cl-body">
                 <ul>
-                    <li>Inside Blender, click the <strong>TrailPrint3D</strong> menu in the 3D Viewport's top bar</li>
+                    <li>Open the <strong>Map Generator</strong>. In the <a href="https://app.trailprint3d.com" target="_blank" rel="noopener">web app</a> it opens right away</li>
+                    <li><span class="ht-addon-tag">Add-on</span> Inside Blender, click the <strong>TrailPrint3D</strong> menu in the 3D Viewport's top bar</li>
                     <li style="list-style: none; padding: 10px 0;">
                         <img src="images/howto/GeneratorsLocation.webp" alt="TrailPrint3D menu in the 3D Viewport top bar listing all generators" width="800" height="298" loading="lazy" decoding="async" style="max-width: 100%; height: auto; border-radius: 8px; display: block;">
                     </li>
-                    <li>Select the <strong>Map Generator</strong> to get started. It opens as an interactive map in your browser</li>
-                    <li>On first use, click <strong>Select Export Folder</strong>. This is where your files get saved. Once it's set, the button turns into <strong>Send to Blender</strong></li>
+                    <li><span class="ht-addon-tag">Add-on</span> Select the <strong>Map Generator</strong> to get started. It opens as an interactive map in your browser</li>
+                    <li><span class="ht-addon-tag">Add-on</span> On first use, click <strong>Select Export Folder</strong>. This is where your files get saved. Once it's set, the button turns into <strong>Send to Blender</strong></li>
                     <li>Set the <strong>Size (mm)</strong> of the finished map and pick a shape (see <a href="#ht-shape">Map Shape &amp; Size</a>)</li>
                     <li><strong>With a trail</strong>: click <strong>Import GPX</strong> and select your <code>.gpx</code> file. The trail is drawn onto the map and the area snaps around it automatically</li>
                     <li><strong>Without a trail</strong>: search for a city or enter Lat/Lon to jump to a place, then click the <strong>pencil</strong> and drag on the map to draw your area</li>
                     <li>Drag a corner of the orange box to resize it, or the handle in the middle to move it</li>
                     <li>Switch to <strong>Draw from a center point</strong> to keep the middle of your shape fixed while resizing, so an imported trail stays centered</li>
                     <li>Use the layer button to switch the map background (e.g. <strong>Satellite</strong> or <strong>Topographic</strong>) to see your area better</li>
-                    <li>Set the <a href="#ht-resolution">Resolution</a> and pick your <a href="#ht-elements">Map Elements</a>, then click <strong>Send to Blender</strong></li>
-                    <li>Once done, your files will appear in the export folder, ready to open in your slicer</li>
+                    <li>Set the <a href="#ht-resolution">Resolution</a> and pick your <a href="#ht-elements">Map Elements</a>, then generate your map (in the add-on: <strong>Send to Blender</strong>)</li>
+                    <li>Once done, your print-ready files are ready to open in your slicer (in the add-on they appear in the export folder)</li>
                     <li>Your area and settings are saved, so reopening the generator brings you right back to where you left off</li>
                     <li>Stuck? Click <strong>Tutorials</strong> in the generator for interactive step-by-step guides</li>
-                    <li>The same menu also has the <a href="#ht-advanced">Jigsaw Puzzle Generator</a>, the <strong>Medal Holder</strong> and <strong>Backplate</strong> generators (experimental), and the Premium <a href="#ht-terrain">Multi Tile</a> and Sliding Puzzle generators</li>
+                    <li>Besides the Map Generator, there's the <a href="#ht-advanced">Jigsaw Puzzle Generator</a> and the Premium <a href="#ht-terrain">Multi Tile</a> and Sliding Puzzle generators</li>
+                    <li><span class="ht-addon-tag">Add-on</span> The TrailPrint3D menu also has the <strong>Medal Holder</strong> and <strong>Backplate</strong> generators (experimental)</li>
                     <li style="list-style: none; padding: 10px 0 0;">
                         <details class="faq-item">
-                            <summary>Prefer the sidebar panel instead?</summary>
+                            <summary><span class="ht-addon-tag">Add-on</span> Prefer the sidebar panel instead?</summary>
                             <ul>
                                 <li>Inside blender, the TrailPrint3D panel is located in the <strong>3D Viewport sidebar</strong></li>
                                 <li>Press <strong>N</strong> to toggle the sidebar open, then click the <strong>TrailPrint3D</strong> tab</li>
@@ -164,7 +168,7 @@ page_styles: changelog
                     <li><strong>INFO!</strong>: Resolution only affects the <strong>Terrain</strong> mesh. it has no effect on the detail of Elements like Forests or Water</li>
                     <li>Recommended range: <strong>6–8</strong> for a good balance between quality and generation time</li>
                     <li>Lower values (4–5) are useful for quick previews before committing to a final render</li>
-                    <li>A resolution of 7 can take longer to generate so be patient and do not close Blender while it runs</li>
+                    <li>A resolution of 7 can take longer to generate so be patient and do not close the generator (or Blender) while it runs</li>
                     <li>For most prints, a value of <strong>7</strong> is sufficient and generates in a reasonable time</li>
                 </ul>
             </div>
@@ -179,15 +183,16 @@ page_styles: changelog
             </div>
             <div class="cl-body">
                 <ul>
-                    <li>After generating a map, files are exported automatically to your export folder</li>
-                    <li>The generators use the <strong>Default Export Folder</strong> from the add-on preferences. Set it with <strong>Select Export Folder</strong> on first use; afterwards you can change or open it right below <strong>Send to Blender</strong></li>
-                    <li>If you make any manual changes or use post-processing features, you have to export manually in the Advanced → Export tab</li>
-                    <li>There are 3 different file export options available</li>
+                    <li>The web app exports <code>STL</code> and <code>.3mf</code>. The add-on also exports <code>.OBJ</code></li>
+                    <li><span class="ht-addon-tag">Add-on</span> After generating a map, files are exported automatically to your export folder</li>
+                    <li><span class="ht-addon-tag">Add-on</span> The generators use the <strong>Default Export Folder</strong> from the add-on preferences. Set it with <strong>Select Export Folder</strong> on first use; afterwards you can change or open it right below <strong>Send to Blender</strong></li>
+                    <li><span class="ht-addon-tag">Add-on</span> If you make any manual changes or use post-processing features, you have to export manually in the Advanced → Export tab</li>
+                    <li>The file formats:</li>
                     <li><code>STL</code>: Exports each object as a STL file. You have to color them manually in your slicer as STL files dont contain Color information</li>
-                    <li><code>.OBJ</code>: Exports each object as a .OBJ file. This format contains color information and is needed if you painted the elements onto the map</li>
-                    <li>It also comes with a .MTL file. dont separate these two files. the .MTL file holds the color data</li>
+                    <li><span class="ht-addon-tag">Add-on</span> <code>.OBJ</code>: Exports each object as a .OBJ file. This format contains color information and is needed if you painted the elements onto the map</li>
+                    <li><span class="ht-addon-tag">Add-on</span> It also comes with a .MTL file. dont separate these two files. the .MTL file holds the color data</li>
                     <li><code>.3mf</code> Exports all objects as a single .3mf file. It contains color data, relative position and it automatically grouped</li>
-                    <li>It requires the <a href="https://github.com/Clonephaze/3MF-Blender-Add-on---Maintained" target="_blank" rel="noopener">3mf Addon by Clonephaze</a>. You can install it directly from the Export tab and once installed it's the default export option</li>
+                    <li><span class="ht-addon-tag">Add-on</span> 3mf export in Blender requires the <a href="https://github.com/Clonephaze/3MF-Blender-Add-on---Maintained" target="_blank" rel="noopener">3mf Addon by Clonephaze</a>. You can install it directly from the Export tab and once installed it's the default export option</li>
                     <li><strong>3MF Print Profile</strong>: in the generator's <strong>Settings → Other</strong> tab, import a project <code>.3mf</code> saved in Bambu Studio, OrcaSlicer or PrusaSlicer. Your exported maps then open with your printer and filament already set up</li>
                 </ul>
             </div>
@@ -202,9 +207,9 @@ page_styles: changelog
             </div>
             <div class="cl-body">
                 <ul>
-                    <li>Import the exported file(s) from your export folder</li>
+                    <li>Import the exported file(s) into your slicer</li>
                     <li><strong>STL</strong>: Select all <code>STL</code> files together. The slicer will ask you if you want to view those files as a single object. Hit yes. otherwise they wont have the correct position to each other</li>
-                    <li><strong>.OBJ</strong>: Same as <code>STL</code>. additionally, a window will popup allowing you to assing filaments to the colors</li>
+                    <li><span class="ht-addon-tag">Add-on</span> <strong>.OBJ</strong>: Same as <code>STL</code>. additionally, a window will popup allowing you to assing filaments to the colors</li>
                     <li><strong>.3mf</strong>: Import the single <code>.3mf</code> file — colors and grouping are all preserved automatically. The groups are overlapping so rearrange them</li>
                     <li><strong>Info</strong>: Set the Wall-generator in your slicer to <strong>Arachne</strong> for better results when printing in multiple colors (less gaps between them)</li>
                 </ul>
@@ -276,7 +281,7 @@ page_styles: changelog
                     <li style="list-style: none; padding: 10px 0;">
                         <img src="images/howto/PathThicknessGif.webp" alt="Path Thickness setting demonstration" width="800" height="450" loading="lazy" decoding="async" style="max-width: 100%; height: auto; border-radius: 8px; display: block;">
                     </li>
-                    <li><strong>Path Scale</strong> <em>(sidebar only)</em> sets the scale of the path relative to the object size. In the Map Generator you set this directly by resizing the area around your trail</li>
+                    <li><span class="ht-addon-tag">Add-on</span> <strong>Path Scale</strong> <em>(sidebar only)</em> sets the scale of the path relative to the object size. In the Map Generator you set this directly by resizing the area around your trail</li>
                     <li style="list-style: none; padding: 10px 0;">
                         <img src="images/howto/PathScaleGif.webp" alt="Path Scale setting demonstration" width="800" height="450" loading="lazy" decoding="async" style="max-width: 100%; height: auto; border-radius: 8px; display: block;">
                     </li>
@@ -295,7 +300,8 @@ page_styles: changelog
             <div class="cl-body">
                 <ul>
                     <li>TrailPrint3D can pull elevation data from several sources, switchable in the generator's <strong>Settings → Other → Elevation Data</strong> (or <strong>Advanced → API</strong> in the sidebar): <strong>Mapterhorn</strong> (default, no setup required), <strong>Terrain-Tiles</strong>, <strong>OpenTopoData</strong>, <strong>Open-Elevation</strong>, and <strong>OpenTopography</strong></li>
-                    <li><strong>OpenTopography</strong> requires a free API key from <a href="https://portal.opentopography.org" target="_blank" rel="noopener">portal.opentopography.org</a> — without it, most datasets will fail to fetch. Set the key once in <strong>Edit → Preferences → Add-ons → TrailPrint3D → OpenTopography API Key</strong></li>
+                    <li><strong>OpenTopography</strong> requires a free API key from <a href="https://portal.opentopography.org" target="_blank" rel="noopener">portal.opentopography.org</a> — without it, most datasets will fail to fetch</li>
+                    <li><span class="ht-addon-tag">Add-on</span> Set the OpenTopography key once in <strong>Edit → Preferences → Add-ons → TrailPrint3D → OpenTopography API Key</strong></li>
                     <li>If using <strong>OpenTopoData</strong>, pick the <strong>Dataset</strong> that best matches your region for more accurate elevation</li>
                     <li>Elevation and map data both require an internet connection — if generation fails, check your connection or try a different data source</li>
                     <li>You can also use your own <strong>GeoTIFF</strong> elevation file (DEM) as the terrain source</li>
@@ -380,12 +386,12 @@ page_styles: changelog
             <div class="cl-body">
                 <ul>
                     <li>Contour lines trace elevation bands across the terrain, similar to a traditional topographic map</li>
-                    <li>Enable them in the Advanced Options -> Post-processing</li>
+                    <li><span class="ht-addon-tag">Add-on</span> Enable them in the Advanced Options → Post-processing</li>
                     <li><strong>Contour Line Thickness</strong>: Controls the thickness of the line in mm</li>
                     <li><strong>Distance</strong>: Distance between two lines, in real-world meters</li>
                     <li><strong>Offset</strong>: Starting height of the lines, in real-world meters</li>
                     <li><strong>Use Real-World Meters</strong>: Toggle between real-world meter inputs and local model mm values</li>
-                    <li>Select your map and then click on "Add Contour Lines". After that manually export the Contour line object</li>
+                    <li><span class="ht-addon-tag">Add-on</span> Select your map and then click on "Add Contour Lines". After that manually export the Contour line object</li>
                 </ul>
             </div>
         </div>
@@ -399,7 +405,7 @@ page_styles: changelog
             </div>
             <div class="cl-body">
                 <ul>
-                    <li>All of these are found in <strong>Advanced → Post-processing</strong> and must be exported manually afterward. they're not part of the automatic export</li>
+                    <li><span class="ht-addon-tag">Add-on</span> All of these are found in <strong>Advanced → Post-processing</strong> and must be exported manually afterward. they're not part of the automatic export</li>
                     <li><strong>Color by Height</strong>: colors the terrain in stacked height bands, useful for multi-color prints. Works with Single Extruder Mode and textured maps</li>
                     <li><strong>Magnet Holes</strong>: drills holes sized for your own magnets (set <strong>Height</strong> and <strong>Diameter</strong>), handy for multi-tile maps or removable pieces</li>
                     <li><strong>Dovetail Cutouts</strong>: adds interlocking dovetail joints along tile edges, useful when printing a map across multiple tiles</li>
@@ -418,7 +424,7 @@ page_styles: changelog
             <div class="cl-body">
                 <ul>
                     <li><strong>Place Pin</strong> adds a small pin marker at a specific GPS coordinate on your map</li>
-                    <li>Found in <strong>Advanced → Pin</strong></li>
+                    <li><span class="ht-addon-tag">Add-on</span> Found in <strong>Advanced → Pin</strong></li>
                     <li><strong>Premium</strong>: <strong>Pin on City</strong> lets you drop a pin by typing a city name instead of coordinates</li>
                 </ul>
             </div>
@@ -435,8 +441,8 @@ page_styles: changelog
                 <ul>
                     <li>Import a custom <strong>SVG</strong> outline (e.g. a logo or icon) directly onto your map as a 3D object</li>
                     <li>Place custom <strong>3D Text</strong> anywhere on the map. for example a title, date, or distance</li>
-                    <li>Found in <strong>Advanced → Post-processing → SVG / Text Import</strong></li>
-                    <li>Click the <strong>?</strong> icon next to the section for a short video walkthrough</li>
+                    <li><span class="ht-addon-tag">Add-on</span> Found in <strong>Advanced → Post-processing → SVG / Text Import</strong></li>
+                    <li><span class="ht-addon-tag">Add-on</span> Click the <strong>?</strong> icon next to the section for a short video walkthrough</li>
                 </ul>
             </div>
         </div>
@@ -451,7 +457,7 @@ page_styles: changelog
             <div class="cl-body">
                 <ul>
                     <li>Save your current settings as a named preset so you can reuse them for future maps</li>
-                    <li>Found in <strong>Advanced → Presets</strong></li>
+                    <li><span class="ht-addon-tag">Add-on</span> Found in <strong>Advanced → Presets</strong></li>
                     <li>Load, save, or delete presets from the dropdown</li>
                 </ul>
             </div>
@@ -469,7 +475,7 @@ page_styles: changelog
                 <ul>
                     <li>Import a 2D grayscale image and use it directly as a heightmap for the terrain</li>
                     <li>Useful for custom or fictional terrain that isn't tied to real-world GPS data</li>
-                    <li>Found in <strong>Advanced → Post-processing → Import 2D Heightmap</strong></li>
+                    <li><span class="ht-addon-tag">Add-on</span> Found in <strong>Advanced → Post-processing → Import 2D Heightmap</strong></li>
                 </ul>
             </div>
         </div>
@@ -505,15 +511,15 @@ page_styles: changelog
             </div>
             <div class="cl-body">
                 <ul>
-                    <li>Open <strong>TrailPrint3D → Multi Tile Generator</strong> to split a large area into several tiles that fit together</li>
-                    <li>Draw your area, set the <strong>Size</strong>, the number of segments and the spacing, then click <strong>Send to Blender</strong></li>
+                    <li>Open the <strong>Multi Tile Generator</strong> (in the add-on: <strong>TrailPrint3D → Multi Tile Generator</strong>) to split a large area into several tiles that fit together</li>
+                    <li>Draw your area, set the <strong>Size</strong>, the number of segments and the spacing, then generate (in the add-on: <strong>Send to Blender</strong>)</li>
                     <li style="list-style: none; padding: 10px 0;">
                         <img src="images/howto/PR_Multitile.webp" alt="Multi tile map example" width="800" height="450" loading="lazy" decoding="async" style="max-width: 100%; height: auto; border-radius: 8px; display: block;">
                     </li>
                     <li>Import a <strong>GeoJSON</strong> boundary to create multi tile maps in custom shapes, e.g. a whole country</li>
                     <li>GPX trails can be imported here as well</li>
-                    <li>In the sidebar, <strong>Terrain</strong> mode (mode toggle at the top of the <strong>Create</strong> panel) still offers <strong>Center + Radius</strong>, <strong>2 Corner Points</strong> and <strong>From Blank</strong> (create an empty tile, then <strong>Extend Selected Tile</strong> to grow it)</li>
-                    <li>Use <strong>Merge with Map</strong> to combine a GPX trail into an existing custom map, or <strong>Generate Just Trail</strong> to add only the path</li>
+                    <li><span class="ht-addon-tag">Add-on</span> In the sidebar, <strong>Terrain</strong> mode (mode toggle at the top of the <strong>Create</strong> panel) still offers <strong>Center + Radius</strong>, <strong>2 Corner Points</strong> and <strong>From Blank</strong> (create an empty tile, then <strong>Extend Selected Tile</strong> to grow it)</li>
+                    <li><span class="ht-addon-tag">Add-on</span> Use <strong>Merge with Map</strong> to combine a GPX trail into an existing custom map, or <strong>Generate Just Trail</strong> to add only the path</li>
                     <li>Great for building city, region, or country-scale maps piece by piece</li>
                 </ul>
             </div>
@@ -531,14 +537,14 @@ page_styles: changelog
                 <ul>
                     <li>Create jigsaw puzzles of any location</li>
                     <li><strong>New:</strong> follow the full <a href="jigsaw-puzzle.html">step-by-step Jigsaw Puzzle tutorial</a> with screenshots</li>
-                    <li>Open <strong>TrailPrint3D → Jigsaw Puzzle Generator</strong></li>
+                    <li>Open the <strong>Jigsaw Puzzle Generator</strong> (in the add-on: <strong>TrailPrint3D → Jigsaw Puzzle Generator</strong>)</li>
                     <li>Click the pencil and draw your area, then set the <strong>Size</strong> of the whole puzzle and the <strong>Grid</strong> (columns × rows)</li>
                     <li style="list-style: none; padding: 10px 0;">
                         <img src="images/howto/PR_Jigzaw.webp" alt="Jigsaw puzzle map example" width="800" height="450" loading="lazy" decoding="async" style="max-width: 100%; height: auto; border-radius: 8px; display: block;">
                     </li>
                     <li>Turn on elements to color the puzzle (Buildings and Roads are supported too)</li>
                     <li>Tick <strong>Generate Holder</strong> to also get a tray for the finished puzzle. Its frame, corners and text are in <strong>Settings → Puzzle</strong></li>
-                    <li>Click <strong>Send to Blender</strong> to generate the pieces</li>
+                    <li>Generate the pieces (in the add-on: <strong>Send to Blender</strong>)</li>
                     <li>Click <strong>Tutorials</strong> in the generator for a step-by-step guide to a 4 × 4 puzzle</li>
                     <li><strong>Premium</strong>: <strong>Hexagonal</strong> and <strong>Concentric-Ring</strong> piece shapes</li>
                     <li><strong>Premium</strong>: <strong>Sliding Puzzle Generator</strong> turns your area into a sliding tile puzzle, with text and Terrain-on-Frame options</li>

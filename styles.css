@@ -406,8 +406,8 @@ nav {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 40px;
-    padding: 110px 40px 80px;
+    gap: 28px;
+    padding: 96px 40px 32px;
     max-width: 1400px;
     margin: 0 auto;
 }
@@ -416,12 +416,101 @@ nav {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 48px;
+    gap: 40px;
     width: 100%;
 }
 
 .hero-content,
-.hero-side { flex: 1; max-width: 380px; }
+.hero-side { flex: 1; max-width: 400px; }
+
+.hero-intro { text-align: center; }
+.hero .hero-intro h1 {
+    font-size: clamp(2em, 2.9vw, 2.7em);
+    margin-bottom: 10px;
+}
+.hero-intro-sub {
+    font-size: 1.05em;
+    color: var(--text-dim);
+}
+.hero-intro-sub strong { color: var(--text); }
+
+/* Web app / add-on columns: framed as two separate products.
+   Equal height, content top-aligned, buttons pinned to the bottom so both line up. */
+.hero-option {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 26px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+.hero-option .hero-sub {
+    font-size: 0.98em;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+.hero-option .hero-points {
+    gap: 6px;
+    font-size: 0.98em;
+}
+.hero-option-tag {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: var(--green-soft);
+    border: 1px solid rgba(34,197,94,0.25);
+    color: var(--green);
+    font-size: 0.72em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+.hero-option-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.hero-option-tag-new {
+    background: var(--green);
+    border-color: var(--green);
+    color: #05140a;
+}
+.hero-option .hero-side-title {
+    font-size: clamp(1.5em, 2vw, 1.85em);
+    margin-bottom: 10px;
+}
+.hero-option .hero-badges {
+    justify-content: flex-start;
+    gap: 6px;
+    margin-top: 18px;
+}
+.hero-option .hero-badge {
+    gap: 6px;
+    padding: 4px 10px;
+    font-size: 0.66em;
+    letter-spacing: 0.05em;
+}
+.hero-option-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.hero-examples-link {
+    position: relative;
+    z-index: 1;
+    color: var(--text-dim);
+    font-size: 0.9em;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.hero-examples-link:hover { color: var(--green); }
 
 .hero-badges {
     display: flex;
@@ -616,7 +705,8 @@ nav {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 500px;
+    /* shrink with short viewports so the whole hero fits on screen */
+    max-width: min(500px, calc((100vh - 340px) * 500 / 420));
     aspect-ratio: 500 / 420;
     background: var(--surface);
     border-radius: 20px;
@@ -677,7 +767,7 @@ nav {
     display: flex;
     gap: 6px;
     width: 100%;
-    max-width: 500px;
+    max-width: min(500px, calc((100vh - 340px) * 500 / 420));
 }
 
 .hero-carousel-seg {
@@ -1181,7 +1271,10 @@ nav {
     .hero-sub { margin-left: auto; margin-right: auto; }
     .hero-cols { flex-direction: column; }
     .hero-visual { display: none; }
-    .hero-content, .hero-side { max-width: 540px; }
+    .hero-content, .hero-side { max-width: 540px; width: 100%; }
+    .hero-option { align-items: center; }
+    .hero-option .hero-badges,
+    .hero-option-actions { justify-content: center; }
 
     .section-wrap { padding: 88px 24px; }
     .steps-row { grid-template-columns: 1fr; gap: 8px; }
@@ -1197,6 +1290,7 @@ nav {
 @media (max-width: 560px) {
     .features-grid { grid-template-columns: 1fr; }
     .hero-badge { font-size: 0.7em; }
+    .hero-option { padding: 22px 18px 24px; }
 }
 
 /* ── Cookie Banner ───────────────────────────── */
