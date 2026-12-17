@@ -1,9 +1,9 @@
 ---
 layout: default
 title: "GPX to STL & 3MF Converter — Turn GPX Tracks into 3D Printable Files"
-description: "Convert a GPX file to STL or 3MF for 3D printing. TrailPrint3D is a free Blender add-on that turns any GPX track into a real-elevation terrain model, ready to export and print."
+description: "Convert a GPX file to STL or 3MF for 3D printing. The free TrailPrint3D web app turns any GPX track into a real-elevation terrain model right in your browser, ready to export and print."
 og_title: "GPX to STL & 3MF Converter — Turn GPX Tracks into 3D Printable Files"
-og_description: "Convert a GPX file to STL or 3MF for 3D printing. TrailPrint3D is a free Blender add-on that turns any GPX track into a real-elevation terrain model, ready to export and print."
+og_description: "Convert a GPX file to STL or 3MF for 3D printing. The free TrailPrint3D web app turns any GPX track into a real-elevation terrain model right in your browser, ready to export and print."
 og_image: "https://trailprint3d.com/images/mainImage.webp"
 og_url: "https://trailprint3d.com/gpx-to-stl.html"
 canonical: "https://trailprint3d.com/gpx-to-stl.html"
@@ -14,57 +14,57 @@ page_styles: guide
         <h1>GPX to STL &amp; 3MF Converter</h1>
         <p class="guide-intro">Turn a GPX hiking, running, or cycling track into a real, 3D-printable terrain model — not just the flat line of your route, but the actual mountains, valleys, and elevation it crosses.</p>
 
-        <img src="/images/mainImage.webp" alt="3D printed terrain map of a hiking trail generated with TrailPrint3D in Blender" width="1000" height="750" loading="lazy" style="width:100%;height:auto;border-radius:16px;margin-bottom:36px;">
+        <img src="/images/mainImage.webp" alt="3D printed terrain map of a hiking trail generated with TrailPrint3D" width="1000" height="750" loading="lazy" style="width:100%;height:auto;border-radius:16px;margin-bottom:36px;">
 
         <div class="guide-answer">
-            <p><strong>Quick answer:</strong> TrailPrint3D is a free Blender add-on that converts a GPX file into a fully colored 3D terrain model built from real elevation data, then exports it as an <strong>STL</strong> or <strong>3MF</strong> file ready for any slicer. <a href="/download.html">Download TrailPrint3D for free</a> — no account, no upload, no watermark.</p>
+            <p><strong>Quick answer:</strong> Open the free <a href="https://app.trailprint3d.com" target="_blank" rel="noopener">TrailPrint3D web app</a>, import your GPX file and generate your map. It builds a fully colored 3D terrain model from real elevation data and exports it as an <strong>STL</strong> or <strong>3MF</strong> file ready for any slicer — straight from your browser, nothing to install.</p>
         </div>
 
         <h2>STL vs. 3MF — which one should you export?</h2>
         <p><strong>STL</strong> is the simplest, most universal 3D printing format: a single mesh with no color or material info. It works in every slicer ever made, which makes it the safest choice if you just want one solid-color terrain print.</p>
         <p><strong>3MF</strong> is the modern alternative — it can hold several objects, colors, and materials in a single file. If your map has separate color regions (water, forest, buildings) or a multi-color trail, 3MF lets your slicer (Bambu Studio, PrusaSlicer/OrcaSlicer) keep those parts separate automatically instead of you re-assembling loose STL files by hand.</p>
-        <p>TrailPrint3D exports both: STL and OBJ natively, and 3MF through the free <a href="https://github.com/Clonephaze/3MF-Blender-Add-on---Maintained" target="_blank" rel="noopener">3mf Blender add-on by Clonephaze</a> (free, and installable with one click from inside the TrailPrint3D add-on).</p>
+        <p>The web app exports both STL and 3MF directly.</p>
 
         <h2>How to convert a GPX file to STL or 3MF</h2>
         <ol class="guide-steps">
-            <li><strong>Install Blender.</strong> Blender is free and open-source — get it from <a href="https://www.blender.org/download/" target="_blank" rel="noopener">blender.org</a> (version 5.1 or higher).</li>
-            <li><strong>Install the TrailPrint3D add-on.</strong> Grab it free from <a href="/download.html">the download page</a> or from <a href="https://github.com/EmGi96/TrailPrint3D" target="_blank" rel="noopener">GitHub</a>. New to Blender? Follow the <a href="/howto.html#ht-install">installation steps with screenshots</a>.</li>
-            <li><strong>Open the Map Generator.</strong> It launches as an interactive map in your browser — click <strong>Import GPX</strong> and select your file. Your trail draws onto the map and the area snaps around it automatically.</li>
-            <li><strong>Pick a shape and size.</strong> Rectangle, square, circle, octagon, or your own imported SVG outline, then adjust the area to taste.</li>
-            <li><strong>Send to Blender.</strong> One click generates the terrain tile — real elevation data for the area, built into a 3D mesh following your actual route, with coloring already applied.</li>
-            <li><strong>Export.</strong> Export directly as STL or OBJ, or use the <a href="https://clonecore.net" target="_blank" rel="noopener">Clonephaze</a> add-on to export a multi-color 3MF ready for your slicer.</li>
+            <li><strong>Open the web app.</strong> Go to <a href="https://app.trailprint3d.com" target="_blank" rel="noopener">app.trailprint3d.com</a> in any modern browser. The Map Generator opens right away.</li>
+            <li><strong>Import your GPX file.</strong> Click <strong>Import GPX</strong> and select your file. Your trail draws onto the map and the area snaps around it automatically.</li>
+            <li><strong>Pick a shape and size.</strong> Rectangle, square, circle, hexagon, octagon, or your own SVG or GeoJSON outline, then set the <strong>Size (mm)</strong> and adjust the area to taste.</li>
+            <li><strong>Generate your map.</strong> The app fetches real elevation data for the area and builds a 3D terrain mesh following your actual route, with coloring already applied.</li>
+            <li><strong>Export.</strong> Download it as STL, or as a multi-color 3MF ready for your slicer.</li>
         </ol>
+        <p>Stuck? Click <strong>Tutorials</strong> in the generator for interactive step-by-step guides, or see the <a href="/howto.html#ht-generate">How To</a> page for every setting.</p>
 
-        <h2>Why a Blender add-on?</h2>
-        <p>TrailPrint3D runs entirely on your own computer, inside Blender. That brings a few things you won't give up once you're used to them:</p>
+        <h2>Web app or Blender add-on?</h2>
+        <p>TrailPrint3D comes in two forms, both free. The <strong>web app</strong> is the quickest way to your first map: nothing to install, no account, a simple guided workflow. The <strong>Blender add-on</strong> runs on your own computer inside <a href="https://www.blender.org/download/" target="_blank" rel="noopener">Blender</a> (free, version 5.1 or higher) and is the choice if you want more:</p>
         <ul>
-            <li><strong>No tracking.</strong> Your GPX files never leave your machine — where you hike, ride, or run stays your business.</li>
-            <li><strong>No account.</strong> Install it and start generating. No sign-up, no login, no email address.</li>
-            <li><strong>No limits.</strong> No daily quotas, no credits, no queue. Generate as many maps as you like, as large as your hardware can handle.</li>
-            <li><strong>Can't be shut down.</strong> Once it's installed, it's yours. No server that can go offline, no service that can disappear or change its terms.</li>
-            <li><strong>Open source.</strong> The code is public on <a href="https://github.com/EmGi96/TrailPrint3D" target="_blank" rel="noopener">GitHub</a> — anyone can read it, learn from it, or improve it.</li>
+            <li><strong>More power for complex maps.</strong> Every feature and setting the generator has, for very complex maps that go beyond a quick print.</li>
             <li><strong>Full control.</strong> Every model is a regular Blender scene. Tweak the terrain, colors, text, and shape, or edit the mesh by hand before you export.</li>
+            <li><strong>More formats.</strong> STL and OBJ natively, and 3MF through the free <a href="https://github.com/Clonephaze/3MF-Blender-Add-on---Maintained" target="_blank" rel="noopener">3mf Blender add-on by Clonephaze</a> (installable with one click from inside TrailPrint3D).</li>
+            <li><strong>Runs locally.</strong> No tracking — your GPX files never leave your machine. No limits beyond what your hardware can handle.</li>
+            <li><strong>Open source.</strong> The code is public on <a href="https://github.com/EmGi96/TrailPrint3D" target="_blank" rel="noopener">GitHub</a> — anyone can read it, learn from it, or improve it.</li>
         </ul>
+        <p>The add-on uses the same Map Generator as the web app: grab it from <a href="/download.html">the download page</a>, follow the <a href="/howto.html#ht-install">installation steps with screenshots</a>, then open <strong>TrailPrint3D → Map Generator</strong> in Blender, import your GPX and click <strong>Send to Blender</strong>.</p>
 
         <div class="guide-cta">
             <p>Ready to turn your own GPX track into a 3D print?</p>
-            <a href="/download.html" class="btn-primary">⬇ Download TrailPrint3D</a>
-            <a href="/howto.html" class="btn-secondary">How To</a>
+            <a href="https://app.trailprint3d.com" target="_blank" rel="noopener" class="btn-primary">▶ Launch App</a>
+            <a href="/download.html" class="btn-secondary">⬇ Blender Add-on</a>
         </div>
 
         <h2>FAQ</h2>
         <div class="faq-list guide-faq">
             <details class="faq-item">
                 <summary>Is there a free way to convert GPX to STL?</summary>
-                <p>Yes. TrailPrint3D's core add-on is completely free and exports STL (and OBJ) directly — no account, no file uploads, no watermark. It runs locally inside Blender.</p>
+                <p>Yes. The <a href="https://app.trailprint3d.com" target="_blank" rel="noopener">TrailPrint3D web app</a> is free and exports STL and 3MF directly in your browser, with no account and no watermark. The core Blender add-on is free too.</p>
             </details>
             <details class="faq-item">
                 <summary>Can I convert a GPX file directly to 3MF?</summary>
-                <p>Yes, via the free <a href="https://github.com/Clonephaze/3MF-Blender-Add-on---Maintained" target="_blank" rel="noopener">3mf Blender add-on by Clonephaze</a>, which TrailPrint3D integrates with for multi-color/multi-object 3MF export.</p>
+                <p>Yes. The web app exports 3MF directly. In the Blender add-on, 3MF export works through the free <a href="https://github.com/Clonephaze/3MF-Blender-Add-on---Maintained" target="_blank" rel="noopener">3mf Blender add-on by Clonephaze</a>, which TrailPrint3D integrates with for multi-color/multi-object 3MF export.</p>
             </details>
             <details class="faq-item">
-                <summary>Do I need Blender experience to do this?</summary>
-                <p>No. TrailPrint3D handles the terrain generation and export for you through its own browser-based Map Generator — you don't need prior Blender modeling skills, just the free software installed.</p>
+                <summary>Do I need Blender to do this?</summary>
+                <p>No. The web app runs entirely in your browser. You only need Blender if you choose the add-on for its extra features — and even then you don't need prior Blender modeling skills, since the Map Generator handles terrain generation and export for you.</p>
             </details>
             <details class="faq-item">
                 <summary>Will the STL include real elevation, or just a flat extruded line?</summary>
