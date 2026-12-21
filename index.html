@@ -83,6 +83,7 @@ nav_home: true
                 </a>
             </div>
             <p class="hero-dl-count" id="hero-dl-count"></p>
+            <p class="hero-dl-count" id="hero-maps-count"></p>
         </div>
     </section>
 
@@ -452,6 +453,43 @@ nav_home: true
             }, { passive: true });
             window.addEventListener('resize', update);
             update();
+        })();
+    </script>
+
+    <!-- ── Maps generated in the web app ─────────── -->
+    <script>
+        (function() {
+            var el = document.getElementById('hero-maps-count');
+            if (!el) return;
+
+            // One rounded total served by the web app (app.trailprint3d.com),
+            // updated there once an hour. Cached here for an hour as well.
+            var CACHE_KEY = 'tp3d_maps_generated';
+            var CACHE_TTL = 60 * 60 * 1000; // 1 hour
+
+            function render(count) {
+                if (!(count > 0)) return;
+                el.textContent = '🗺 ' + count.toLocaleString() + '+ maps generated with the web app';
+            }
+
+            var cached = null;
+            try { cached = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch (e) {}
+            if (cached && (Date.now() - cached.time) < CACHE_TTL) {
+                render(cached.count);
+                return;
+            }
+
+            fetch('https://app.trailprint3d.com/api/maps-count')
+                .then(function(res) { if (!res.ok) throw new Error('bad response'); return res.json(); })
+                .then(function(data) {
+                    var count = Math.floor(Number(data && data.maps));
+                    if (!isFinite(count) || count < 0) throw new Error('bad value');
+                    render(count);
+                    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ count: count, time: Date.now() })); } catch (e) {}
+                })
+                .catch(function() {
+                    if (cached) render(cached.count);
+                });
         })();
     </script>
 

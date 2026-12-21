@@ -339,6 +339,7 @@ nav {
     color: var(--text-muted);
 }
 .hero-dl-count:empty { display: none; }
+.hero-dl-count + .hero-dl-count { margin-top: 4px; }
 
 .btn-outline {
     display: inline-flex;
