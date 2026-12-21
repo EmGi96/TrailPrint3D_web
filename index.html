@@ -1,9 +1,9 @@
 ---
 layout: default
 title: "TrailPrint3D — GPX to STL: Turn GPX Tracks into 3D Printable Terrain Maps"
-description: "Convert your GPX hiking and cycling tracks to STL or 3MF 3D printable terrain maps. TrailPrint3D is a free Blender add-on — available on MakerWorld and Printables."
+description: "Convert your GPX hiking and cycling tracks to STL or 3MF 3D printable terrain maps. Use TrailPrint3D for free in your browser, or as a Blender add-on available on MakerWorld and Printables."
 og_title: "TrailPrint3D — GPX to STL: Turn GPX Tracks into 3D Printable Terrain Maps"
-og_description: "Convert your GPX hiking and cycling tracks to STL or 3MF 3D printable terrain maps. TrailPrint3D is a free Blender add-on — available on MakerWorld and Printables."
+og_description: "Convert your GPX hiking and cycling tracks to STL or 3MF 3D printable terrain maps. Use TrailPrint3D for free in your browser, or as a Blender add-on available on MakerWorld and Printables."
 og_image: "https://trailprint3d.com/images/mainImage.webp"
 og_url: "https://trailprint3d.com/"
 canonical: "https://trailprint3d.com/"
@@ -13,40 +13,37 @@ nav_home: true
 
     <!-- ── Hero ────────────────────────────────────────── -->
     <section class="hero">
-        <div class="hero-badges">
-            <a href="https://github.com/EmGi96/TrailPrint3D" target="_blank" class="hero-badge hero-badge-platform hero-badge-blender">
-                <img src="images/logo-github.png" alt="GitHub" width="13" height="13" style="border-radius:2px;">
-                GitHub
-                <span class="hero-badge-count" id="gh-dl-count"></span>
-            </a>
-            <a href="https://makerworld.com/de/models/1264871-hiking-and-cycling-map-generator-trailprint3d#profileId-1291737" target="_blank" class="hero-badge hero-badge-platform">
-                <img src="images/logo-makerworld.png" alt="MakerWorld" width="13" height="13" style="border-radius:2px;">
-                MakerWorld
-                <span class="hero-badge-count" title="8,000+ total downloads"><svg class="hero-badge-count-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>8,000+</span>
-            </a>
-            <a href="https://www.printables.com/model/1242540-trail-map-generator-trailprint3d-blender-addon" target="_blank" class="hero-badge hero-badge-platform hero-badge-printables">
-                <img src="images/logo-printables.webp" alt="Printables" width="13" height="13" style="border-radius:2px;">
-                Printables
-                <span class="hero-badge-count" title="3,700+ total downloads"><svg class="hero-badge-count-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>3,700+</span>
-            </a>
+        <div class="hero-intro">
+            <h1>Turn GPX Tracks &amp; Places Into <em>3D Printed Maps</em></h1>
+            <p class="hero-intro-sub">Two separate tools, both <strong>free</strong>, one goal: pick the one that fits you</p>
         </div>
 
         <div class="hero-cols">
-            <div class="hero-content">
-                <h1>Convert Your GPX Files Into <em>3D Printed Maps</em></h1>
+            <div class="hero-content hero-option">
+                <div class="hero-option-tags">
+                    <span class="hero-option-tag">Web App</span>
+                    <span class="hero-option-tag hero-option-tag-new">New</span>
+                </div>
+                <h2 class="hero-side-title">Straight From Your <em>Browser</em></h2>
                 <p class="hero-sub">
-                    Free Addon for the open-source modeling software <strong>Blender</strong>
+                    The quickest way to your first map. Open it, pick a track or area, export
                 </p>
                 <ul class="hero-points">
-                    <li>No Accounts</li>
-                    <li>No Tracking</li>
-                    <li><strong>Full Control</strong></li>
+                    <li><strong>Nothing to Install</strong></li>
+                    <li>Start in Seconds</li>
+                    <li>Simple, Guided Workflow</li>
                 </ul>
+                <div class="hero-option-actions">
+                    <a href="https://app.trailprint3d.com" target="_blank" rel="noopener" class="btn-primary">
+                        ▶ Launch App
+                    </a>
+                </div>
+                <p class="hero-dl-count" id="hero-maps-count"></p>
             </div>
 
             <div class="hero-visual">
                 <div class="hero-img" id="hero-carousel">
-                    <img class="hero-carousel-slide is-active" fetchpriority="high" src="images/mainImage.webp" alt="3D printed terrain map of a hiking trail generated with TrailPrint3D in Blender">
+                    <img class="hero-carousel-slide is-active" fetchpriority="high" src="images/mainImage.webp" alt="3D printed terrain map of a hiking trail generated with TrailPrint3D">
                     <img class="hero-carousel-slide" decoding="async" src="images/examples/Hex-Puzzle Map.webp" alt="Hex Puzzle Map printed with TrailPrint3D">
                     <img class="hero-carousel-slide" decoding="async" src="images/examples/MapShell.webp" alt="Map Shell printed with TrailPrint3D">
                     <img class="hero-carousel-slide" decoding="async" src="images/examples/example_003.webp" alt="Single-color mode map printed with TrailPrint3D">
@@ -55,35 +52,46 @@ nav_home: true
                     <img class="hero-carousel-slide" decoding="async" src="images/examples/Citymap_02.webp" alt="City map printed with TrailPrint3D">
                 </div>
                 <div class="hero-carousel-nav" id="hero-carousel-nav"></div>
+                <a href="examples.html" class="hero-examples-link">See Examples →</a>
             </div>
 
-            <div class="hero-side">
-                <h2 class="hero-side-title">Or Map <em>Any Place</em> on Earth</h2>
+            <div class="hero-side hero-option">
+                <span class="hero-option-tag">Blender Add-on</span>
+                <h2 class="hero-side-title">Full Control in <em>Blender</em></h2>
                 <p class="hero-sub">
-                    No GPX file needed. Pick your hometown, a mountain range, an island, or a whole country
+                    Free add-on for the open-source 3D software Blender, more powerful for very complex maps
                 </p>
                 <ul class="hero-points">
-                    <li><strong>Real Elevation Data</strong></li>
-                    <li>Buildings, Roads &amp; Water</li>
-                    <li>Ready for Multi-Color Printing</li>
+                    <li><strong>All Features &amp; Settings</strong></li>
+                    <li>Built for Complex Maps</li>
+                    <li>No Accounts, No Tracking</li>
                 </ul>
+                <div class="hero-badges">
+                    <a href="https://github.com/EmGi96/TrailPrint3D" target="_blank" class="hero-badge hero-badge-platform hero-badge-blender">
+                        <img src="images/logo-github.png" alt="GitHub" width="13" height="13" style="border-radius:2px;">
+                        GitHub
+                        <span class="hero-badge-count" id="gh-dl-count"></span>
+                    </a>
+                    <a href="https://makerworld.com/de/models/1264871-hiking-and-cycling-map-generator-trailprint3d#profileId-1291737" target="_blank" class="hero-badge hero-badge-platform">
+                        <img src="images/logo-makerworld.png" alt="MakerWorld" width="13" height="13" style="border-radius:2px;">
+                        MakerWorld
+                        <span class="hero-badge-count" title="8,000+ total downloads"><svg class="hero-badge-count-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>8,000+</span>
+                    </a>
+                    <a href="https://www.printables.com/model/1242540-trail-map-generator-trailprint3d-blender-addon" target="_blank" class="hero-badge hero-badge-platform hero-badge-printables">
+                        <img src="images/logo-printables.webp" alt="Printables" width="13" height="13" style="border-radius:2px;">
+                        Printables
+                        <span class="hero-badge-count" title="3,700+ total downloads"><svg class="hero-badge-count-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>3,700+</span>
+                    </a>
+                </div>
+                <div class="hero-option-actions">
+                    <a href="download.html" class="btn-primary">
+                        ⬇ Download
+                    </a>
+                    <a href="howto.html" class="btn-secondary">
+                        How To
+                    </a>
+                </div>
             </div>
-        </div>
-
-        <div class="hero-cta">
-            <div class="hero-actions">
-                <a href="download.html" class="btn-primary">
-                    ⬇ Download
-                </a>
-                <a href="howto.html" class="btn-secondary">
-                    How To
-                </a>
-                <a href="examples.html" class="btn-secondary">
-                    See Examples
-                </a>
-            </div>
-            <p class="hero-dl-count" id="hero-dl-count"></p>
-            <p class="hero-dl-count" id="hero-maps-count"></p>
         </div>
     </section>
 
@@ -194,11 +202,29 @@ nav_home: true
                 </div>
                 <div class="feat-card">
                     <div class="feat-img feat-img-cutout">
+                        <img src="images/cards/GeoJsonMaps.webp" alt="3D printed terrain map in the shape of Switzerland made from a GeoJSON boundary" width="800" height="600" loading="lazy">
+                    </div>
+                    <div class="feat-body">
+                        <h3>GeoJSON Shapes</h3>
+                        <p>Use a GeoJSON file as your map outline to print terrain maps in the shape of countries, regions, or islands.</p>
+                    </div>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-img feat-img-cutout">
+                        <img src="images/cards/TextIcons.webp" alt="Close-up of a 3D printed map frame with raised '2026 Trip' text and a cyclist icon" width="800" height="600" loading="lazy">
+                    </div>
+                    <div class="feat-body">
+                        <h3>Text Icons</h3>
+                        <p>Add text-based icons and lettering to your map for personalized race medals, plaques, and displays.</p>
+                    </div>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-img feat-img-cutout">
                         <img src="images/cards/CommercialUse.webp" alt="3D printed terrain map shaped like a dollar sign, illustrating commercial use rights" width="800" height="600" loading="lazy">
                     </div>
                     <div class="feat-body">
                         <h3>Commercial Use</h3>
-                        <p>The add-on itself can be used commercially — sell prints, use them as gifts, or include them in products.</p>
+                        <p>Both the web app and the add-on can be used commercially — sell prints, use them as gifts, or include them in products.</p>
                         <p style="font-size:0.75em;color:var(--text-muted);margin-top:8px;">Data sources such as OpenStreetMap have their own license requirements, and you are responsible for complying with them. <a href="/attribution.html" style="color:var(--green);text-decoration:none;">Learn more</a></p>
                     </div>
                 </div>
@@ -208,7 +234,7 @@ nav_home: true
                     </div>
                     <div class="feat-body">
                         <h3>Privacy First</h3>
-                        <p>No accounts, no tracking, no personal data collected. The add-on only downloads the map and elevation data needed for your model, and nothing else is sent or stored.</p>
+                        <p>No accounts and no personal data collected. Only the map and elevation data needed for your model is downloaded. The add-on doesn't track anything; the web app only collects anonymous usage statistics to improve it.</p>
                     </div>
                 </div>
                 <div class="feat-card-more">✦ &nbsp;and much more</div>
@@ -251,24 +277,6 @@ nav_home: true
                 </div>
                 <div class="feat-card feat-card-premium">
                     <div class="feat-img feat-img-cutout">
-                        <img src="images/cards/GeoJsonMaps.webp" alt="3D printed terrain map in the shape of Switzerland made from a GeoJSON boundary" width="800" height="600" loading="lazy">
-                    </div>
-                    <div class="feat-body">
-                        <h3>GeoJSON Shapes</h3>
-                        <p>Use a GeoJSON file as your map outline to print terrain maps in the shape of countries, regions, or islands.</p>
-                    </div>
-                </div>
-                <div class="feat-card feat-card-premium">
-                    <div class="feat-img feat-img-cutout">
-                        <img src="images/cards/TextIcons.webp" alt="Close-up of a 3D printed map frame with raised '2026 Trip' text and a cyclist icon" width="800" height="600" loading="lazy">
-                    </div>
-                    <div class="feat-body">
-                        <h3>Text Icons</h3>
-                        <p>Add text-based icons and lettering to your map for personalized race medals, plaques, and displays.</p>
-                    </div>
-                </div>
-                <div class="feat-card feat-card-premium">
-                    <div class="feat-img feat-img-cutout">
                         <img src="images/cards/MapShell.webp" alt="3D printed hexagon terrain map with a shell base framing lakes, mountains, and a trail route" width="800" height="600" loading="lazy">
                     </div>
                     <div class="feat-body">
@@ -304,7 +312,7 @@ nav_home: true
                 <div class="step-num">2</div>
                 <div class="step-body">
                     <h3>Generate Your 3D Map</h3>
-                    <p>Open Blender, install the TrailPrint3D add-on, load your GPX file or select an area, set a few parameters, and watch it become a detailed 3D terrain model.</p>
+                    <p>Launch the web app in your browser, or use the TrailPrint3D add-on in Blender. Load your GPX file or select an area, set a few parameters, and watch it become a detailed 3D terrain model.</p>
                 </div>
             </div>
             <div class="step reveal reveal-d2">
@@ -321,10 +329,13 @@ nav_home: true
     <div class="cta-wrap">
         <div class="cta-box reveal">
             <h2>Ready to Print Your <em>First Map</em>?</h2>
-            <p>Start with the free version or unlock the full feature set with premium.</p>
+            <p>Start right away in your browser, or download the free Blender add-on and unlock the full feature set with Premium.</p>
             <div class="cta-actions">
+                <a href="https://app.trailprint3d.com" target="_blank" rel="noopener" class="btn-primary">
+                    ▶ Launch App
+                </a>
                 <a href="download.html" class="btn-primary">
-                    ⬇ Download
+                    ⬇ Download Add-on
                 </a>
             </div>
         </div>
@@ -338,7 +349,7 @@ nav_home: true
         <div class="faq-list">
             <details class="faq-item">
                 <summary>How do I turn a GPX file into a 3D model?</summary>
-                <p>Install TrailPrint3D in Blender, select your GPX file, and click "Generate". The add-on automatically downloads real elevation data for your route and builds a 3D terrain mesh you can export and 3D print.</p>
+                <p>The quickest way is the <a href="https://app.trailprint3d.com" target="_blank" rel="noopener">web app</a>: open it in your browser, load your GPX file and export your map. For full control, install TrailPrint3D in Blender, select your GPX file, and click "Generate". The add-on automatically downloads real elevation data for your route and builds a 3D terrain mesh you can export and 3D print.</p>
             </details>
             <details class="faq-item">
                 <summary>Can I 3D print my Strava or Komoot route?</summary>
@@ -346,19 +357,19 @@ nav_home: true
             </details>
             <details class="faq-item">
                 <summary>What file format does it export for 3D printing?</summary>
-                <p>TrailPrint3D exports STL and OBJ files, plus 3mf files thanks to the <a href="https://github.com/Clonephaze/3MF-Blender-Add-on---Maintained" target="_blank" rel="noopener">3mf Blender add-on by Clonephaze</a>. All formats are compatible with all major slicers like PrusaSlicer, Bambu Studio, and Cura. See our <a href="/gpx-to-stl.html">GPX to STL &amp; 3MF guide</a> for more detail.</p>
+                <p>The web app exports STL and 3MF files. The Blender add-on exports STL and OBJ files, plus 3mf files thanks to the <a href="https://github.com/Clonephaze/3MF-Blender-Add-on---Maintained" target="_blank" rel="noopener">3mf Blender add-on by Clonephaze</a>. All formats are compatible with all major slicers like PrusaSlicer, Bambu Studio, and Cura. See our <a href="/gpx-to-stl.html">GPX to STL &amp; 3MF guide</a> for more detail.</p>
             </details>
             <details class="faq-item">
                 <summary>Is TrailPrint3D free?</summary>
-                <p>Yes! The core add-on is completely free to download on MakerWorld and Printables. A Premium version unlocks advanced features like multi-GPX maps and multi-tile printing.</p>
+                <p>Yes! The web app is free to use in your browser, and the core add-on is completely free to download on MakerWorld and Printables. A Premium version unlocks advanced features like multi-GPX maps and multi-tile printing.</p>
             </details>
             <details class="faq-item">
                 <summary>Does it work on Windows and Mac?</summary>
-                <p>TrailPrint3D runs inside Blender, which is available on Windows, macOS, and Linux, so yes, it works on all platforms.</p>
+                <p>Yes. The web app runs in any modern browser, so there's nothing to install. The add-on runs inside Blender, which is available on Windows, macOS, and Linux, so it works on all platforms too.</p>
             </details>
             <details class="faq-item">
                 <summary>Can I use it commercially and sell the 3D prints I make?</summary>
-                <p>Yes. TrailPrint3D includes commercial use rights, so you can sell prints, use them for gifts, or include them in products. Note that data obtained through the add-on (such as OpenStreetMap or other providers) is subject to the respective provider's license and terms, which may include attribution or other requirements. Users are responsible for ensuring compliance with those terms. See the <a href="/attribution.html">Attribution</a> page for details.</p>
+                <p>Yes. TrailPrint3D includes commercial use rights, so you can sell prints, use them for gifts, or include them in products. This applies to both the web app and the add-on. Note that data obtained through TrailPrint3D (such as OpenStreetMap or other providers) is subject to the respective provider's license and terms, which may include attribution or other requirements. Users are responsible for ensuring compliance with those terms. See the <a href="/attribution.html">Attribution</a> page for details.</p>
             </details>
             <details class="faq-item">
                 <summary>How can I support the development?</summary>

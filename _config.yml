@@ -1,2 +1,7 @@
 title: TrailPrint3D
 url: https://trailprint3d.com
+
+exclude:
+  - wrangler.jsonc
+  - AGENTS.md
+  - .claude
