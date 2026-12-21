@@ -33,12 +33,18 @@ nav_home: true
                     <li>Start in Seconds</li>
                     <li>Simple, Guided Workflow</li>
                 </ul>
+                <div class="hero-badges">
+                    <a href="https://app.trailprint3d.com" target="_blank" rel="noopener" class="hero-badge hero-badge-platform hero-badge-webapp" id="hero-maps-badge" hidden>
+                        <svg class="hero-badge-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4zm0 0v13.5m6-11v13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Maps Generated
+                        <span class="hero-badge-count" id="hero-maps-count"></span>
+                    </a>
+                </div>
                 <div class="hero-option-actions">
                     <a href="https://app.trailprint3d.com" target="_blank" rel="noopener" class="btn-primary">
                         ▶ Launch App
                     </a>
                 </div>
-                <p class="hero-dl-count" id="hero-maps-count"></p>
             </div>
 
             <div class="hero-visual">
@@ -471,6 +477,7 @@ nav_home: true
     <script>
         (function() {
             var el = document.getElementById('hero-maps-count');
+            var badge = document.getElementById('hero-maps-badge');
             if (!el) return;
 
             // One rounded total served by the web app (app.trailprint3d.com),
@@ -480,7 +487,9 @@ nav_home: true
 
             function render(count) {
                 if (!(count > 0)) return;
-                el.textContent = '🗺 ' + count.toLocaleString() + '+ maps generated with the web app';
+                el.textContent = count.toLocaleString() + '+';
+                el.title = count.toLocaleString() + '+ maps generated with the web app';
+                if (badge) badge.hidden = false;
             }
 
             var cached = null;

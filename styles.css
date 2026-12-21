@@ -571,6 +571,24 @@ nav {
     color: #FA6831;
 }
 
+.hero-badge[hidden] { display: none; }
+
+.hero-badge-webapp {
+    background: var(--green-soft);
+    border-color: rgba(34,197,94,0.3);
+    color: var(--green);
+}
+.hero-badge-webapp:hover {
+    background: rgba(34,197,94,0.18);
+    border-color: rgba(34,197,94,0.5);
+    color: var(--green);
+}
+.hero-badge-icon {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+}
+
 .hero-badge-count {
     display: inline-flex;
     align-items: center;
