@@ -14,6 +14,69 @@ page_styles: changelog
     <div class="changelog-wrap">
         <h1>Changelog</h1>
 
+        <div class="cl-block" id="v4-1-0">
+            <div class="cl-header" onclick="toggleBlock('v4-1-0')">
+                <div class="cl-left">
+                    <span class="cl-version-badge">Version 4.1.0</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:16px;flex-shrink:0;">
+                    <span class="cl-date">Upcoming</span>
+                    <span class="cl-chevron">▼</span>
+                </div>
+            </div>
+            <div class="cl-body">
+                <ul>
+                    <li>Added: Post-processing page — edit maps in 3D with a separate undo history, an exploded view and a land-cover reference plane</li>
+                    <li>Added: Model Info panel showing generation time, the element source and elements disabled in the preview</li>
+                    <li>Added: "My Maps" library to save and reopen maps</li>
+                    <li>Added: Text and SVG support for plates created with Medal Holder and Backplate on the Post-processing page</li>
+                    <li>Added: Trees tool — places printable trees on the map's forests or by hand on maps of any scale, in several crown shapes, and warns when crowns get too thin to print</li>
+                    <li>Added: Snow tool — procedural snow cover based on height, slope and hollows, with adjustable coverage and patchiness</li>
+                    <li>Added: Pin tool on the Post-processing page, with an optional socket cut into the terrain</li>
+                    <li>Added: Holder tool on the Post-processing page — adds the matching map stand (hexagon, rectangle or circle), sized to the map or its plate</li>
+                    <li>Added: Railways and a new "Extras" element group (Ski Slopes &amp; Lifts, Ski Areas, Beach / Sand, Golf Courses, Airport Runways, Sports Pitches / Tracks, City Walls), plus up to 5 custom elements defined by your own OSM tags</li>
+                    <li>Added: IGC file import in the generator pages</li>
+                    <li>Added: Option to make the trail a mesh with a flat top instead of a curve object</li>
+                    <li>Added: Material Design Icons for text fields</li>
+                    <li>Added: Button to center the drawn area on the trail</li>
+                    <li>Added: Auto-Export toggle in the generator pages</li>
+                    <li>Added: Path scale in the generator pages' size readout, and a clickable print scale to type an exact scale (e.g. 1:50,000) that resizes the drawn area to match</li>
+                    <li>Added: Recent locations list in the generator pages' location search</li>
+                    <li>Added: Cache size display in the generator pages' Settings menu</li>
+                    <li>Added: Level road tops in Paint and Multi Extruder Mode</li>
+                    <li>Added: Fallback Overpass server and automatic retries with backoff when the Overpass API is overloaded, with clearer status messages while fetching</li>
+                    <li>Added: Update notice on the Post-processing page and a Discord invite link in the generator pages</li>
+                    <li><span class="cl-premium-tag">Premium</span> Added: Ribbon Slots for hexagon and octagon backplates — the Medal Holder's ribbon slots cut through the border above and below the map, with the top and bottom text spots locked, in the Backplate Generator and the Post-processing page's Backplate tool</li>
+                    <li><span class="cl-premium-tag">Premium</span> Added: Patreon sign-in under add-on preferences — install and update Premium directly from Blender</li>
+                    <li><span class="cl-premium-tag">Premium</span> Added: Move handle in Multi Tile Extend mode to drag the whole area together with its extended tiles</li>
+                    <li><span class="cl-premium-tag">Premium</span> Added: Map Connectors are now part of the 3MF file for Multi Tile maps</li>
+                    <li>Changed: Generating a new map replaces the previous generation in the scene instead of asking about overlapping maps — save a map to "My Maps" to keep it, or turn off "Remove Previous Models" in the Settings menu</li>
+                    <li>Changed: Elements hidden in the prefetch preview's legend are now also left out of the generated map</li>
+                    <li>Changed: Bottom Mark on the Post-processing page uses the file name, numbered 001, 002… per tile on Multi Tile maps, and long names are shrunk to fit the map</li>
+                    <li>Changed: The progress window shows a download icon while OSM data downloads instead of a percentage that jumped from 0 to 100%</li>
+                    <li>Changed: Reworked Color Styles, with a new element paint order and improved default colors</li>
+                    <li>Changed: ESA WorldCover now works with Single and Multi Extruder Mode, prefetching and element smoothing</li>
+                    <li>Changed: Reworked Single and Multi Extruder support in the Puzzle Configurator</li>
+                    <li>Changed: Improved Backplate Generator — uses each map's own trail stats and supports Multi Tile maps and textured maps</li>
+                    <li>Changed: Improved buildings — split multipolygon outlines are stitched together, partially covered building parts keep their uncovered areas, and buildings are clipped at the map edge</li>
+                    <li>Changed: Each scene now uses its own projection origin, improving precision for maps far from 0° latitude/longitude</li>
+                    <li>Changed: Water Insert now also works without Water flattening</li>
+                    <li>Changed: Renamed "Elevation API" to "Elevation source"</li>
+                    <li>Fixed: Buildings disappearing when the shape is rotated</li>
+                    <li>Fixed: Water Insert cutting through the map with Plates/Shells enabled</li>
+                    <li>Fixed: Roads and buildings showing incorrect colors on textured maps</li>
+                    <li>Fixed: Buildings and roads not following the lowered water surface in Multi Extruder Mode</li>
+                    <li>Fixed: Non-manifold meshes on Sliding Puzzles, Jigsaw Puzzles and steep road faces</li>
+                    <li>Fixed: Incorrect filament assignments on Multi Tile maps</li>
+                    <li>Fixed: Element smoothing failing on some maps</li>
+                    <li>Fixed: Incorrect backplate text placement when using an offset</li>
+                    <li>Fixed: Some road types were disabled in some modes</li>
+                    <li>Fixed: GPX import now skips invalid points so the rest of the file can load</li>
+                    <li><span class="cl-premium-tag">Premium</span> Fixed: Multi Tile Extend mode offering already generated tiles again, and selected tiles drifting off the grid when resizing</li>
+                </ul>
+            </div>
+        </div>
+
         <div class="cl-block" id="v4-0-1">
             <div class="cl-header" onclick="toggleBlock('v4-0-1')">
                 <div class="cl-left">
