@@ -51,12 +51,20 @@ The add-on's actual source code lives in a separate repo:
 (`#panel-web-app`, shown by default) and the Blender add-on (`#panel-addon`).
 `#addon` in the URL opens the add-on's; a version's hash opens its own tab.
 
-**Web app**: copy of `public/changelog.html` in the `TrailPrint3D_WebApp`
-repo, for versions that are live on app.trailprint3d.com (the same file is
-served at `https://app.trailprint3d.com/changelog.html`). Keep its wording,
-without adding prefixes; only a leading `Premium:` becomes the
-`cl-premium-tag` badge. Block ids are `web-v{major}-{update}-{fix}`, e.g.
-`1.06.00` → `web-v1-06-00`, and dates are `DD.MM.YYYY`.
+**Web app**: a shortened version of `public/changelog.html` in the
+`TrailPrint3D_WebApp` repo, for versions that are live on
+app.trailprint3d.com (the full file is served at
+`https://app.trailprint3d.com/changelog.html`).
+
+- Only list what matters to users: new features, larger changes and real bug
+  fixes. Leave out small visual or wording tweaks (a moved button, a new
+  outline), and sum up a redesign in one entry.
+- Every entry starts with `Added:`, `Changed:`, `Fixed:` or `Other:`, sorted
+  in that order, one short sentence each.
+- Premium entries get the `cl-premium-tag` badge and go last in their
+  category. Only list tools users can actually reach in the live app.
+- Block ids are `web-v{major}-{update}-{fix}`, e.g. `1.06.00` →
+  `web-v1-06-00`, and dates are `DD.MM.YYYY`.
 
 **Blender add-on**: everything below in this section is about this one.
 Its part of the page is a hand-curated copy of the add-on's changelog, **not** a

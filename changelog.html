@@ -33,23 +33,15 @@ page_styles: changelog
                 </div>
                 <div class="cl-body">
                     <ul>
-                        <li>Importing a GPX trail now fits the drawn area to it: the area moves onto the trail and gets the right size, so the whole trail fits with some room around it. Its shape, rotation and proportions stay as you set them. Also for puzzles.</li>
-                        <li>New button "Show area": when the map shows some other place, it brings the view back to your drawn area.</li>
-                        <li>Imported files are easier to see: each GPX, GeoJSON or SVG file has its own row with a "-" button to remove it, and Clear GPX stands out more. In the puzzle generators you can now remove a single trail, and a click on its name shows the trails on the map.</li>
-                        <li>New: map files. Export ▸ Map file saves a small .tp3d file with everything needed to build a map again: the area, trail, settings, colors and the post-processing you applied. Open it with "Open map file" in the Map Generator (or Import in My Maps), click Generate, and the post-processing is applied again for you. Good for sharing maps and keeping your favorite setups. Personal data such as times and heart rate can be removed from the trail when you export.</li>
-                        <li>The TrailPrint3D logo at the top of the sidebar now links to the TrailPrint3D homepage.</li>
-                        <li>Fixed: after changing the color theme in Post-processing, Back to Configuration brought back the old theme, and the next map was built with it. The new theme now stays.</li>
-                        <li>The Map Generator now starts with a square area instead of a rectangle. A shape you chose before stays.</li>
-                        <li>"Copy link to this map" is now a copy icon to the right of Generate.</li>
-                        <li>The Upgrade button has gold text and a gold outline, so it is easier to find.</li>
-                        <li>The selected picture in Post-processing, such as the type of a text or the shape of the trees, is easier to spot: green outline and check mark.</li>
-                        <li>Procedural Snow now also works on maps made in Multi Extruder Mode: it lies on the ground and on the forest, scree and other parts, but not on water, roads, buildings or the trail. It also works on maps with roads flush with the terrain.</li>
-                        <li>Fixed: with a water Insert, roads and railways no longer dip down into the lowered water. They cross it at their own height and stand on the water like a bridge, and a trail on the bridge stays on top.</li>
-                        <li>New look: calmer dark colors, a clearer font and larger, more even buttons on every page, in all windows and on phones. Everything is where it was. Green marks the main step, such as Generate and Export, and each element you switch on shows its own color.</li>
-                        <li>The settings, the element source and all elements now share one row above the map, so the map gets more room. In narrower windows the names move below the icons or show when you point at them.</li>
-                        <li>Overture covers more places: Australia's cities and coasts, New Zealand and South Korea are new, and it now covers all of Japan instead of only the Tokyo area.</li>
-                        <li><span class="cl-premium-tag">Premium</span> Roof Colors in Post-processing gives each sloped roof one of up to four colors of your choice, picked at random. Flat roofs can have their own color and a raised edge.</li>
-                        <li><span class="cl-premium-tag">Premium</span> Fields in Post-processing turns farmland into a patchwork of fields with plowed furrows and their own colors.</li>
+                        <li>Added: Map files — save a map's area, trail, settings, colors and post-processing as a small .tp3d file and open it again later or share it</li>
+                        <li>Added: Overture map data for Australia's cities and coasts, New Zealand, South Korea and all of Japan</li>
+                        <li>Added: Procedural Snow now also works on maps made in Multi Extruder Mode and on maps with roads flush with the terrain</li>
+                        <li>Added: "Show area" button that brings the view back to your drawn area</li>
+                        <li>Changed: New look for the whole app — calmer dark colors, a clearer font, more even buttons, and the settings, element source and elements in one row above the map</li>
+                        <li>Changed: Importing a GPX trail now moves and sizes the drawn area to fit the whole trail, also for puzzles</li>
+                        <li>Changed: Every imported GPX, GeoJSON or SVG file has its own row and can be removed one by one</li>
+                        <li>Fixed: Changing the color theme in Post-processing was lost after going back to Configuration</li>
+                        <li>Fixed: Roads and railways dipped into the lowered water when using a water Insert — they now cross it like a bridge</li>
                     </ul>
                 </div>
             </div>
@@ -66,48 +58,34 @@ page_styles: changelog
                 </div>
                 <div class="cl-body">
                     <ul>
-                        <li>New element source and the new default: Overture, for everyone. It combines OpenStreetMap with other open data and comes from our own server, so it also works when the OpenStreetMap servers are busy or down. It covers Europe, the US, southern Canada and the Tokyo area; elsewhere OpenStreetMap is used automatically. The ocean is included. For ski slopes or your own custom elements, switch to OSM next to the element buttons. Point at OSM, Overture or ESA there to see what each one offers.</li>
-                        <li>More realistic roofs with Overture: many buildings have no roof shape in the map data and used to be flat. They now get a likely one, copied from the buildings around them, and houses in a row share one ridge along the street. Turn it off with "Guess Missing Roofs" in the Advanced Element Settings.</li>
-                        <li>Smoother roads: the top of roads, ski slopes and railways no longer looks jagged on bumpy ground. It is now even and close to level across the road.</li>
-                        <li>Squares and pedestrian areas: a new element under Extras paints paved squares in their own color, so a city square no longer looks like a meadow. For maps up to 25 km across. The data always comes from OpenStreetMap, also with Overture selected.</li>
-                        <li>Roads flush with the terrain: turn on "Flush with Terrain" in the Roads settings and the roads are level with the ground, in a matching cutout in the map. Height then sets how deep they go.</li>
-                        <li>Explode in Post-processing spaces each part by its own height, so one tall building no longer pulls water, roads and the other parts far apart.</li>
-                        <li>Prefetch Elements shows ski slopes in the color of their difficulty, also when Color Ski Slopes by Difficulty is off.</li>
-                        <li>Fixed: Paint Trail and Paint Roads had no effect. The trail and the roads are now painted onto the map instead of being separate parts. Railways still stand on the map, and the Trees tool keeps painted roads and trails clear.</li>
-                        <li>Fixed: Snap Trail to Terrain could not be turned off. With it off, the trail now keeps the elevation from its GPX file. For an Extruded trail, Trail Height is added on top of that.</li>
-                        <li>Fixed: with a deep water Insert, water, ponds and a separate trail could go right through the bottom of the map, and buildings on the water sank twice as deep as they should. The bottom now always stays closed.</li>
-                        <li>Roads no longer disappear when their Height or Width Multiplier is 0: both are now at least 0.2.</li>
-                        <li>Removed the Disable 3MF Export switch. You choose the file type when you export.</li>
-                        <li>Fixed: when the browser closed the app's storage in the background, every map failed at the very end until you reloaded the page.</li>
-                        <li>GPX files with a planned route instead of a recorded track now show their trail on the map. A file with neither is refused when you import it, instead of stopping Generate later.</li>
-                        <li>City walls now have their real width instead of a fixed one, so garden and river walls no longer cover half a city map. The new Wall Width Multiplier in the Extras settings makes them wider: 1 is the real width. On maps of large areas, raise it if the walls are too thin to print.</li>
-                        <li>Railways are now as wide and high as the roads and follow the same settings (Width Multiplier, Height, Widen Thin Roads, Flush with Terrain). They keep their own color, and where a road crosses a railway, the railway now runs through and the road is cut. The separate Railway Width and Railway Height settings are gone.</li>
-                        <li>Real trees: the Trees tool plants the trees mapped in OpenStreetMap where they stand, in streets and parks too, for maps up to 6 km across. This works with OpenStreetMap and Overture data. Trees narrower than 1 mm keep their size, with a warning that they may not print.</li>
-                        <li>New pine trees: the Trees tool now plants firs with three tiers and a blunt tip instead of pointed cones. They look more like real firs, are a quarter shorter and print better, as the old tip was thinner than the nozzle.</li>
-                        <li>The Trees tool shows what you get: Pine, Round and Mixed are now buttons with a picture of the trees.</li>
-                        <li>Paint, Single Extruder and Multi Extruder now have pictures too, in the element settings and in Color by Height. They show how deep each color goes and which parts are separate pieces.</li>
-                        <li>The Trail Appearance options have pictures as well: a trail on top of the map, a separate trail with its groove, or a painted one. Trail Style, Round or Extruded, is now chosen by picture too.</li>
-                        <li>Better lighting in Post-processing: a warm sun, cooler shadows, and darker corners, courtyards and edges, so buildings and hills stand out. Colors in the 3D view are closer to the ones in your palette. Only the view changes, not the exported map.</li>
-                        <li>New color palette Warm City: ivory buildings on olive ground, with dark forests and sandy squares. Made for old towns.</li>
-                        <li>Colors in Post-processing: choose a palette from pictures of a small map in its colors. Your own saved palettes get a picture too.</li>
-                        <li>Text and SVG Import show pictures for Paint, Single Extruder, Multi Extruder and Cut in, and Pin shows a pin and a flag. SEM and MEM are now called Single Extr. and Multi Extr. there, like everywhere else.</li>
-                        <li>The Post-processing tools are now shown as pictures with their names below. Prefer the old list? Switch between Pictures and List below the tools.</li>
-                        <li>The other Post-processing tools have a picture at the top of what they add to the map, and the Apply button stays in view in long tool panels.</li>
-                        <li>Fixed: the buttons of the cookie banner did nothing while a window such as the settings was open.</li>
-                        <li>Share a map with a link: "Copy link to this map" below Generate makes a link that opens the app with the same area, shape, settings and colors. Imported trails, boundary files and custom elements are not in the link.</li>
-                        <li>Generating the same area again with Overture is faster: its map data is kept in your browser for a week. Clear Cache in Settings removes it.</li>
-                        <li>Larger maps with Overture: a map too big for one download is now loaded in several parts. Very dense, very large areas can still be too much; those use OpenStreetMap as before.</li>
-                        <li>Fewer maps fail for lack of memory: Single and Multi Extruder maps need much less of it, and maps with very many roads are built much faster. If an area still has too many roads, the smallest kinds are left out, and the map says which.</li>
-                        <li>Multi Extruder maps are built much faster, often in less than half the time, and need far less memory.</li>
-                        <li>Single Extruder maps are built faster too and need far less memory. The gap around every piece now has the width you set all the way round, also in corners.</li>
-                        <li>Single Extruder roads, railways and lines now stop at buildings, so every piece can be put in from above. Bits too thin or small to print beside a building are left out, and the map says when that is a lot.</li>
-                        <li>Buildings that touch each other, and some complicated roofs, no longer have non-manifold edges.</li>
-                        <li>Round maps are built faster, by a few seconds at the highest resolution.</li>
-                        <li>Post-processing no longer freezes: tools, previews, the print preview and exports run in the background, and slicing and exporting show how far they are.</li>
-                        <li>Saved maps are safer: when you save to My Maps, the app asks your browser not to delete them when space runs low, and reminds you now and then to back them up.</li>
-                        <li>Print preview in Post-processing: shows the map cut into layers as your printer builds it, with visible layer lines. Details too thin to print are marked in red. Set the layer height, nozzle and wall type (Arachne or Classic). Only the view changes; the export stays as it is.</li>
-                        <li>The built-in Bambu Studio print profile now uses Arachne walls, like the PrusaSlicer ones: fine details that were too thin before are now printed. Print profiles you loaded yourself are unchanged.</li>
-                        <li>Switching on Extras no longer ticks one of its elements for you; you choose what to include.</li>
+                        <li>Added: Overture as the new default element source — combines OpenStreetMap with other open data, runs on our own server and covers Europe, the US, southern Canada and the Tokyo area, with OpenStreetMap used everywhere else</li>
+                        <li>Added: More realistic roofs with Overture — buildings without a roof shape in the map data get a likely one based on the buildings around them</li>
+                        <li>Added: Print preview in Post-processing — shows the map in layers as your printer builds it and marks details too thin to print</li>
+                        <li>Added: "Flush with Terrain" for roads — roads sit level with the ground in a matching cutout</li>
+                        <li>Added: Squares and pedestrian areas as a new element under Extras</li>
+                        <li>Added: Real trees — the Trees tool plants the trees mapped in OpenStreetMap where they stand, for maps up to 6 km across</li>
+                        <li>Added: Share a map's area, settings and colors with a link</li>
+                        <li>Added: Warm City color palette, and palettes are now chosen from pictures of a small map</li>
+                        <li>Added: GPX files with a planned route instead of a recorded track now show their trail</li>
+                        <li>Changed: Multi Extruder and Single Extruder maps are built much faster and need far less memory</li>
+                        <li>Changed: Larger maps work with Overture — the map data is loaded in several parts when needed, and kept in your browser for a week</li>
+                        <li>Changed: Post-processing no longer freezes — tools, previews and exports run in the background and show their progress</li>
+                        <li>Changed: Smoother roads, ski slopes and railways on bumpy ground</li>
+                        <li>Changed: Railways now follow the road settings for width and height and keep their own color</li>
+                        <li>Changed: City walls now have their real width, adjustable with the new Wall Width Multiplier</li>
+                        <li>Changed: New pine tree shape that looks more like a real fir and prints better</li>
+                        <li>Changed: Better lighting in the Post-processing 3D view</li>
+                        <li>Changed: Post-processing tools and many settings are now chosen by picture</li>
+                        <li>Changed: Single Extruder roads, railways and lines now stop at buildings, so every piece can be put in from above</li>
+                        <li>Changed: The built-in Bambu Studio print profile now uses Arachne walls, so fine details are printed</li>
+                        <li>Fixed: Paint Trail and Paint Roads had no effect</li>
+                        <li>Fixed: Snap Trail to Terrain could not be turned off</li>
+                        <li>Fixed: Water, ponds and separate trails could go through the bottom of the map with a deep water Insert</li>
+                        <li>Fixed: Roads disappeared when their Height or Width Multiplier was 0</li>
+                        <li>Fixed: Every map failed at the very end after the browser closed the app's storage in the background</li>
+                        <li>Fixed: Non-manifold edges on buildings that touch each other and on some complicated roofs</li>
+                        <li>Fixed: The cookie banner's buttons did nothing while another window was open</li>
+                        <li>Other: Removed the Disable 3MF Export switch — you choose the file type when you export</li>
                     </ul>
                 </div>
             </div>
@@ -124,22 +102,17 @@ page_styles: changelog
                 </div>
                 <div class="cl-body">
                     <ul>
-                        <li>Map Inset Depth and Plate Bevel now both default to 1 mm.</li>
-                        <li>Bottom Mark now uses the File name and keeps the colored inlay as a separate part on the underside.</li>
-                        <li>Fixed invalid Bambu Studio projects when exporting with an imported multi-nozzle printer profile.</li>
-                        <li>Choose your 3MF slicer in Print Profiles. Importing a project selects the matching Bambu Studio / OrcaSlicer or PrusaSlicer profile automatically.</li>
-                        <li>OpenTopography settings link to the API key portal. If your key is missing or invalid, the error shows how to switch to Mapterhorn.</li>
-                        <li>The empty text box in Post-processing is easier to see on light and dark maps.</li>
-                        <li>Backplate icons now appear in the 3D model and export, with or without text.</li>
-                        <li>Removed the unused export folder controls below Generate.</li>
-                        <li>Patreon sign-in returns you to your original tab without opening a second copy of the app.</li>
-                        <li>New preview images show trail style and height, ski slope colors by difficulty, and single extruder lines.</li>
-                        <li>Click the scale to resize a drawn area.</li>
-                        <li>Hiding a category in the preview also excludes its elements from generation. Model info lists disabled elements by category.</li>
-                        <li>Settings shows how much space downloaded map data uses. Clear Cache now removes those downloads.</li>
-                        <li>Premium users can add a round or flat medal handle to a solid backplate. Hexagonal and octagonal plates also support two ribbon slots inside the border.</li>
-                        <li>Trees work on maps of any scale and keep their real size. Only their number is limited, to 20,000 per map. Crown width and spacing have no upper limit, and the Trees panel tells you how wide crowns need to be to print.</li>
-                        <li>Fixed: adding trees to a detailed map could fail with a "too complex" error.</li>
+                        <li>Added: Choose your 3MF slicer in Print Profiles — importing a project selects the matching Bambu Studio / OrcaSlicer or PrusaSlicer profile</li>
+                        <li>Added: Click the scale to resize a drawn area</li>
+                        <li><span class="cl-premium-tag">Premium</span> Added: Round or flat medal handle for solid backplates, and two ribbon slots for hexagonal and octagonal plates</li>
+                        <li>Changed: Trees work on maps of any scale and keep their real size, up to 20,000 per map</li>
+                        <li>Changed: Hiding a category in the preview also leaves its elements out of the generated map</li>
+                        <li>Changed: Bottom Mark uses the file name and keeps the colored inlay as a separate part</li>
+                        <li>Changed: Clear Cache now also removes downloaded map data, and Settings shows how much space it uses</li>
+                        <li>Fixed: Invalid Bambu Studio projects when exporting with an imported multi-nozzle printer profile</li>
+                        <li>Fixed: Backplate icons were missing in the 3D model and export</li>
+                        <li>Fixed: Adding trees to a detailed map could fail with a "too complex" error</li>
+                        <li>Fixed: Patreon sign-in opened a second copy of the app</li>
                     </ul>
                 </div>
             </div>
@@ -156,32 +129,15 @@ page_styles: changelog
                 </div>
                 <div class="cl-body">
                     <ul>
-                        <li>A "Buy me a Coffee" button next to Discord, if you'd like to support TrailPrint3D.</li>
-                        <li>SVG Import in Post-processing can use any icon from the icon library (the same icons as the backplate texts) instead of an SVG file.</li>
-                        <li>Fixed: an SVG or text painted onto the map in Post-processing didn't show its color in the 3D view or the export.</li>
-                        <li>While placing text, an SVG, a 2D Heightmap or a pin in Post-processing, the 3D view is flat (orthographic), so it can be positioned precisely, also near the edges.</li>
-                        <li>Scrolling up or down over a slider on a touchscreen no longer changes its value.</li>
-                        <li>On phones, tap Back in the 3D view to return to the generator. The size and memory readouts and the Configuration/Model switch are hidden.</li>
-                        <li>On phones, the Post-processing switcher stays at the bottom and Undo scrolls with the tools.</li>
-                        <li>On phones, tool settings now replace the Post-processing controls so the model stays visible. Tap Back to return to the tools.</li>
-                        <li>On phones, Post-processing starts with the controls collapsed. Upgrade moves to the top left. The tutorial, label, Explode, Compare and backplate visibility buttons are hidden.</li>
-                        <li>On phones, tap Export to choose a file name, file type and 3MF print profile before downloading.</li>
-                        <li>On phones, Model info starts collapsed and opens in a smaller, scrollable panel.</li>
-                        <li>On phones, Post-processing has fewer view buttons and a higher-resolution 3D preview on smaller screens.</li>
-                        <li>Find the location search pin next to Delete in the map toolbar on desktop and mobile. It closes by itself once the place is found.</li>
-                        <li>If the browser reloads during generation, the generator now explains what happened and how to try again. Fast failures no longer leave the progress window over the error.</li>
-                        <li>On phones, History sits higher on the map, clear of the legend.</li>
-                        <li>On phones, Generate floats on the map, and the generator selector, Discord and Buy Me a Coffee stay at the bottom. The map toolbar and legend are smaller, and the scale bar is hidden.</li>
-                        <li>On phones, drag with one finger to draw an area. Hide the controls for a larger map or 3D view and tap Parameters to bring them back. Tutorials now sits clear of the drawing tools, and keyboard shortcuts are hidden.</li>
-                        <li>On phones, the controls start hidden so the map is seen first; tap Parameters to open them.</li>
-                        <li>On phones, the map credits are one small line along the bottom of the map, clear of the legend, the layer button and Generate; tap them to read all of it.</li>
-                        <li>Each generator remembers its own settings (elements, colors, elevation and the rest), like the Blender add-on. A generator you open for the first time starts with the settings you were using.</li>
-                        <li>Resolution is now chosen in words: Lowest, Low, Medium, High or Highest. Finer and coarser steps need the TrailPrint3D Blender add-on; a saved value outside the range is set to the nearest one.</li>
-                        <li>"Draw a shape to begin." shows the Draw area icon; click it to start drawing.</li>
-                        <li>While OpenStreetMap data downloads, the progress card shows a download icon instead of a percentage that stayed at 0%.</li>
-                        <li>When a map is too big for your browser's memory, the error offers to try again with lighter settings in one click: Resolution High, ESA WorldCover instead of OpenStreetMap (when only water, forest, scree and glacier are on), or Paint instead of Multi Extruder Mode.</li>
-                        <li>Model info is shorter: elements that weren't found in the area are listed in one line, and the notes about the color texture and flat terrain are gone.</li>
-                        <li>The Configuration/Model switch is centered under the heading.</li>
+                        <li>Added: SVG Import in Post-processing can use any icon from the icon library</li>
+                        <li>Added: When a map is too big for your browser's memory, the error offers to try again with lighter settings in one click</li>
+                        <li>Changed: Reworked phone layout for the generators, Post-processing, export and the 3D view</li>
+                        <li>Changed: Each generator remembers its own settings</li>
+                        <li>Changed: Resolution is now chosen in steps from Lowest to Highest</li>
+                        <li>Changed: The 3D view is flat while placing text, SVGs, heightmaps and pins, so they can be positioned precisely</li>
+                        <li>Fixed: SVGs and texts painted onto the map didn't show their color in the 3D view or the export</li>
+                        <li>Fixed: Scrolling over a slider on a touchscreen changed its value</li>
+                        <li>Fixed: The progress window could cover the error message when generating failed quickly</li>
                     </ul>
                 </div>
             </div>
@@ -198,8 +154,8 @@ page_styles: changelog
                 </div>
                 <div class="cl-body">
                     <ul>
-                        <li><span class="cl-premium-tag">Premium</span> The Sliding Puzzle Generator. Draw an area, pick the size and number of tiles, click the tile to leave empty, and get square map tiles in a frame that slide past each other without falling out. Optionally the terrain continues across the frame.</li>
-                        <li>3MF export of a multi-tile map: every tile is its own object in PrusaSlicer and Bambu Studio, with its water, trail, forest and other parts, so the tiles can be arranged on the bed one by one.</li>
+                        <li><span class="cl-premium-tag">Premium</span> Added: Sliding Puzzle Generator — square map tiles in a frame that slide past each other without falling out</li>
+                        <li>Changed: 3MF export of multi-tile maps keeps every tile as its own object, so tiles can be arranged on the bed one by one</li>
                     </ul>
                 </div>
             </div>
@@ -216,14 +172,13 @@ page_styles: changelog
                 </div>
                 <div class="cl-body">
                     <ul>
-                        <li>Map colors are shown with a high-resolution texture on the top surface in the 3D preview; the map sides keep their base color. Color by Height remains per-face colored, and exports keep their per-face colors.</li>
-                        <li>Model info shows whether map elements came from OpenStreetMap or ESA WorldCover, including when a multi-tile map contains tiles from both sources.</li>
-                        <li>ESA WorldCover land-cover regions are converted from the downloaded image into polygons, like OpenStreetMap areas, for map coloring and separate element modes.</li>
-                        <li>Existing maps no longer cover the Multi Tile 2D map; they remain available for extending tiles.</li>
-                        <li>The generator switcher uses the Multi Tile icon from the Blender add-on and places it next to Map Generator.</li>
-                        <li>Roads are half as wide at the default width setting.</li>
-                        <li>Fixed: stadium and grandstand roofs no longer contain overlapping terrace walls that can leave non-manifold edges in exported buildings.</li>
-                        <li>Security: imported SVGs and file names are cleaned before display; backup and print-profile imports now reject unsafe or oversized data, and declining cookie consent removes Analytics cookies.</li>
+                        <li>Added: Model info shows whether map elements came from OpenStreetMap or ESA WorldCover</li>
+                        <li>Changed: Map colors are shown with a high-resolution texture in the 3D preview</li>
+                        <li>Changed: ESA WorldCover areas are converted into polygons, so they work for map coloring and the separate element modes</li>
+                        <li>Changed: Roads are half as wide at the default width setting</li>
+                        <li>Fixed: Existing maps covered the Multi Tile 2D map</li>
+                        <li>Fixed: Non-manifold edges on stadium and grandstand roofs</li>
+                        <li>Other: Security — imported SVGs, file names, backups and print profiles are checked more strictly, and declining cookies removes Analytics cookies</li>
                     </ul>
                 </div>
             </div>
@@ -240,20 +195,17 @@ page_styles: changelog
                 </div>
                 <div class="cl-body">
                     <ul>
-                        <li>New: the Jigsaw Puzzle Generator. Draw an area, pick the size and number of pieces, and get a map cut into jigsaw pieces, with an optional holder tray (with a name on its rim, the piece outlines on its floor, or the terrain continued around the puzzle). Switch to it with the generator button at the top of the sidebar.</li>
-                        <li><span class="cl-premium-tag">Premium</span> Round Jigsaw puzzles with hexagonal pieces or pieces in rings around a centre piece, with a round holder (text curved along its rim). The puzzle generator also takes several GPX trails with Premium.</li>
-                        <li>When a map is too big for your browser's memory, the error now says so, shows how much memory it used and suggests what to change (with OpenStreetMap elements: switching to ESA WorldCover), instead of "memory access out of bounds".</li>
-                        <li>Post-processing: the first Export asks for the file type (3MF for Bambu Studio, 3MF for PrusaSlicer or STL). After that, Export uses the type you picked last, and "Export as…" next to it lets you pick another.</li>
-                        <li>3MF files for PrusaSlicer now open with their parts, colours and paint in PrusaSlicer 3 as well, not only in PrusaSlicer 2.</li>
-                        <li>Fixed: generating failed with "Cannot read properties of undefined (reading 'length')" when roads (or another map element) were switched on but the area had none of them, for example on a mountain top.</li>
-                        <li>Large maps build faster and need much less memory, so they run out of memory less often: roads and Extras lines are built in a simpler way, and forest, water and other area outlines are kept only as detailed as the print can show.</li>
-                        <li>Lower map-size limits (the map's longest side) for the map elements, so large maps don't run out of memory: buildings up to 15 km, smaller roads 20 km, small rivers 25 km, forest 100 km, farmland and lakes/rivers 150 km, scree, ocean and major roads 200 km, glaciers 500 km. Larger maps leave these elements out (the Generate button warns first).</li>
-                        <li>The Jigsaw Puzzle Generator now warns too when the area is too large for some map elements, and lets you generate them anyway, like the Map Generator. Before, it left them out without asking.</li>
-                        <li>A GPX file with a broken point (for example a GPS glitch far away from the trail) no longer makes generating fail.</li>
-                        <li>Fixed: large maps with many forests (or lakes, glaciers) could fail with "memory access out of bounds".</li>
-                        <li>Post-processing shows, in small print above the map size, how long the map took to generate and how much memory it needed.</li>
-                        <li>If TrailPrint3D was updated while the page was open, Generate now asks you to reload the page instead of failing with "Generation worker crashed".</li>
-                        <li>Trees now stop at 20,000 per map (was 30,000), so adding trees to a large map no longer freezes the browser for as long.</li>
+                        <li>Added: Jigsaw Puzzle Generator — cut a map into jigsaw pieces, with an optional holder tray</li>
+                        <li>Added: The first Export asks for the file type (3MF for Bambu Studio, 3MF for PrusaSlicer or STL), and "Export as…" lets you change it later</li>
+                        <li><span class="cl-premium-tag">Premium</span> Added: Round Jigsaw puzzles with hexagonal pieces or pieces in rings, a round holder, and several GPX trails per puzzle</li>
+                        <li>Changed: Large maps build faster and need much less memory</li>
+                        <li>Changed: Lower map-size limits for some map elements, so large maps don't run out of memory — the Generate button warns first</li>
+                        <li>Changed: Clearer error when a map is too big for your browser's memory, with suggestions on what to change</li>
+                        <li>Changed: 3MF files for PrusaSlicer now also open correctly in PrusaSlicer 3</li>
+                        <li>Fixed: Generating failed when a selected map element didn't exist in the area</li>
+                        <li>Fixed: Large maps with many forests, lakes or glaciers could fail with "memory access out of bounds"</li>
+                        <li>Fixed: A GPX file with a broken point made generating fail</li>
+                        <li>Fixed: Generating failed when TrailPrint3D was updated while the page was open — it now asks you to reload</li>
                     </ul>
                 </div>
             </div>
