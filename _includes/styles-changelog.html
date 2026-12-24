@@ -11,6 +11,36 @@
         margin-bottom: 48px;
     }
 
+    /* Web-app / Blender addon switch */
+    .cl-switch {
+        display: flex;
+        gap: 4px;
+        width: fit-content;
+        margin: -24px 0 32px;
+        padding: 4px;
+        background: var(--glass);
+        border: 1px solid var(--border);
+        border-radius: 100px;
+    }
+    .cl-switch button {
+        padding: 9px 22px;
+        background: none;
+        border: 1px solid transparent;
+        border-radius: 100px;
+        color: var(--text-dim);
+        font: inherit;
+        font-size: 0.9em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: color 0.2s, background 0.2s;
+    }
+    .cl-switch button:hover { color: var(--text); }
+    .cl-switch button[aria-selected="true"] {
+        background: var(--green-soft);
+        border-color: var(--border-accent);
+        color: var(--green);
+    }
+
     .cl-block {
         border: 1px solid var(--border);
         border-radius: 14px;
@@ -174,6 +204,8 @@
 
     @media (max-width: 560px) {
         .changelog-wrap { padding: 100px 20px 60px; }
+        .cl-switch { width: auto; }
+        .cl-switch button { flex: 1; padding: 11px 8px; }
         .cl-header { padding: 16px 18px; }
         .cl-body { padding: 0 18px 20px; }
     }

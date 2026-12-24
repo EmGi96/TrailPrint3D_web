@@ -47,7 +47,19 @@ The add-on's actual source code lives in a separate repo:
 
 ## Changelog updates
 
-`changelog.html` is a hand-curated copy of the add-on's changelog, **not** a
+`changelog.html` holds two changelogs behind a switch: the web app
+(`#panel-web-app`, shown by default) and the Blender add-on (`#panel-addon`).
+`#addon` in the URL opens the add-on's; a version's hash opens its own tab.
+
+**Web app**: copy of `public/changelog.html` in the `TrailPrint3D_WebApp`
+repo, for versions that are live on app.trailprint3d.com (the same file is
+served at `https://app.trailprint3d.com/changelog.html`). Keep its wording,
+without adding prefixes; only a leading `Premium:` becomes the
+`cl-premium-tag` badge. Block ids are `web-v{major}-{update}-{fix}`, e.g.
+`1.06.00` → `web-v1-06-00`, and dates are `DD.MM.YYYY`.
+
+**Blender add-on**: everything below in this section is about this one.
+Its part of the page is a hand-curated copy of the add-on's changelog, **not** a
 literal mirror. Pull updates from:
 
 ```
@@ -84,9 +96,9 @@ Structurally, each version is a `.cl-block` with:
 - A `.cl-body > ul > li` per entry.
 
 New versions are inserted in reverse-chronological order (newest at the top,
-right after `<h1>Changelog</h1>`). Copy an existing block as a template rather
+at the start of `#panel-addon`). Copy an existing block as a template rather
 than writing one from scratch — the accordion script
-(`toggleBlock`/`openFromHash` at the bottom of `changelog.html`) depends on
+(`switchChangelog`/`toggleBlock`/`openFromHash` at the bottom of `changelog.html`) depends on
 every `.cl-block` having a unique `id` and relies on `.cl-block` /`.cl-body`
 class names from `_includes/styles-changelog.html`.
 
