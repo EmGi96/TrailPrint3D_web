@@ -245,7 +245,7 @@ out of it.
 
 `ski-resorts.html` lists all ski resorts from `ski-resorts.json` (one resort
 per line, fields explained at the top of `ski-resorts.js`). The pictures are
-about 630 MB, so they are **not** in this repo: they are in a Cloudflare R2
+about 400 MB, so they are **not** in this repo: they are in a Cloudflare R2
 bucket, at the address in `ski_images` in the page's front matter. A picture's
 file name is the resort's `id`, so never renumber the ids without replacing
 the pictures. Keep the credit to OpenStreetMap, Overture Maps, ESA WorldCover
