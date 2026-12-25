@@ -57,6 +57,14 @@
         color: var(--text); background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 50%;
     }
     .ski-big { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #cdd8e6; }
+    .ski-make { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 20px 20px 0; }
+    .ski-make p { color: var(--text-dim); font-size: 0.92em; }
+    .ski-app {
+        display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border-radius: 100px;
+        font-weight: 700; text-decoration: none; color: #04140a; background: var(--green); transition: background 0.2s;
+    }
+    .ski-app:hover { background: #4ade80; }
+    .ski-app:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     .ski-detail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 40px; padding: 20px; }
     .ski-detail h3 { font-size: 1em; margin-bottom: 8px; }
     .ski-row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 4.5em; gap: 10px; align-items: center; font-size: 0.92em; padding: 3px 0; }
@@ -72,6 +80,8 @@
         .ski-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .ski-filters label:first-child { grid-column: 1 / -1; }
         .ski-detail { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+        .ski-make { padding: 16px 16px 0; }
+        .ski-app { width: 100%; justify-content: center; }
     }
     @media (max-width: 480px) {
         .ski-filters label:nth-child(4) { grid-column: 1 / -1; }

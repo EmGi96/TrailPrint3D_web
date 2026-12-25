@@ -1,7 +1,8 @@
 // The list on ski-resorts.html. Data: ski-resorts.json, one resort per line:
 // id, name, en (English name), country, region, town, lat, lon, type, web,
 // unsure (name comes from a nearby business), lifts, km (slope length per
-// difficulty), low and high (metres), colors (which region's color system).
+// difficulty), low and high (metres), colors (which region's color system),
+// box (north, south, east, west of the area for the app).
 (function () {
     var COLORS = {
         EU: { novice: '#1f9d4d', easy: '#1769d2', intermediate: '#e02424', advanced: '#17171c' },
@@ -93,12 +94,28 @@
         a.href = url; a.target = '_blank'; a.rel = 'noopener';
         return a;
     }
+    // A link to a map as the app writes and reads it (shareLink.ts there): "#map="
+    // + base64url(deflate(JSON)). Uncompressed deflate, so no library is needed.
+    function appLink(r) {
+        var b = r.box, rad = Math.PI / 180;
+        var span = Math.max(b[2] - b[3], (b[0] - b[1]) / Math.cos(r.lat * rad));
+        var json = new TextEncoder().encode(JSON.stringify({
+            v: 1, shape: 'rectangle', box: b, rotation: 0,
+            view: [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2, Math.max(3, Math.min(16, Math.floor(Math.log2(360 * 1.6 / span))))],
+            settings: {}, advanced: { elXSkiActive: true }, elements: { extras: true }, colors: {}
+        }));
+        var n = json.length, bin = String.fromCharCode(1, n & 255, n >> 8, ~n & 255, ~n >> 8 & 255);
+        json.forEach(function (c) { bin += String.fromCharCode(c); });
+        return 'https://app.trailprint3d.com/#map=' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
     function open(r) {
         $('ski-title').textContent = r.name;
         $('ski-place').textContent = (r.en ? r.en + ' · ' : '') + place(r);
         var big = $('ski-big');
         big.alt = 'Top view of ' + r.name + ' with slopes in difficulty colors and lifts';
         big.src = picture(r, true);
+
+        $('ski-app').href = appLink(r);
 
         var slopes = $('ski-slopes');
         slopes.textContent = '';
