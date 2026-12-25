@@ -1,0 +1,72 @@
+---
+layout: default
+title: "Ski Resorts of the World — Slope Maps | TrailPrint3D"
+description: "Top view maps of 4,885 ski resorts in 69 countries, with every slope in its difficulty color, the lifts and the terrain."
+og_title: "Ski Resorts of the World — Slope Maps"
+og_description: "Top view maps of 4,885 ski resorts in 69 countries, with every slope in its difficulty color."
+og_url: "https://trailprint3d.com/ski-resorts.html"
+canonical: "https://trailprint3d.com/ski-resorts.html"
+page_styles: ski-resorts
+# Where the pictures are (R2 bucket, not in this repo): <ski_images>/img/<id>.webp (1200x900) and <ski_images>/thumb/<id>.webp (480x360)
+ski_images: "https://ski.trailprint3d.com"
+---
+
+    <!-- ── Page Hero ────────────────────────────────────── -->
+    <div class="page-hero">
+        <p class="section-eyebrow">Slope maps</p>
+        <h1>Ski resorts of the world</h1>
+        <p>4,885 resorts in 69 countries from above, with their slopes in difficulty colors. Search for yours and open it.</p>
+    </div>
+
+    <div class="ski" id="ski" data-images="{{ page.ski_images }}">
+        <form class="ski-filters" id="ski-filters">
+            <label>Search
+                <input id="ski-search" type="search" placeholder="Resort, town or region" autocomplete="off">
+            </label>
+            <label>Country
+                <select id="ski-country"><option value="">All countries</option></select>
+            </label>
+            <label>Type
+                <select id="ski-type"><option value="">All types</option></select>
+            </label>
+            <label>Sort by
+                <select id="ski-sort">
+                    <option value="size">Largest first</option>
+                    <option value="name">Name</option>
+                    <option value="high">Highest first</option>
+                    <option value="lifts">Most lifts</option>
+                </select>
+            </label>
+        </form>
+        <p class="ski-count" id="ski-count" role="status">Loading the resorts…</p>
+        <div class="ski-grid" id="ski-grid"></div>
+        <button class="ski-more" id="ski-more" type="button" hidden>Show more</button>
+
+        <p class="ski-source">
+            Slopes, lifts and resort names: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> and <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps Foundation</a>.
+            Forest, water and towns: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.
+            Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>.
+            The maps show what is mapped there and can be incomplete or out of date. Don't use them to find your way on the mountain.
+        </p>
+    </div>
+
+    <dialog class="ski-box" id="ski-box" aria-labelledby="ski-title">
+        <div class="ski-head">
+            <div>
+                <h2 id="ski-title"></h2>
+                <p class="ski-place" id="ski-place"></p>
+            </div>
+            <button class="ski-close" id="ski-close" type="button" aria-label="Close">×</button>
+        </div>
+        <img class="ski-big" id="ski-big" width="1200" height="900" alt="">
+        <div class="ski-make">
+            <a class="ski-app" id="ski-app" target="_blank" rel="noopener">Make a 3D map of this resort</a>
+            <p>Opens the free TrailPrint3D web app with this area already drawn.</p>
+        </div>
+        <div class="ski-detail">
+            <div id="ski-slopes"></div>
+            <div id="ski-about"></div>
+        </div>
+    </dialog>
+
+    <script src="/ski-resorts.js" defer></script>
