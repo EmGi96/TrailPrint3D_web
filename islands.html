@@ -1,0 +1,43 @@
+---
+layout: default
+title: "Islands of the World — 3D Relief Maps | TrailPrint3D"
+description: "3D relief pictures of 545 islands, from Santorini and Mallorca to Hawaii and Bora Bora, with area and highest point. Turn any of them into a 3D print."
+og_title: "Islands of the World — 3D Relief Maps"
+og_description: "3D relief pictures of 545 islands, from Santorini and Mallorca to Hawaii and Bora Bora. Turn any of them into a 3D print."
+og_url: "https://trailprint3d.com/islands.html"
+canonical: "https://trailprint3d.com/islands.html"
+page_styles: places
+places:
+  script: /islands.js
+  list: /islands.json
+  # <images>/img/<id>.webp (1200x900) and <images>/thumb/<id>.webp (480x360)
+  images: /images/islands
+  one: island
+  many: islands
+  one_long: island
+  many_long: islands
+  search: Island, group or country
+  app_note: Opens the free TrailPrint3D web app with this island already framed. Heights are raised so that they show in the print; you can change that in the app.
+  filters:
+    - { field: region, label: Region, all: All regions }
+    - { field: country, label: Country, all: All countries }
+  sorts:
+    known: Best known first
+    size: Largest first
+    high: Highest first
+    name: Name
+---
+
+    <!-- ── Page Hero ────────────────────────────────────── -->
+    <div class="page-hero">
+        <p class="section-eyebrow">Relief maps</p>
+        <h1>Islands of the world</h1>
+        <p>545 islands as 3D reliefs in the sea, from tiny Alcatraz to Greenland. Pick one on the globe or search the list below.</p>
+    </div>
+
+{% capture places_source %}            Coastlines, names and peaks: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> and <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps Foundation</a>.
+            Land cover: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.
+            Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>.
+            Globe: made with <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.
+            Areas are calculated from the coastlines. In the pictures, heights are exaggerated and the sea has no real depth.{% endcapture %}
+{% include places.html %}
