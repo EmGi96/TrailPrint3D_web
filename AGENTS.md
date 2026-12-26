@@ -226,6 +226,22 @@ adding a page elsewhere doesn't put it there automatically. Pages marked
 `noindex: true` (e.g. `impressum.html`, `privacy-policy.html`) should be left
 out of it.
 
+### Coverage menu
+
+"Coverage" in the top bar lists every page that has these lines in its front
+matter, so a new page joins the menu by itself once it is merged:
+
+```yaml
+coverage_name: Ski resorts
+coverage_text: Slope maps of 4,885 resorts   # one short line under the name
+coverage_order: 10                            # smaller = higher up
+```
+
+The last entry, the web app's map coverage page, is written in
+`_layouts/default.html`. Below 960px "Coverage" is the only entry left in the
+bar. The web app has the same list in its own menu (`src/pages/siteMenu.ts`
+there), which needs each new page added by hand.
+
 ## Conventions
 
 - No JS framework/build step — vanilla HTML/CSS/JS only, inline `<script>`
