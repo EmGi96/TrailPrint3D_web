@@ -285,4 +285,4 @@ at the top of `islands.js`). The pictures (about 35 MB)
 are in `images/islands/`. A picture's file name is the island's `id`, so don't
 rename ids without renaming the pictures. The list and the pictures are made by scripts outside this repo
 (project files, `islands-page/scripts/`). Keep the credit to OpenStreetMap,
-Overture Maps, ESA WorldCover and Terrain Tiles on the page.
+Overture Maps, ESA WorldCover, Copernicus DEM and Terrain Tiles on the page.
