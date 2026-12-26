@@ -6,9 +6,25 @@ og_title: "Ski Resorts of the World — Slope Maps"
 og_description: "Top view maps of 4,885 ski resorts in 69 countries, with every slope in its difficulty color."
 og_url: "https://trailprint3d.com/ski-resorts.html"
 canonical: "https://trailprint3d.com/ski-resorts.html"
-page_styles: ski-resorts
-# Where the pictures are (R2 bucket, not in this repo): <ski_images>/img/<id>.webp (1200x900) and <ski_images>/thumb/<id>.webp (480x360)
-ski_images: "https://ski.trailprint3d.com"
+page_styles: places
+places:
+  script: /ski-resorts.js
+  list: /ski-resorts.json
+  # Where the pictures are (R2 bucket, not in this repo): <images>/img/<id>.webp (1200x900) and <images>/thumb/<id>.webp (480x360)
+  images: "https://ski.trailprint3d.com"
+  one: resort
+  many: resorts
+  one_long: ski resort
+  many_long: ski resorts
+  search: Resort, town or region
+  filters:
+    - { field: country, label: Country, all: All countries }
+    - { field: type, label: Type, all: All types }
+  sorts:
+    size: Largest first
+    name: Name
+    high: Highest first
+    lifts: Most lifts
 ---
 
     <!-- ── Page Hero ────────────────────────────────────── -->
@@ -18,72 +34,9 @@ ski_images: "https://ski.trailprint3d.com"
         <p>4,885 resorts in 69 countries from above, with their slopes in difficulty colors. Pick one on the globe or search the list below.</p>
     </div>
 
-    <!-- Shown by ski-globe.js, if the browser can draw it. -->
-    <section class="ski-globe" id="ski-globe" aria-label="Globe with all ski resorts" hidden>
-        <canvas id="ski-globe-canvas" tabindex="0" role="application" aria-label="Globe with a dot for every ski resort. Arrow keys turn it, plus and minus zoom. The same resorts are in the list below."></canvas>
-        <div class="ski-globe-names" id="ski-globe-names" aria-hidden="true"></div>
-        <p class="ski-globe-tip" id="ski-globe-tip" hidden></p>
-        <p class="ski-globe-hint" id="ski-globe-hint" aria-hidden="true">Click the globe to zoom with the wheel</p>
-        <div class="ski-globe-zoom">
-            <button id="ski-globe-in" type="button" aria-label="Zoom in">+</button>
-            <button id="ski-globe-out" type="button" aria-label="Zoom out">−</button>
-            <button id="ski-globe-all" type="button" aria-label="Show the whole globe" title="Whole globe">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 2.6 3.2 15.4 0 18M12 3c-3.2 2.6-3.2 15.4 0 18"/></svg>
-            </button>
-        </div>
-    </section>
-
-    <div class="ski" id="ski" data-images="{{ page.ski_images }}">
-        <form class="ski-filters" id="ski-filters">
-            <label>Search
-                <input id="ski-search" type="search" placeholder="Resort, town or region" autocomplete="off">
-            </label>
-            <label>Country
-                <select id="ski-country"><option value="">All countries</option></select>
-            </label>
-            <label>Type
-                <select id="ski-type"><option value="">All types</option></select>
-            </label>
-            <label>Sort by
-                <select id="ski-sort">
-                    <option value="size">Largest first</option>
-                    <option value="name">Name</option>
-                    <option value="high">Highest first</option>
-                    <option value="lifts">Most lifts</option>
-                </select>
-            </label>
-        </form>
-        <p class="ski-count" id="ski-count" role="status">Loading the resorts…</p>
-        <div class="ski-grid" id="ski-grid"></div>
-        <button class="ski-more" id="ski-more" type="button" hidden>Show more</button>
-
-        <p class="ski-source">
-            Slopes, lifts and resort names: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> and <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps Foundation</a>.
+{% capture places_source %}            Slopes, lifts and resort names: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> and <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps Foundation</a>.
             Forest, water and towns: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.
             Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>.
             Globe: made with <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.
-            The maps show what is mapped there and can be incomplete or out of date. Don't use them to find your way on the mountain.
-        </p>
-    </div>
-
-    <dialog class="ski-box" id="ski-box" aria-labelledby="ski-title">
-        <div class="ski-head">
-            <div>
-                <h2 id="ski-title"></h2>
-                <p class="ski-place" id="ski-place"></p>
-            </div>
-            <button class="ski-close" id="ski-close" type="button" aria-label="Close">×</button>
-        </div>
-        <img class="ski-big" id="ski-big" width="1200" height="900" alt="">
-        <div class="ski-make">
-            <a class="ski-app" id="ski-app" target="_blank" rel="noopener">Make a 3D map of this resort</a>
-            <p>Opens the free TrailPrint3D web app with this area already drawn.</p>
-        </div>
-        <div class="ski-detail">
-            <div id="ski-slopes"></div>
-            <div id="ski-about"></div>
-        </div>
-    </dialog>
-
-    <script src="/ski-globe.js" defer></script>
-    <script src="/ski-resorts.js" defer></script>
+            The maps show what is mapped there and can be incomplete or out of date. Don't use them to find your way on the mountain.{% endcapture %}
+{% include places.html %}

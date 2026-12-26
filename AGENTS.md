@@ -241,23 +241,39 @@ out of it.
   check the mobile breakpoint in the relevant `styles-*.html` file
   (typically a `@media (max-width: 560px)` block).
 
-## Ski resort page
+## Place pages (globe, list and details)
 
-`ski-resorts.html` lists all ski resorts from `ski-resorts.json` (one resort
-per line, fields explained at the top of `ski-resorts.js`). The pictures are
-about 400 MB, so they are **not** in this repo: they are in a Cloudflare R2
-bucket, at the address in `ski_images` in the page's front matter. A picture's
-file name is the resort's `id`, so never renumber the ids without replacing
-the pictures. Keep the credit to OpenStreetMap, Overture Maps, ESA WorldCover
-and Terrain Tiles on the page.
+`ski-resorts.html` and similar pages (a globe with dots, search and filters,
+cards, a details window with a button to the app) share these files:
 
-The globe above the list is `ski-globe.js`: plain WebGL without a library, so
-edit it directly, there is nothing to build. It gets the resorts from
-`ski-resorts.js` through the `ski-shown` event, so search and filters apply to
-both. A click on a dot sets `#resort-<id>`, which opens the same details as a
-card. Its map data is in `ski-globe/`: `land.json` loads when the globe comes
-into view, `land-fine.json` and `lines.json` only after zooming in. All three
-are made from Natural Earth (public domain) and come from the web app's
-`src/globe/data` (`lines.json` is a smaller version of `globe-lines.json`).
+- `_includes/places.html`: the HTML. Texts, filters, sort order, list and
+  picture address come from `places:` in the page's front matter; the credits
+  are captured as `places_source` in the page.
+- `places.js`: list, search, details, app link. The page's own script (e.g.
+  `ski-resorts.js`) calls `Places.start({...})`; every option is explained at
+  the top of `places.js`.
+- `places-globe.js`: the globe, plain WebGL without a library, so edit it
+  directly, there is nothing to build. Its map data is in `ski-globe/`:
+  `land.json` loads when the globe comes into view, `land-fine.json` and
+  `lines.json` only after zooming in. All three are made from Natural Earth
+  (public domain) and come from the web app's `src/globe/data` (`lines.json` is
+  a smaller version of `globe-lines.json`).
+- `_includes/styles-places.html`: the CSS, with `page_styles: places`.
+
+To add a page, copy `ski-resorts.html` (front matter, hero, credits) and write
+its script and JSON list. Put what only one page needs into that page's script,
+not into the shared files, and check all place pages after changing those.
+
+Search and filters apply to the list and the globe. A click on a dot sets the
+place's address (`#resort-<id>`), which opens the same details as a card.
 Without WebGL the globe stays hidden. Keep the page scrollable: the wheel zooms
 only after a click on the globe, a swipe up or down turns it only after a tap.
+
+### Ski resorts
+
+`ski-resorts.json` has one resort per line (fields explained at the top of
+`ski-resorts.js`). The pictures are about 400 MB, so they are **not** in this
+repo: they are in a Cloudflare R2 bucket, at the address in `images` in the
+page's front matter. A picture's file name is the resort's `id`, so never
+renumber the ids without replacing the pictures. Keep the credit to
+OpenStreetMap, Overture Maps, ESA WorldCover and Terrain Tiles on the page.
