@@ -7,6 +7,26 @@
 
     .ski { max-width: 1200px; margin: 0 auto; padding: 0 24px 100px; }
 
+    /* ── Globe ───────────────────────────────── */
+    .ski-globe { position: relative; max-width: 1200px; height: clamp(360px, 64vh, 660px); margin: -8px auto 36px; overflow: hidden; user-select: none; -webkit-user-select: none; }
+    .ski-globe[hidden] { display: none; }
+    /* A swipe scrolls the page; after a tap on the globe it turns it. */
+    .ski-globe canvas { display: block; width: 100%; height: 100%; border-radius: 16px; cursor: grab; touch-action: pan-y; }
+    .ski-globe canvas:focus { outline: none; touch-action: none; }
+    .ski-globe canvas:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+    .ski-globe canvas.hit { cursor: pointer; }
+    .ski-globe canvas.drag { cursor: grabbing; }
+    .ski-globe-names { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .ski-globe-names span { position: absolute; left: 0; top: 0; font-size: 12px; line-height: 18px; white-space: nowrap; text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 5px var(--bg); }
+    .ski-globe-tip { position: absolute; left: 0; top: 0; padding: 7px 11px; pointer-events: none; font-size: 0.9em; font-weight: 600; white-space: nowrap; background: var(--surface); border: 1px solid var(--border-accent); border-radius: 9px; }
+    .ski-globe-tip small { display: block; font-weight: 400; color: var(--text-dim); }
+    .ski-globe-hint { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 16px; pointer-events: none; font-size: 0.88em; white-space: nowrap; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; opacity: 0; transition: opacity 0.2s; }
+    .ski-globe-hint.on { opacity: 1; }
+    .ski-globe-zoom { position: absolute; right: 24px; bottom: 16px; display: grid; gap: 8px; }
+    .ski-globe-zoom button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; font: 400 22px/1 'Inter', sans-serif; cursor: pointer; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+    .ski-globe-zoom button:hover { border-color: var(--border-accent); }
+    .ski-globe-zoom button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
     /* ── Search and filters ──────────────────── */
     .ski-filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
     .ski-filters label { display: block; font-size: 0.82em; font-weight: 600; color: var(--text-dim); }
@@ -77,6 +97,8 @@
     @media (max-width: 760px) {
         .page-hero { padding-top: 110px; }
         .ski, .page-hero { padding-left: 16px; padding-right: 16px; }
+        .ski-globe { height: min(108vw, 62vh); min-height: 320px; margin-bottom: 24px; }
+        .ski-globe-zoom { right: 16px; bottom: 8px; }
         .ski-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .ski-filters label:first-child { grid-column: 1 / -1; }
         .ski-detail { grid-template-columns: minmax(0, 1fr); padding: 16px; }

@@ -14,7 +14,7 @@
     var PAGE = 48;
     var $ = function (id) { return document.getElementById(id); };
     var root = $('ski'), images = root.dataset.images, grid = $('ski-grid'), box = $('ski-box');
-    var all = [], shown = [], count = 0, byId = {};
+    var all = [], shown = [], count = 0, byId = {}, asked = null;
 
     function el(tag, cls, text) {
         var e = document.createElement(tag);
@@ -87,6 +87,12 @@
         grid.textContent = '';
         count = 0;
         more();
+        // For the globe (ski-globe.js): sorting alone doesn't change what it shows.
+        var now = [words.join(' '), country, type].join('|');
+        if (now !== asked) {
+            asked = now;
+            document.dispatchEvent(new CustomEvent('ski-shown', { detail: { shown: shown.slice(), filtered: now !== '||' } }));
+        }
     }
 
     function link(text, url) {
@@ -184,6 +190,7 @@
         all.forEach(function (r) {
             r.total = Object.keys(r.km).reduce(function (n, k) { return n + r.km[k]; }, 0);
             r.text = plain([r.name, r.en, r.town, r.region, r.country].join(' '));
+            r.facts = facts(r);
             byId[r.id] = r;
         });
         options($('ski-country'), 'country');

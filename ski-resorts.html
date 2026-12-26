@@ -15,8 +15,23 @@ ski_images: "https://ski.trailprint3d.com"
     <div class="page-hero">
         <p class="section-eyebrow">Slope maps</p>
         <h1>Ski resorts of the world</h1>
-        <p>4,885 resorts in 69 countries from above, with their slopes in difficulty colors. Search for yours and open it.</p>
+        <p>4,885 resorts in 69 countries from above, with their slopes in difficulty colors. Pick one on the globe or search the list below.</p>
     </div>
+
+    <!-- Shown by ski-globe.js, if the browser can draw it. -->
+    <section class="ski-globe" id="ski-globe" aria-label="Globe with all ski resorts" hidden>
+        <canvas id="ski-globe-canvas" tabindex="0" role="application" aria-label="Globe with a dot for every ski resort. Arrow keys turn it, plus and minus zoom. The same resorts are in the list below."></canvas>
+        <div class="ski-globe-names" id="ski-globe-names" aria-hidden="true"></div>
+        <p class="ski-globe-tip" id="ski-globe-tip" hidden></p>
+        <p class="ski-globe-hint" id="ski-globe-hint" aria-hidden="true">Click the globe to zoom with the wheel</p>
+        <div class="ski-globe-zoom">
+            <button id="ski-globe-in" type="button" aria-label="Zoom in">+</button>
+            <button id="ski-globe-out" type="button" aria-label="Zoom out">−</button>
+            <button id="ski-globe-all" type="button" aria-label="Show the whole globe" title="Whole globe">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 2.6 3.2 15.4 0 18M12 3c-3.2 2.6-3.2 15.4 0 18"/></svg>
+            </button>
+        </div>
+    </section>
 
     <div class="ski" id="ski" data-images="{{ page.ski_images }}">
         <form class="ski-filters" id="ski-filters">
@@ -46,6 +61,7 @@ ski_images: "https://ski.trailprint3d.com"
             Slopes, lifts and resort names: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> and <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps Foundation</a>.
             Forest, water and towns: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.
             Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>.
+            Globe: made with <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.
             The maps show what is mapped there and can be incomplete or out of date. Don't use them to find your way on the mountain.
         </p>
     </div>
@@ -69,4 +85,5 @@ ski_images: "https://ski.trailprint3d.com"
         </div>
     </dialog>
 
+    <script src="/ski-globe.js" defer></script>
     <script src="/ski-resorts.js" defer></script>
