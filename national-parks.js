@@ -38,7 +38,7 @@
             high: function (a, b) { return highest(b) - highest(a) || byName(a, b); }
         },
         alt: function (r, big) {
-            return (big ? '3D terrain block of ' : '3D terrain of ') + r.spots[0].name + ' in ' + r.name + ' National Park';
+            return (big ? '3D map made with TrailPrint3D: ' : '3D map of ') + r.spots[0].name + ' in ' + r.name + ' National Park';
         },
         details: function (r, spots, about) {
             spots.append(el('h3', '', r.spots.length === 1 ? 'Print spot' : 'Print spots'));

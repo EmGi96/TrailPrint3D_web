@@ -283,7 +283,8 @@ OpenStreetMap, Overture Maps, ESA WorldCover and Terrain Tiles on the page.
 `national-parks.json` has one park per line (fields explained at the top of
 `national-parks.js`). The parks and their print spots are hand-picked; borders,
 sizes and most positions come from Overture Maps. The pictures (27 MB) are in
-`images/national-parks/`: `img` and `thumb` show a print spot as a 3D block,
-`map` the whole park with its border. Their file names are the park's `id`, with
+`images/national-parks/`: `img` and `thumb` show a print spot in the web app's
+Post-processing view, rendered with `scripts/app-render/render-app.mjs` (it needs
+a real Chrome), `map` the whole park with its border. Their file names are the park's `id`, with
 `-2`, `-3` for further spots. Keep the credit to OpenStreetMap, Overture Maps,
-ESA WorldCover and Terrain Tiles, and don't use logos of park services.
+Mapterhorn, ESA WorldCover and Terrain Tiles, and don't use logos of park services.
