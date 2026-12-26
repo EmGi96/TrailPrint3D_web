@@ -54,7 +54,18 @@
             TrailPrint3D
         </a>
         {% unless page.minimal_nav %}
+        {%- assign coverage_pages = site.pages | where_exp: "p", "p.coverage_name" | sort: "coverage_order" %}
         <ul class="nav-links">
+            <!-- Lists every page with coverage_name in its front matter, see "Coverage menu" in AGENTS.md -->
+            <li class="nav-group">
+                <button type="button" class="nav-group-btn{% if page.coverage_name %} nav-active{% endif %}" id="nav-coverage-btn" aria-expanded="false" aria-controls="nav-coverage">Coverage<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <ul class="nav-group-list" id="nav-coverage" hidden>
+                    {%- for p in coverage_pages %}
+                    <li><a href="{{ p.url }}"{% if p.url == page.url %} class="nav-active" aria-current="page"{% endif %}>{{ p.coverage_name }}<small>{{ p.coverage_text }}</small></a></li>
+                    {%- endfor %}
+                    <li><a href="https://app.trailprint3d.com/coverage.html" target="_blank" rel="noopener">Map coverage<small>Where detailed map data is available</small></a></li>
+                </ul>
+            </li>
             <li><a href="/howto.html"{% if page.nav_active == 'howto' %} class="nav-active"{% endif %}>How To</a></li>
             <li><a href="/examples.html"{% if page.nav_active == 'examples' %} class="nav-active"{% endif %}>Examples</a></li>
             <li><a href="/filaments.html"{% if page.nav_active == 'filaments' %} class="nav-active"{% endif %}>Filaments</a></li>
@@ -127,6 +138,30 @@
             }, { threshold: 0.1 });
             document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
         });
+    </script>
+
+    <script>
+        (function() {
+            var btn = document.getElementById('nav-coverage-btn');
+            if (!btn) return;
+            var list = document.getElementById('nav-coverage');
+            function show(open) {
+                list.hidden = !open;
+                btn.setAttribute('aria-expanded', open);
+            }
+            btn.addEventListener('click', function() { show(list.hidden); });
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.nav-group')) show(false);
+            });
+            btn.parentElement.addEventListener('focusout', function(e) {
+                if (e.relatedTarget && !this.contains(e.relatedTarget)) show(false);
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key !== 'Escape' || list.hidden) return;
+                if (list.contains(document.activeElement)) btn.focus();
+                show(false);
+            });
+        })();
     </script>
 
     <script>
