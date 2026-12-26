@@ -12,6 +12,7 @@
     function area(r) { return number(r.km2 < 10 ? r.km2 : Math.round(r.km2)) + ' km²'; }
     function show(spot) {
         return {
+            shape: 'square',
             settings: { elementSource: 'OVERTURE', scaleElevation: spot.scale },
             advanced: {},
             elements: {

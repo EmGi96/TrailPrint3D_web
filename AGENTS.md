@@ -269,6 +269,60 @@ place's address (`#resort-<id>`), which opens the same details as a card.
 Without WebGL the globe stays hidden. Keep the page scrollable: the wheel zooms
 only after a click on the globe, a swipe up or down turns it only after a tap.
 
+### Pictures of place pages: rendered by the web app
+
+New pictures of places are renders from the web app itself, not drawn by a
+script or an image generator, so that they look like the visitor's own map in
+Post-processing. The islands, national parks and mountains pages use this look;
+keep to it for new pages. (Ski resorts, race tracks and trails have older,
+drawn pictures.)
+
+The look:
+
+- The map as the app's Post-processing view shows it: the app's own colors and
+  light, dark gray background with the grid. No buttons, text or size arrows,
+  and no retouching afterwards.
+- Square map: the place's `box` is square in km, and the app link says
+  `shape: 'square'`.
+- Camera: from the south-south-east, about 47 degrees above the horizon
+  (direction `.35, 1, .85` in `app-capture.js`). The whole map is centered and
+  fills about 90% of the picture's width or height, with no peak or corner cut
+  off.
+- Camera for mountains: about 27 degrees above the horizon (height `.5`), so
+  that the peak stands out, and turned to the mountain's known side (`view` in
+  `mountains.json`). Nothing else changes.
+- Elements: forest, scree, water and glacier on. Roads, buildings, city,
+  greenspace and farmland off. Islands also have ocean and beach on.
+- Element source Overture; for maps over 100 km ESA WorldCover, because the app
+  leaves out forest above that size.
+- Elevation scale: 1 for mountains, more for flat places so that the relief
+  shows. It is stored per place (`scale`), and the page's app button uses the
+  same value.
+- Sizes: `img` 1200x900 and `thumb` 480x360, WebP, scaled down from a
+  screenshot at twice the size. File name = the place's `id`.
+
+The picture and the page's app button must open the same map: when `box`,
+`scale` or the elements change, render the picture again.
+
+How to make them:
+
+1. Make a list `[{ "id": "...", "url": "<app link>" }]` with the page's own
+   `Places.appLink`; `scripts/app-render/park-links.js` does it for the parks.
+2. On a PC with a graphics card and Chrome, outside the repo:
+   `npm i playwright-core`, then
+   `node render-app.mjs <list.json> <out folder> 1 <a few ids>`. Look at these
+   first, then run it without ids. It skips finished maps, so it can be stopped
+   and started again.
+3. At most two maps at once on all computers together, to spare the map
+   servers. Stop when a server answers 429.
+4. Keep `/api/track` and `sendBeacon` blocked, as the script does: the app
+   counts every map in the usage stats, even when analytics are declined.
+5. Read the logs (`log/<id>.json`): `osm` above 0 or no `overture` means the app
+   fell back to OpenStreetMap, `tilesBad` means missing heights. Then look at
+   the pictures for gaps, flat or empty maps and wrong places.
+6. Credits on the page: OpenStreetMap, Overture Maps and Mapterhorn (heights),
+   and ESA WorldCover where it was used.
+
 ### Ski resorts
 
 `ski-resorts.json` has one resort per line (fields explained at the top of
@@ -284,7 +338,41 @@ OpenStreetMap, Overture Maps, ESA WorldCover and Terrain Tiles on the page.
 `national-parks.js`). The parks and their print spots are hand-picked; borders,
 sizes and most positions come from Overture Maps. The pictures (27 MB) are in
 `images/national-parks/`: `img` and `thumb` show a print spot in the web app's
-Post-processing view, rendered with `scripts/app-render/render-app.mjs` (it needs
-a real Chrome), `map` the whole park with its border. Their file names are the park's `id`, with
-`-2`, `-3` for further spots. Keep the credit to OpenStreetMap, Overture Maps,
+Post-processing view (see "Pictures of place pages"), `map` the whole park with
+its border. Their file names are the park's `id`, with `-2`, `-3` for further
+spots. Keep the credit to OpenStreetMap, Overture Maps,
 Mapterhorn, ESA WorldCover and Terrain Tiles, and don't use logos of park services.
+
+### Race tracks
+
+`race-tracks.json` has one track per line (fields explained at the top of
+`race-tracks.js`). The pictures are in `images/race-tracks/`, named by `id`.
+The laps come from OpenStreetMap (ODbL), so keep that credit, also in the GPX
+file the page offers, and the ones for ESA WorldCover and Terrain Tiles.
+
+Series and event names and logos are trade marks ("F1", "Formula 1", "Grand
+Prix", "MotoGP", "NASCAR" and so on): don't use them on this page or anywhere else on
+the site, in titles, addresses or picture names. Track names only say which place a map shows. Keep the
+"unofficial" note in the credits.
+
+### Famous mountains
+
+`mountains.json` has one mountain per line, the best known first (fields
+explained at the top of `mountains.js`). A mountain's `id` is part of its
+address and the file name of its pictures in `images/mountains/` (`img/` and
+`thumb/`), so don't change ids. Places come from Overture Maps; published
+heights were compared with the ones there. The pictures are drawn from
+Copernicus GLO-30 or Terrain Tiles and ESA WorldCover (keep the credits on the
+page) by scripts that are not in this repo (project files,
+`mountain-page/scripts`). `box` is the area in the picture and in the app link:
+if one changes, redraw the other.
+
+### Long-distance trails
+
+`trails.json` has one trail per line, best known first (fields explained at the
+top of `trails.js`). It is made from OpenStreetMap route relations, so it stays
+under the ODbL: keep the credit and the license link on the page. The app button
+puts the simplified route in the link (`trail`), which app 1.06.03 and later
+import; older ones only draw the area. Links over 8,000 characters are refused
+by the app, so keep `lines` under 4,300 characters per trail. The pictures are in
+`images/trails/`, named after the trail's `id`.

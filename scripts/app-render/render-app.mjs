@@ -1,3 +1,4 @@
+// The look and the rules (camera, elements, sizes, map servers): AGENTS.md, "Pictures of place pages".
 // Renders maps with the live web app in a real Chrome and saves the Post-processing view.
 //   node render-app.mjs <list.json> <out folder> [pages at once, default 2] [only these ids, comma separated]
 // list.json: [{ "id": "yosemite", "url": "https://app.trailprint3d.com/#map=..." }, ...]
