@@ -4,7 +4,7 @@
 // Writes <out>/img/<id>.webp (1200x900), <out>/thumb/<id>.webp (480x360) and <out>/log/<id>.json (where the
 // elements came from, warnings).
 // Maps that are already there are skipped, so it can be stopped and started again.
-// Needs: npm i playwright-core, and Chrome. Nothing is counted in the app's usage stats: /api/track,
+// Needs: npm i playwright-core, and Chrome (or Edge: set BROWSER_CHANNEL=msedge). Nothing is counted in the app's usage stats: /api/track,
 // sendBeacon and Google Analytics are blocked. Use Chrome, not the Claude app's built-in browser:
 // there Overture maps silently fall back to OpenStreetMap (no nested workers).
 import fs from 'node:fs';import path from 'node:path';import { chromium } from 'playwright-core';
@@ -13,9 +13,9 @@ const want = only && new Set(only.split(','));
 const jobs = JSON.parse(fs.readFileSync(list, 'utf8')).filter((j) => (!want || want.has(j.id)) && !fs.existsSync(path.join(out, 'log', j.id + '.json')));
 for (const d of ['img', 'thumb', 'log']) fs.mkdirSync(path.join(out, d), { recursive: true });
 const capture = fs.readFileSync(new URL('./app-capture.js', import.meta.url), 'utf8');
-const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=d3d11'] });
+const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true, args: ['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=d3d11'] });
 const blank = await (await browser.newContext()).newPage(); // turns the screenshots into WebP
-const total = jobs.length; let done = 0;
+const total = jobs.length; let done = 0, limited = ''; // a server that answers 429 (too many requests) stops the run
 async function one(job) {
   // a fresh context per map: no settings are left over from the map before
   const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2, locale: 'en-US' });
@@ -25,6 +25,7 @@ async function one(job) {
     await ctx.addInitScript(() => { navigator.sendBeacon = () => true; });
     ctx.on('response', (r) => {
       const u = r.url(), bad = r.status() >= 400;
+      if (r.status() === 429 && !limited) { limited = new URL(u).host; jobs.length = 0; console.log('STOP: 429 from', limited, 'at', job.id); }
       if (/\/api\/overture/.test(u)) bad ? info.overtureBad++ : info.overture++;
       else if (/overpass/.test(u)) info.osm++;
       else if (/planetarycomputer|worldcover/i.test(u)) info.worldcover++;
@@ -42,6 +43,7 @@ async function one(job) {
     await page.waitForSelector('#viewport canvas', { timeout: 60000 });
     await page.waitForTimeout(4000);
     info.text = (await page.evaluate(() => [...document.querySelectorAll('[class*=toast],[class*=warn],[role=alert],[role=status]')].map((e) => e.textContent.trim()).filter(Boolean).join(' | '))).slice(0, 600);
+    if (limited) throw new Error('stopped, 429 from ' + limited);
     await page.evaluate(`(async()=>{${capture}})()`);
     await page.waitForTimeout(600);
     const png = (await page.screenshot({ type: 'png' })).toString('base64');
@@ -59,3 +61,4 @@ async function one(job) {
 }
 await Promise.all(Array.from({ length: +n }, async () => { while (jobs.length) await one(jobs.shift()); }));
 await browser.close();
+if (limited) process.exitCode = 2;
