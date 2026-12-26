@@ -226,6 +226,22 @@ adding a page elsewhere doesn't put it there automatically. Pages marked
 `noindex: true` (e.g. `impressum.html`, `privacy-policy.html`) should be left
 out of it.
 
+### Coverage menu
+
+"Coverage" in the top bar lists every page that has these lines in its front
+matter, so a new page joins the menu by itself once it is merged:
+
+```yaml
+coverage_name: Ski resorts
+coverage_text: Slope maps of 4,885 resorts   # one short line under the name
+coverage_order: 10                            # smaller = higher up
+```
+
+The last entry, the web app's map coverage page, is written in
+`_layouts/default.html`. Below 960px "Coverage" is the only entry left in the
+bar. The web app has the same list in its own menu (`src/pages/siteMenu.ts`
+there), which needs each new page added by hand.
+
 ## Conventions
 
 - No JS framework/build step — vanilla HTML/CSS/JS only, inline `<script>`
@@ -286,3 +302,25 @@ are in `images/islands/`. A picture's file name is the island's `id`, so don't
 rename ids without renaming the pictures. The list and the pictures are made by scripts outside this repo
 (project files, `islands-page/scripts/`). Keep the credit to OpenStreetMap,
 Overture Maps, ESA WorldCover, Copernicus DEM and Terrain Tiles on the page.
+
+### Race tracks
+
+`race-tracks.json` has one track per line (fields explained at the top of
+`race-tracks.js`). The pictures are in `images/race-tracks/`, named by `id`.
+The laps come from OpenStreetMap (ODbL), so keep that credit, also in the GPX
+file the page offers, and the ones for ESA WorldCover and Terrain Tiles.
+
+Series and event names and logos are trade marks ("F1", "Formula 1", "Grand
+Prix", "MotoGP", "NASCAR" and so on): don't use them on this page or anywhere else on
+the site, in titles, addresses or picture names. Track names only say which place a map shows. Keep the
+"unofficial" note in the credits.
+
+### Long-distance trails
+
+`trails.json` has one trail per line, best known first (fields explained at the
+top of `trails.js`). It is made from OpenStreetMap route relations, so it stays
+under the ODbL: keep the credit and the license link on the page. The app button
+puts the simplified route in the link (`trail`), which app 1.06.03 and later
+import; older ones only draw the area. Links over 8,000 characters are refused
+by the app, so keep `lines` under 4,300 characters per trail. The pictures are in
+`images/trails/`, named after the trail's `id`.

@@ -47,6 +47,7 @@
         app: function (r) {
             var big = r.size > 100;
             return {
+                shape: 'square',
                 settings: { elementSource: big ? 'WORLDCOVER' : 'OVERTURE', scaleElevation: r.scale },
                 advanced: { elOActive: true, elXBeachActive: true },
                 elements: {
