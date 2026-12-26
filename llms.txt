@@ -15,7 +15,6 @@ A Premium tier (via Patreon subscription) adds: multi-GPX "MultiGeneration" maps
 - [How To](https://trailprint3d.com/howto.html): step-by-step installation and usage guide covering every setting
 - [Examples](https://trailprint3d.com/examples.html): gallery of maps made with TrailPrint3D
 - [Ski Resorts](https://trailprint3d.com/ski-resorts.html): searchable list of 4,885 ski resorts with a top view slope map of each
-- [Famous Mountains](https://trailprint3d.com/mountains.html): searchable list of 340 famous mountains with height, place and a 3D relief picture of each
 - [Filaments](https://trailprint3d.com/filaments.html): recommended filaments for printing terrain maps
 - [Changelog](https://trailprint3d.com/changelog.html): full version history of the web app and the Blender add-on
 - [Attribution](https://trailprint3d.com/attribution.html): third-party data sources and licensing terms (OpenStreetMap, elevation providers, etc.)
