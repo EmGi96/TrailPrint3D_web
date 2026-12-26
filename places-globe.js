@@ -118,7 +118,7 @@
     function buffer(data) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; }
     function attribute(i, size, type, norm, stride, offset) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, size, type, norm, stride, offset); }
 
-    var quad, dots = {}, coast = null, borders = null, spots = null;
+    var quad, dots = {}, coast = null, borders = null, routes = null, spots = null;
     function drawDots(d, fade) {
         if (!d || fade <= 0.01) return;
         use(earth, fade);
@@ -148,6 +148,7 @@
         drawDots(dots.coarse, 1 - close); drawDots(dots.fine, close * (0.22 + 0.78 * smooth((alt - 0.1) / 0.5)));
         var near = smooth((1.5 - alt) / 1.0);
         drawLines(coast, 0.55, 0.95, 0.78, 0.8, near); drawLines(borders, 0.45, 0.72, 0.66, 0.6, near);
+        drawLines(routes, 1.0, 0.62, 0.20, 0.95, 1);
         if (!spots) return;
         use(marks, 1);
         gl.uniform1f(marks.u.size, dpr * (0.8 + 1.0 * Math.pow(clamp(1 - alt / 2.1, 0, 1), 2)));
@@ -255,6 +256,25 @@
         json('/ski-globe/lines.json').then(function (d) { coast = strokes(d.coast); borders = strokes(d.borders); wake(); }).catch(function () { });
         loadDots('fine', '/ski-globe/land-fine.json').catch(function () { });
     }
+    /** An encoded polyline (5 decimals) in the form that strokes() reads: [lon, lat, then the steps], in 1/100 degree. */
+    function decode(text) {
+        var out = [], i = 0;
+        while (i < text.length) {
+            var pair = [0, 0].map(function () {
+                var v = 0, shift = 0, c;
+                do { c = text.charCodeAt(i++) - 63; v += (c & 31) * Math.pow(2, shift); shift += 5; } while (c >= 32);
+                return (v % 2 ? -(v + 1) / 2 : v / 2) / 1000;
+            });
+            out.push(pair[1], pair[0]);
+        }
+        return out;
+    }
+    function setRoutes() {
+        if (routes) gl.deleteBuffer(routes.b);
+        var list = [];
+        places.forEach(function (r) { (r.lines || []).forEach(function (l) { list.push(decode(l)); }); });
+        routes = list.length ? strokes(list) : null;
+    }
     function setSpots() {
         var v = new Float32Array(places.length * 4);
         places.forEach(function (r, i) { v.set(r.at, i * 4); v[i * 4 + 3] = r.dot; });
@@ -270,7 +290,7 @@
             r.dot = r.dot || 9;
             return r;
         }).sort(function (a, b) { return a.weight - b.weight; });   // the largest on top
-        setSpots();
+        setSpots(); setRoutes();
         if (e.detail.filtered && places.length) {
             var c = [0, 0, 0], far = 0;
             places.forEach(function (r) { c[0] += r.at[0]; c[1] += r.at[1]; c[2] += r.at[2]; });
@@ -393,7 +413,7 @@
         shaders();
         quad = buffer(new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]));
         Object.keys(dots).forEach(function (k) { dots[k].b = buffer(dots[k].data); });
-        [coast, borders].forEach(function (l) { if (l) l.b = buffer(l.data); });
+        [coast, borders, routes].forEach(function (l) { if (l) l.b = buffer(l.data); });
         spots = null; setSpots();
     }
     canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); lost = true; });

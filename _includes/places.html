@@ -57,7 +57,7 @@
         <img class="pl-big" id="pl-big" width="1200" height="900" alt="">
         <div class="pl-make">
             <a class="pl-app" id="pl-app" target="_blank" rel="noopener">Make a 3D map of this {{ p.one }}</a>
-            <p>Opens the free TrailPrint3D web app with this area already drawn.</p>
+            <p>{{ p.app_note | default: 'Opens the free TrailPrint3D web app with this area already drawn.' }}</p>
         </div>
         <div class="pl-detail">
             <div id="pl-left"></div>
