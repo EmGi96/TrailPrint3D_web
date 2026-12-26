@@ -1,0 +1,46 @@
+---
+layout: default
+title: "Long-Distance Trails of the World — Route Maps | TrailPrint3D"
+description: "Route maps of 80 famous long-distance trails, from the Camino de Santiago to the Appalachian Trail, with length, climb and highest point."
+og_title: "Long-Distance Trails of the World — Route Maps"
+og_description: "Route maps of 80 famous long-distance trails, with length, climb and highest point."
+og_url: "https://trailprint3d.com/trails.html"
+canonical: "https://trailprint3d.com/trails.html"
+page_styles: places
+places:
+  script: /trails.js
+  list: /trails.json
+  # <images>/img/<id>.webp (1200x900) and <images>/thumb/<id>.webp (480x360)
+  images: "/images/trails"
+  one: trail
+  many: trails
+  one_long: long-distance trail
+  many_long: long-distance trails
+  search: Trail or country
+  app_note: "Opens the free TrailPrint3D web app with the area and the trail already on the map."
+  filters:
+    - { field: continent, label: Continent, all: All continents }
+    - { field: countries, label: Country, all: All countries }
+    - { field: size, label: Length, all: Any length }
+  sorts:
+    known: Best known first
+    long: Longest first
+    short: Shortest first
+    climb: Most climbing
+    high: Highest first
+    name: Name
+---
+
+    <!-- ── Page Hero ────────────────────────────────────── -->
+    <div class="page-hero">
+        <p class="section-eyebrow">Route maps</p>
+        <h1>Long-distance trails of the world</h1>
+        <p>80 famous trails in 34 countries, from a three-day trek to a walk across a continent. Pick one on the globe or search the list below.</p>
+    </div>
+
+{% capture places_source %}            Routes: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. The <a href="/trails.json">trail list</a> is made from their data and available under the same license, the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.
+            Forest, water and towns: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.
+            Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>.
+            Globe: made with <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.
+            Lengths and climbs are rounded. The routes are simplified and can be incomplete or out of date. Don't use them to find your way.{% endcapture %}
+{% include places.html %}
