@@ -289,3 +289,13 @@ Series and event names and logos are trade marks ("F1", "Formula 1", "Grand
 Prix", "MotoGP", "NASCAR" and so on): don't use them on this page or anywhere else on
 the site, in titles, addresses or picture names. Track names only say which place a map shows. Keep the
 "unofficial" note in the credits.
+
+### Long-distance trails
+
+`trails.json` has one trail per line, best known first (fields explained at the
+top of `trails.js`). It is made from OpenStreetMap route relations, so it stays
+under the ODbL: keep the credit and the license link on the page. The app button
+puts the simplified route in the link (`trail`), which app 1.06.03 and later
+import; older ones only draw the area. Links over 8,000 characters are refused
+by the app, so keep `lines` under 4,300 characters per trail. The pictures are in
+`images/trails/`, named after the trail's `id`.
