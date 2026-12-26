@@ -352,6 +352,17 @@ page's front matter. A picture's file name is the resort's `id`, so never
 renumber the ids without replacing the pictures. Keep the credit to
 OpenStreetMap, Overture Maps, ESA WorldCover and Terrain Tiles on the page.
 
+### Islands
+
+`islands.json` has one island per line, the best known first (fields explained
+at the top of `islands.js`). `box` is the area in the picture and in the app
+link: if one changes, render the other again. The pictures in `images/islands/`
+are named after the island's `id`, so don't rename ids without renaming the
+pictures. They show the web app's Post-processing view (see "Pictures of place
+pages"). The list is made by scripts outside this repo (project files,
+`islands-page/scripts/`). Keep the credit to OpenStreetMap, Overture Maps,
+Mapterhorn, ESA WorldCover, Copernicus DEM and Terrain Tiles on the page.
+
 ### National parks
 
 `national-parks.json` has one park per line (fields explained at the top of
