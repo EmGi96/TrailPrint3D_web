@@ -290,7 +290,6 @@ Prix", "MotoGP", "NASCAR" and so on): don't use them on this page or anywhere el
 the site, in titles, addresses or picture names. Track names only say which place a map shows. Keep the
 "unofficial" note in the credits.
 
-<<<<<<< HEAD
 ### Famous mountains
 
 `mountains.json` has one mountain per line, the best known first (fields
@@ -302,7 +301,7 @@ Copernicus GLO-30 or Terrain Tiles and ESA WorldCover (keep the credits on the
 page) by scripts that are not in this repo (project files,
 `mountain-page/scripts`). `box` is the area in the picture and in the app link:
 if one changes, redraw the other.
-=======
+
 ### Long-distance trails
 
 `trails.json` has one trail per line, best known first (fields explained at the
@@ -312,4 +311,3 @@ puts the simplified route in the link (`trail`), which app 1.06.03 and later
 import; older ones only draw the area. Links over 8,000 characters are refused
 by the app, so keep `lines` under 4,300 characters per trail. The pictures are in
 `images/trails/`, named after the trail's `id`.
->>>>>>> origin/main
