@@ -1,0 +1,52 @@
+---
+layout: default
+title: "National Parks in 3D — Maps and Print Spots | TrailPrint3D"
+description: "198 famous national parks in 55 countries as 3D terrain, with their borders and the best spots for a 3D printed map."
+og_title: "National Parks in 3D — Maps and Print Spots"
+og_description: "198 famous national parks in 55 countries as 3D terrain, with the best spots for a 3D printed map."
+og_url: "https://trailprint3d.com/national-parks.html"
+canonical: "https://trailprint3d.com/national-parks.html"
+page_styles: places
+places:
+  script: /national-parks.js
+  list: /national-parks.json
+  # <images>/img/<id>.webp (1200x900), <images>/thumb/<id>.webp (480x360) and <images>/map/<id>.webp (800x600)
+  images: "/images/national-parks"
+  one: park
+  many: parks
+  one_long: national park
+  many_long: national parks
+  search: Park, place or country
+  app_note: "Opens the free TrailPrint3D web app with the area in the picture already drawn."
+  filters:
+    - { field: continent, label: Continent, all: All continents }
+    - { field: country, label: Country, all: All countries }
+    - { field: land, label: Landscape, all: All landscapes }
+  sorts:
+    top: Best known first
+    name: Name
+    size: Largest first
+    high: Highest first
+---
+
+    <style>
+        .np-spot { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; margin-bottom: 14px; }
+        .np-spot img { display: block; width: 120px; height: 90px; object-fit: cover; border-radius: 8px; }
+        .pl-detail .np-spot p { margin: 0 0 3px; }
+        .pl-detail .np-spot strong { color: var(--text); }
+        .np-map { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; margin: 12px 0 8px; border-radius: 10px; }
+    </style>
+
+    <!-- ── Page Hero ────────────────────────────────────── -->
+    <div class="page-hero">
+        <p class="section-eyebrow">3D terrain</p>
+        <h1>National parks in 3D</h1>
+        <p>198 famous parks in 55 countries and the spots in them that make a good 3D print. Pick one on the globe or search the list below.</p>
+    </div>
+
+{% capture places_source %}            Park names, borders and places: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> and <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps Foundation</a>.
+            Forest, water and towns: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.
+            Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>.
+            Globe: made with <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.
+            This page is not connected to any park or park service. Borders and sizes are taken from the map data and can differ from the official ones. Flat areas are drawn higher than they are, so that their shape shows.{% endcapture %}
+{% include places.html %}
