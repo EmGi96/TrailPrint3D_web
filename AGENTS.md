@@ -292,7 +292,9 @@ The look:
   that the peak stands out, and turned to the mountain's known side (`view` in
   `mountains.json`). Nothing else changes.
 - Elements: forest, scree, water and glacier on. Roads, buildings, city,
-  greenspace and farmland off. Islands also have ocean and beach on.
+  greenspace and farmland off. At the sea also ocean, set in the link itself
+  (`elOActive: true`), because a visitor may have it switched off; islands also
+  have beach on.
 - Element source Overture; for maps over 100 km ESA WorldCover, because the app
   leaves out forest above that size.
 - Elevation scale: 1 for mountains, more for flat places so that the relief

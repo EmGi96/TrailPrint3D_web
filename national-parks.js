@@ -14,7 +14,8 @@
         return {
             shape: 'square',
             settings: { elementSource: 'OVERTURE', scaleElevation: spot.scale },
-            advanced: {},
+            // Ocean on, also for visitors who switched it off earlier: otherwise only bays are blue.
+            advanced: { elOActive: true },
             elements: {
                 forest: true, scree: true, water: true, glacier: true, extras: false,
                 roads: false, buildings: false, city: false, greenspace: false, farmland: false, mountain: false
