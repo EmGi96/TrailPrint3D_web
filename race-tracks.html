@@ -1,0 +1,43 @@
+---
+layout: default
+title: "Race Tracks of the World — Circuit Maps | TrailPrint3D"
+description: "Top view maps of 79 famous race tracks in 31 countries, with the course of each circuit on its real terrain. Pick one and make a 3D map of it."
+og_title: "Race Tracks of the World — Circuit Maps"
+og_description: "Top view maps of 79 famous race tracks in 31 countries, with the course of each circuit on its real terrain."
+og_url: "https://trailprint3d.com/race-tracks.html"
+canonical: "https://trailprint3d.com/race-tracks.html"
+page_styles: places
+places:
+  script: /race-tracks.js
+  list: /race-tracks.json
+  # <images>/img/<id>.webp (1200x900) and <images>/thumb/<id>.webp (480x360), in this repo
+  images: "/images/race-tracks"
+  one: track
+  many: tracks
+  one_long: race track
+  many_long: race tracks
+  search: Track, town or country
+  filters:
+    - { field: country, label: Country, all: All countries }
+    - { field: type, label: Type, all: All types }
+  sorts:
+    long: Longest first
+    name: Name
+    climb: Most hilly first
+    short: Shortest first
+---
+
+    <!-- ── Page Hero ────────────────────────────────────── -->
+    <div class="page-hero">
+        <p class="section-eyebrow">Circuit maps</p>
+        <h1>Race tracks of the world</h1>
+        <p>79 famous circuits in 31 countries from above, on their real terrain. Pick one on the globe or search the list below.</p>
+    </div>
+
+{% capture places_source %}            Tracks: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.
+            Forest, water and towns: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.
+            Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>.
+            Globe: made with <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.
+            Lengths and heights are measured on the map and can differ a little from the official ones.
+            This page is unofficial. TrailPrint3D is not connected with, or endorsed by, any track, racing series or event. Track names are used only to say which place a map shows, and belong to their owners.{% endcapture %}
+{% include places.html %}
