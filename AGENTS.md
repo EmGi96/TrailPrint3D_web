@@ -287,8 +287,10 @@ The look:
 - Camera: from the south-south-east, about 47 degrees above the horizon
   (direction `.35, 1, .85` in `app-capture.js`). The whole map is centered and
   fills about 90% of the picture's width or height, with no peak or corner cut
-  off. Mountains may turn the camera to the mountain's known side; nothing else
-  changes.
+  off.
+- Camera for mountains: about 27 degrees above the horizon (height `.5`), so
+  that the peak stands out, and turned to the mountain's known side (`view` in
+  `mountains.json`). Nothing else changes.
 - Elements: forest, scree, water and glacier on. Roads, buildings, city,
   greenspace and farmland off. Islands also have ocean and beach on.
 - Element source Overture; for maps over 100 km ESA WorldCover, because the app
