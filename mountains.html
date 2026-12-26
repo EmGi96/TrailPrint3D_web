@@ -1,0 +1,45 @@
+---
+layout: default
+title: "Famous Mountains of the World — 3D Relief Maps | TrailPrint3D"
+description: "340 famous mountains as 3D relief maps: Matterhorn, Everest, Mount Fuji, all 4,000 m peaks of the Alps, volcanoes and Colorado's fourteeners."
+og_title: "Famous Mountains of the World — 3D Relief Maps"
+og_description: "340 famous mountains as 3D relief maps, from the Matterhorn to Mount Everest."
+og_image: "https://trailprint3d.com/images/mountains/img/matterhorn.webp"
+og_url: "https://trailprint3d.com/mountains.html"
+canonical: "https://trailprint3d.com/mountains.html"
+page_styles: places
+places:
+  script: /mountains.js
+  list: /mountains.json
+  # The pictures: <images>/img/<id>.webp (1200x900) and <images>/thumb/<id>.webp (480x360)
+  images: /images/mountains
+  one: mountain
+  many: mountains
+  one_long: mountain
+  many_long: mountains
+  search: Mountain, range or country
+  app_note: Opens the free TrailPrint3D web app with this area already drawn, ready to print in 3D.
+  filters:
+    - { field: group, label: Group, all: All groups }
+    - { field: country, label: Country, all: All countries }
+  sorts:
+    known: Best known first
+    high: Highest first
+    name: Name
+---
+
+    <style>.pl-pic, .pl-big { background: #16302a; }</style>
+
+    <!-- ── Page Hero ────────────────────────────────────── -->
+    <div class="page-hero">
+        <p class="section-eyebrow">Relief maps</p>
+        <h1>Famous mountains of the world</h1>
+        <p>340 mountains in 69 countries, each cut out of the terrain like a printed map. Pick one on the globe or search the list below.</p>
+    </div>
+
+{% capture places_source %}            Names and places: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> and <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps Foundation</a>.
+            Forest, snow and water: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.
+            Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> and <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus WorldDEM-30</a>, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.
+            Globe: made with <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.
+            The heights in the pictures are true to scale, not exaggerated. Published heights can differ by a few meters.{% endcapture %}
+{% include places.html %}

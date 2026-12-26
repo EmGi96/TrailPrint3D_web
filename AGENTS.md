@@ -289,3 +289,15 @@ Series and event names and logos are trade marks ("F1", "Formula 1", "Grand
 Prix", "MotoGP", "NASCAR" and so on): don't use them on this page or anywhere else on
 the site, in titles, addresses or picture names. Track names only say which place a map shows. Keep the
 "unofficial" note in the credits.
+
+### Famous mountains
+
+`mountains.json` has one mountain per line, the best known first (fields
+explained at the top of `mountains.js`). A mountain's `id` is part of its
+address and the file name of its pictures in `images/mountains/` (`img/` and
+`thumb/`), so don't change ids. Places come from Overture Maps; published
+heights were compared with the ones there. The pictures are drawn from
+Copernicus GLO-30 or Terrain Tiles and ESA WorldCover (keep the credits on the
+page) by scripts that are not in this repo (project files,
+`mountain-page/scripts`). `box` is the area in the picture and in the app link:
+if one changes, redraw the other.
