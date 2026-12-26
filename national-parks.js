@@ -14,8 +14,9 @@
         return {
             shape: 'square',
             settings: { elementSource: 'OVERTURE', scaleElevation: spot.scale },
-            // Ocean on, also for visitors who switched it off earlier: otherwise only bays are blue.
-            advanced: { elOActive: true },
+            // Set here in case a visitor's browser remembers other values: ocean on, and no
+            // "Smooth outlines", which pulls the sea away from the map's edge.
+            advanced: { elOActive: true, colOsmSmoothing: 0 },
             elements: {
                 forest: true, scree: true, water: true, glacier: true, extras: false,
                 roads: false, buildings: false, city: false, greenspace: false, farmland: false, mountain: false

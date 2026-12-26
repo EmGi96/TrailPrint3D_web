@@ -295,6 +295,8 @@ The look:
   greenspace and farmland off. At the sea also ocean, set in the link itself
   (`elOActive: true`), because a visitor may have it switched off; islands also
   have beach on.
+- "Smooth outlines" at 0, also in the link (`colOsmSmoothing: 0`): above 0 the
+  sea can end before the map's edge.
 - Element source Overture; for maps over 100 km ESA WorldCover, because the app
   leaves out forest above that size.
 - Elevation scale: 1 for mountains, more for flat places so that the relief
