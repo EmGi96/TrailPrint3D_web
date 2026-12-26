@@ -285,6 +285,64 @@ place's address (`#resort-<id>`), which opens the same details as a card.
 Without WebGL the globe stays hidden. Keep the page scrollable: the wheel zooms
 only after a click on the globe, a swipe up or down turns it only after a tap.
 
+### Pictures of place pages: rendered by the web app
+
+New pictures of places are renders from the web app itself, not drawn by a
+script or an image generator, so that they look like the visitor's own map in
+Post-processing. The islands, national parks and mountains pages use this look;
+keep to it for new pages. (Ski resorts, race tracks and trails have older,
+drawn pictures.)
+
+The look:
+
+- The map as the app's Post-processing view shows it: the app's own colors and
+  light, dark gray background with the grid. No buttons, text or size arrows,
+  and no retouching afterwards.
+- Square map: the place's `box` is square in km, and the app link says
+  `shape: 'square'`.
+- Camera: from the south-south-east, about 47 degrees above the horizon
+  (direction `.35, 1, .85` in `app-capture.js`). The whole map is centered and
+  fills about 90% of the picture's width or height, with no peak or corner cut
+  off.
+- Camera for mountains: about 27 degrees above the horizon (height `.5`), so
+  that the peak stands out, and turned to the mountain's known side (`view` in
+  `mountains.json`). Nothing else changes.
+- Elements: forest, scree, water and glacier on. Roads, buildings, city,
+  greenspace and farmland off. At the sea also ocean, set in the link itself
+  (`elOActive: true`), because a visitor may have it switched off; islands also
+  have beach on.
+- "Smooth outlines" at 0, also in the link (`colOsmSmoothing: 0`): above 0 the
+  sea can end before the map's edge.
+- Element source Overture; for maps over 100 km ESA WorldCover, because the app
+  leaves out forest above that size.
+- Elevation scale: 1 for mountains, more for flat places so that the relief
+  shows. It is stored per place (`scale`), and the page's app button uses the
+  same value.
+- Sizes: `img` 1200x900 and `thumb` 480x360, WebP, scaled down from a
+  screenshot at twice the size. File name = the place's `id`.
+
+The picture and the page's app button must open the same map: when `box`,
+`scale` or the elements change, render the picture again.
+
+How to make them:
+
+1. Make a list `[{ "id": "...", "url": "<app link>" }]` with the page's own
+   `Places.appLink`; `scripts/app-render/park-links.js` does it for the parks.
+2. On a PC with a graphics card and Chrome, outside the repo:
+   `npm i playwright-core`, then
+   `node render-app.mjs <list.json> <out folder> 1 <a few ids>`. Look at these
+   first, then run it without ids. It skips finished maps, so it can be stopped
+   and started again.
+3. At most two maps at once on all computers together, to spare the map
+   servers. Stop when a server answers 429.
+4. Keep `/api/track` and `sendBeacon` blocked, as the script does: the app
+   counts every map in the usage stats, even when analytics are declined.
+5. Read the logs (`log/<id>.json`): `osm` above 0 or no `overture` means the app
+   fell back to OpenStreetMap, `tilesBad` means missing heights. Then look at
+   the pictures for gaps, flat or empty maps and wrong places.
+6. Credits on the page: OpenStreetMap, Overture Maps and Mapterhorn (heights),
+   and ESA WorldCover where it was used.
+
 ### Ski resorts
 
 `ski-resorts.json` has one resort per line (fields explained at the top of
@@ -297,11 +355,24 @@ OpenStreetMap, Overture Maps, ESA WorldCover and Terrain Tiles on the page.
 ### Islands
 
 `islands.json` has one island per line, the best known first (fields explained
-at the top of `islands.js`). The pictures (about 35 MB)
-are in `images/islands/`. A picture's file name is the island's `id`, so don't
-rename ids without renaming the pictures. The list and the pictures are made by scripts outside this repo
-(project files, `islands-page/scripts/`). Keep the credit to OpenStreetMap,
-Overture Maps, ESA WorldCover, Copernicus DEM and Terrain Tiles on the page.
+at the top of `islands.js`). `box` is the area in the picture and in the app
+link: if one changes, render the other again. The pictures in `images/islands/`
+are named after the island's `id`, so don't rename ids without renaming the
+pictures. They show the web app's Post-processing view (see "Pictures of place
+pages"). The list is made by scripts outside this repo (project files,
+`islands-page/scripts/`). Keep the credit to OpenStreetMap, Overture Maps,
+Mapterhorn, ESA WorldCover, Copernicus DEM and Terrain Tiles on the page.
+
+### National parks
+
+`national-parks.json` has one park per line (fields explained at the top of
+`national-parks.js`). The parks and their print spots are hand-picked; borders,
+sizes and most positions come from Overture Maps. The pictures (31 MB) are in
+`images/national-parks/`: `img` and `thumb` show a print spot in the web app's
+Post-processing view (see "Pictures of place pages"), `map` the whole park with
+its border. Their file names are the park's `id`, with `-2`, `-3` for further
+spots. Keep the credit to OpenStreetMap, Overture Maps,
+Mapterhorn, ESA WorldCover and Terrain Tiles, and don't use logos of park services.
 
 ### Race tracks
 

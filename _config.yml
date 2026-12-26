@@ -5,3 +5,4 @@ exclude:
   - wrangler.jsonc
   - AGENTS.md
   - .claude
+  - scripts
