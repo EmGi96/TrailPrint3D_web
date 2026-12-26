@@ -12,7 +12,8 @@
 //   alt(r, big)            description of the picture
 //   bar(r)                 colored bar on the card, [[share 0-1, color], ...] (optional)
 //   details(r, left, right) fills the two columns below the large picture
-//   app(r)    what the app should show: { settings, advanced, elements }, and for a
+//   app(r)    what the app should show: { settings, advanced, elements }, optionally
+//             shape ('square' for a square box; else 'rectangle'), and for a
 //             route also trail: { name, lines: [encoded polyline, ...] }. Keep the
 //             whole link under 8,000 characters, or the app calls it damaged.
 // Every place in the JSON list needs id (letters, digits, -), name, lat, lon and
@@ -51,7 +52,7 @@ window.Places = (function () {
         // Elements not named here keep the visitor's own setting, so the others are switched off by name.
         // `prefetch` makes the app load the elements at once (app 1.06.03 and later; older ones ignore it).
         var json = new TextEncoder().encode(JSON.stringify({
-            v: 1, shape: 'rectangle', box: b, rotation: 0, prefetch: true,
+            v: 1, shape: show.shape || 'rectangle', box: b, rotation: 0, prefetch: true,
             view: [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2, Math.max(3, Math.min(16, Math.floor(Math.log2(fit))))],
             settings: show.settings, advanced: show.advanced, elements: show.elements,
             colors: {}, trail: show.trail
