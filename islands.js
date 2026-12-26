@@ -49,7 +49,7 @@
             return {
                 shape: 'square',
                 settings: { elementSource: big ? 'WORLDCOVER' : 'OVERTURE', scaleElevation: r.scale },
-                advanced: { elOActive: true, elXBeachActive: true },
+                advanced: { elOActive: true, elXBeachActive: true, colOsmSmoothing: 0 },
                 elements: {
                     forest: true, scree: true, water: true, glacier: true, extras: true, mountain: big,
                     roads: false, buildings: false, city: false, greenspace: false, farmland: false
