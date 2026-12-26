@@ -49,6 +49,7 @@
         },
         app: function () {
             return {
+                shape: 'square',
                 settings: { elementSource: 'OVERTURE', scaleElevation: 1 },
                 advanced: {},
                 elements: {
