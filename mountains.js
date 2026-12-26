@@ -47,11 +47,12 @@
             links.append(Places.osm(r));
             right.append(links);
         },
-        app: function () {
+        app: function (r) {
             return {
                 shape: 'square',
                 settings: { elementSource: 'OVERTURE', scaleElevation: 1 },
-                advanced: {},
+                // Set here, because the app otherwise keeps what the visitor used last.
+                advanced: r.low < 2 ? { colOsmSmoothing: 0, elOActive: true } : { colOsmSmoothing: 0 },
                 elements: {
                     forest: true, scree: true, water: true, glacier: true, extras: true,
                     roads: false, buildings: false, city: false, greenspace: false, farmland: false, mountain: false
