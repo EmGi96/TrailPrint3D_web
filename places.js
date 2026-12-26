@@ -185,5 +185,5 @@ window.Places = (function () {
         });
     }
 
-    return { start: start, el: el, link: link, osm: osm };
+    return { start: start, el: el, link: link, osm: osm, appLink: appLink };
 })();
