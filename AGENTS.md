@@ -278,6 +278,18 @@ page's front matter. A picture's file name is the resort's `id`, so never
 renumber the ids without replacing the pictures. Keep the credit to
 OpenStreetMap, Overture Maps, ESA WorldCover and Terrain Tiles on the page.
 
+### Race tracks
+
+`race-tracks.json` has one track per line (fields explained at the top of
+`race-tracks.js`). The pictures are in `images/race-tracks/`, named by `id`.
+The laps come from OpenStreetMap (ODbL), so keep that credit, also in the GPX
+file the page offers, and the ones for ESA WorldCover and Terrain Tiles.
+
+Series and event names and logos are trade marks ("F1", "Formula 1", "Grand
+Prix", "MotoGP", "NASCAR" and so on): don't use them on this page or anywhere else on
+the site, in titles, addresses or picture names. Track names only say which place a map shows. Keep the
+"unofficial" note in the credits.
+
 ### Long-distance trails
 
 `trails.json` has one trail per line, best known first (fields explained at the
