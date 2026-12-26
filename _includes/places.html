@@ -1,0 +1,70 @@
+{%- comment -%}
+  Globe, search, list and details of a place page. Everything page-specific is in
+  the page's front matter under `places:` and in its own script; see "Place pages"
+  in AGENTS.md. `places_source` (the credits) is captured in the page.
+{%- endcomment -%}
+{%- assign p = page.places %}
+    <!-- Shown by places-globe.js, if the browser can draw it. -->
+    <section class="pl-globe" id="pl-globe" aria-label="Globe with all {{ p.many_long }}" hidden>
+        <canvas id="pl-globe-canvas" tabindex="0" role="application" aria-label="Globe with a dot for every {{ p.one_long }}. Arrow keys turn it, plus and minus zoom. The same {{ p.many }} are in the list below."></canvas>
+        <div class="pl-globe-names" id="pl-globe-names" aria-hidden="true"></div>
+        <p class="pl-globe-tip" id="pl-globe-tip" hidden></p>
+        <p class="pl-globe-hint" id="pl-globe-hint" aria-hidden="true">Click the globe to zoom with the wheel</p>
+        <div class="pl-globe-zoom">
+            <button id="pl-globe-in" type="button" aria-label="Zoom in">+</button>
+            <button id="pl-globe-out" type="button" aria-label="Zoom out">−</button>
+            <button id="pl-globe-all" type="button" aria-label="Show the whole globe" title="Whole globe">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 2.6 3.2 15.4 0 18M12 3c-3.2 2.6-3.2 15.4 0 18"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <div class="pl" id="pl" data-images="{{ p.images }}" data-list="{{ p.list }}">
+        <form class="pl-filters" id="pl-filters" style="--selects: {{ p.filters.size | plus: 1 }}">
+            <label>Search
+                <input id="pl-search" type="search" placeholder="{{ p.search }}" autocomplete="off">
+            </label>
+{%- for f in p.filters %}
+            <label>{{ f.label }}
+                <select data-field="{{ f.field }}"><option value="">{{ f.all }}</option></select>
+            </label>
+{%- endfor %}
+            <label>Sort by
+                <select id="pl-sort">
+{%- for s in p.sorts %}
+                    <option value="{{ s[0] }}">{{ s[1] }}</option>
+{%- endfor %}
+                </select>
+            </label>
+        </form>
+        <p class="pl-count" id="pl-count" role="status">Loading the {{ p.many }}…</p>
+        <div class="pl-grid" id="pl-grid"></div>
+        <button class="pl-more" id="pl-more" type="button" hidden>Show more</button>
+
+        <p class="pl-source">
+{{ places_source }}
+        </p>
+    </div>
+
+    <dialog class="pl-box" id="pl-box" aria-labelledby="pl-title">
+        <div class="pl-head">
+            <div>
+                <h2 id="pl-title"></h2>
+                <p class="pl-place" id="pl-place"></p>
+            </div>
+            <button class="pl-close" id="pl-close" type="button" aria-label="Close">×</button>
+        </div>
+        <img class="pl-big" id="pl-big" width="1200" height="900" alt="">
+        <div class="pl-make">
+            <a class="pl-app" id="pl-app" target="_blank" rel="noopener">Make a 3D map of this {{ p.one }}</a>
+            <p>{{ p.app_note | default: 'Opens the free TrailPrint3D web app with this area already drawn.' }}</p>
+        </div>
+        <div class="pl-detail">
+            <div id="pl-left"></div>
+            <div id="pl-right"></div>
+        </div>
+    </dialog>
+
+    <script src="/places-globe.js" defer></script>
+    <script src="/places.js" defer></script>
+    <script src="{{ p.script }}" defer></script>

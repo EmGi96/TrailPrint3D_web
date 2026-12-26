@@ -1,22 +1,23 @@
-// The globe on ski-resorts.html: a dot for every resort. Plain WebGL, no library.
-// ski-resorts.js tells it which resorts are in the list (event "ski-shown");
-// a click on a dot opens the resort there, through its #resort-<id> address.
+// The globe on the place pages (ski-resorts.html and others, see "Place pages" in
+// AGENTS.md): a dot for every place. Plain WebGL, no library.
+// places.js tells it which places are in the list (event "places-shown");
+// a click on a dot opens the place there, through its address (#resort-12).
 // Data in ski-globe/: land.json and land-fine.json (which of n evenly spread
 // points are land), lines.json (coasts and borders), all from Natural Earth.
 (function () {
-    var box = document.getElementById('ski-globe'), canvas = document.getElementById('ski-globe-canvas');
+    var box = document.getElementById('pl-globe'), canvas = document.getElementById('pl-globe-canvas');
     var gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
     if (!gl) return;
     box.hidden = false;
 
     var RAD = Math.PI / 180, TAN = Math.tan(20 * RAD);
     var FAR = 2.25, MIN = 0.0015, MAX = 3.5;   // height above the ground, in earth radii
-    var tip = document.getElementById('ski-globe-tip'), hint = document.getElementById('ski-globe-hint'), names = document.getElementById('ski-globe-names');
+    var tip = document.getElementById('pl-globe-tip'), hint = document.getElementById('pl-globe-hint'), names = document.getElementById('pl-globe-names');
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var lat = 40 * RAD, lon = 0, alt = FAR;
     var eye, right, up, fwd, aspect = 1, W = 1, H = 1, dpr = 1;
     var spin = !calm, target = null, glide = [0, 0], visible = false, running = false, last = 0;
-    var resorts = [];
+    var places = [];
 
     function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
     function smooth(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
@@ -117,7 +118,7 @@
     function buffer(data) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; }
     function attribute(i, size, type, norm, stride, offset) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, size, type, norm, stride, offset); }
 
-    var quad, dots = {}, coast = null, borders = null, spots = null;
+    var quad, dots = {}, coast = null, borders = null, routes = null, spots = null;
     function drawDots(d, fade) {
         if (!d || fade <= 0.01) return;
         use(earth, fade);
@@ -147,6 +148,7 @@
         drawDots(dots.coarse, 1 - close); drawDots(dots.fine, close * (0.22 + 0.78 * smooth((alt - 0.1) / 0.5)));
         var near = smooth((1.5 - alt) / 1.0);
         drawLines(coast, 0.55, 0.95, 0.78, 0.8, near); drawLines(borders, 0.45, 0.72, 0.66, 0.6, near);
+        drawLines(routes, 1.0, 0.62, 0.20, 0.95, 1);
         if (!spots) return;
         use(marks, 1);
         gl.uniform1f(marks.u.size, dpr * (0.8 + 1.0 * Math.pow(clamp(1 - alt / 2.1, 0, 1), 2)));
@@ -159,8 +161,8 @@
     var labels = {};
     function writeNames() {
         var keep = {}, taken = [];
-        if (alt < 0.07) for (var i = resorts.length - 1; i >= 0 && taken.length < 40; i--) {   // largest first
-            var r = resorts[i], s = onScreen(r.at);
+        if (alt < 0.07) for (var i = places.length - 1; i >= 0 && taken.length < 40; i--) {   // largest first
+            var r = places[i], s = onScreen(r.at);
             if (!s) continue;
             var w = r.name.length * 7 + 16;
             if (taken.some(function (t) { return s[0] < t[0] + t[2] && s[0] + w > t[0] && Math.abs(s[1] - t[1]) < 18; })) continue;
@@ -254,27 +256,46 @@
         json('/ski-globe/lines.json').then(function (d) { coast = strokes(d.coast); borders = strokes(d.borders); wake(); }).catch(function () { });
         loadDots('fine', '/ski-globe/land-fine.json').catch(function () { });
     }
+    /** An encoded polyline (5 decimals) in the form that strokes() reads: [lon, lat, then the steps], in 1/100 degree. */
+    function decode(text) {
+        var out = [], i = 0;
+        while (i < text.length) {
+            var pair = [0, 0].map(function () {
+                var v = 0, shift = 0, c;
+                do { c = text.charCodeAt(i++) - 63; v += (c & 31) * Math.pow(2, shift); shift += 5; } while (c >= 32);
+                return (v % 2 ? -(v + 1) / 2 : v / 2) / 1000;
+            });
+            out.push(pair[1], pair[0]);
+        }
+        return out;
+    }
+    function setRoutes() {
+        if (routes) gl.deleteBuffer(routes.b);
+        var list = [];
+        places.forEach(function (r) { (r.lines || []).forEach(function (l) { list.push(decode(l)); }); });
+        routes = list.length ? strokes(list) : null;
+    }
     function setSpots() {
-        var v = new Float32Array(resorts.length * 4);
-        resorts.forEach(function (r, i) { v.set(r.at, i * 4); v[i * 4 + 3] = r.dot; });
+        var v = new Float32Array(places.length * 4);
+        places.forEach(function (r, i) { v.set(r.at, i * 4); v[i * 4 + 3] = r.dot; });
         if (spots) gl.deleteBuffer(spots.b);
-        spots = { count: resorts.length, b: buffer(v) };
+        spots = { count: places.length, b: buffer(v) };
     }
 
-    // The resorts in the list, from ski-resorts.js. A search or filter turns the globe there.
+    // The places in the list, from places.js. A search or filter turns the globe there.
     var wasFiltered = false;
-    document.addEventListener('ski-shown', function (e) {
-        resorts = e.detail.shown.map(function (r) {
+    document.addEventListener('places-shown', function (e) {
+        places = e.detail.shown.map(function (r) {
             r.at = r.at || point(r.lat * RAD, r.lon * RAD);
-            r.dot = 6 + 2.2 * Math.log(1 + r.total) / Math.LN10;
+            r.dot = r.dot || 9;
             return r;
-        }).sort(function (a, b) { return a.total - b.total; });   // the largest on top
-        setSpots();
-        if (e.detail.filtered && resorts.length) {
+        }).sort(function (a, b) { return a.weight - b.weight; });   // the largest on top
+        setSpots(); setRoutes();
+        if (e.detail.filtered && places.length) {
             var c = [0, 0, 0], far = 0;
-            resorts.forEach(function (r) { c[0] += r.at[0]; c[1] += r.at[1]; c[2] += r.at[2]; });
+            places.forEach(function (r) { c[0] += r.at[0]; c[1] += r.at[1]; c[2] += r.at[2]; });
             var n = Math.sqrt(dot(c, c)) || 1; c = [c[0] / n, c[1] / n, c[2] / n];
-            resorts.forEach(function (r) { far = Math.max(far, Math.acos(clamp(dot(c, r.at), -1, 1))); });
+            places.forEach(function (r) { far = Math.max(far, Math.acos(clamp(dot(c, r.at), -1, 1))); });
             flyTo(Math.asin(c[1]), Math.atan2(c[0], c[2]), clamp(far * 3.3 / Math.min(1, aspect), 0.03, FAR));
         } else if (wasFiltered && !e.detail.filtered) flyTo(40 * RAD, lon, FAR);
         wasFiltered = e.detail.filtered;
@@ -286,12 +307,12 @@
     function at(e) { var r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
     function pick(p, reach) {
         var best = null, near = reach, crowd = 0;
-        resorts.forEach(function (r) {
+        places.forEach(function (r) {
             var s = onScreen(r.at), d = s ? Math.hypot(s[0] - p[0], s[1] - p[1]) : 1e9;
             if (d < reach) crowd++;
             if (d <= near) { near = d; best = r; }
         });
-        return best && { resort: best, crowd: crowd };
+        return best && { place: best, crowd: crowd };
     }
     function showTip(r, p) {
         tip.hidden = !r;
@@ -313,7 +334,7 @@
     canvas.addEventListener('pointermove', function (e) {
         var p = at(e), before = fingers[e.pointerId];
         if (!before) {
-            if (e.pointerType === 'mouse') { var hit = pick(p, 12); showTip(hit && hit.resort, p); }
+            if (e.pointerType === 'mouse') { var hit = pick(p, 12); showTip(hit && hit.place, p); }
             return;
         }
         fingers[e.pointerId] = p;
@@ -345,13 +366,13 @@
         if (!tap) return;
         // Not every phone browser gives the canvas the focus on a tap.
         setTimeout(function () {
-            if (!document.getElementById('ski-box').open && document.activeElement !== canvas) canvas.focus({ preventScroll: true, focusVisible: false });
+            if (!document.getElementById('pl-box').open && document.activeElement !== canvas) canvas.focus({ preventScroll: true, focusVisible: false });
         }, 60);
         var p = at(e), hit = pick(p, touch ? 20 : 12);
         if (!hit) return;
         // Many dots under one finger: go closer first.
         if (touch && hit.crowd > 4 && alt > 0.02) zoom(0.3, p[0], p[1]);
-        else location.hash = 'resort-' + hit.resort.id;
+        else location.hash = hit.place.hash;
     });
     canvas.addEventListener('pointercancel', function (e) { pressed = null; release(e); glide = [0, 0]; });
     canvas.addEventListener('pointerleave', function (e) {
@@ -382,9 +403,9 @@
         else return;
         e.preventDefault();
     });
-    document.getElementById('ski-globe-in').addEventListener('click', function () { zoom(0.45); });
-    document.getElementById('ski-globe-out').addEventListener('click', function () { zoom(2.2); });
-    document.getElementById('ski-globe-all').addEventListener('click', function () { flyTo(40 * RAD, lon, FAR); });
+    document.getElementById('pl-globe-in').addEventListener('click', function () { zoom(0.45); });
+    document.getElementById('pl-globe-out').addEventListener('click', function () { zoom(2.2); });
+    document.getElementById('pl-globe-all').addEventListener('click', function () { flyTo(40 * RAD, lon, FAR); });
 
     // ── Start, and again after the browser took the graphics away ──
     var lost = false;
@@ -392,7 +413,7 @@
         shaders();
         quad = buffer(new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]));
         Object.keys(dots).forEach(function (k) { dots[k].b = buffer(dots[k].data); });
-        [coast, borders].forEach(function (l) { if (l) l.b = buffer(l.data); });
+        [coast, borders, routes].forEach(function (l) { if (l) l.b = buffer(l.data); });
         spots = null; setSpots();
     }
     canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); lost = true; });
