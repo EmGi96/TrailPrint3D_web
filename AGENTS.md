@@ -250,3 +250,14 @@ bucket, at the address in `ski_images` in the page's front matter. A picture's
 file name is the resort's `id`, so never renumber the ids without replacing
 the pictures. Keep the credit to OpenStreetMap, Overture Maps, ESA WorldCover
 and Terrain Tiles on the page.
+
+The globe above the list is `ski-globe.js`: plain WebGL without a library, so
+edit it directly, there is nothing to build. It gets the resorts from
+`ski-resorts.js` through the `ski-shown` event, so search and filters apply to
+both. A click on a dot sets `#resort-<id>`, which opens the same details as a
+card. Its map data is in `ski-globe/`: `land.json` loads when the globe comes
+into view, `land-fine.json` and `lines.json` only after zooming in. All three
+are made from Natural Earth (public domain) and come from the web app's
+`src/globe/data` (`lines.json` is a smaller version of `globe-lines.json`).
+Without WebGL the globe stays hidden. Keep the page scrollable: the wheel zooms
+only after a click on the globe, a swipe up or down turns it only after a tap.
