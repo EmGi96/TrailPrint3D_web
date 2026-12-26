@@ -237,10 +237,16 @@ coverage_text: Slope maps of 4,885 resorts   # one short line under the name
 coverage_order: 10                            # smaller = higher up
 ```
 
-The last entry, the web app's map coverage page, is written in
+The first entry, the web app's map coverage page, is written in
 `_layouts/default.html`. Below 960px "Coverage" is the only entry left in the
-bar. The web app has the same list in its own menu (`src/pages/siteMenu.ts`
-there), which needs each new page added by hand.
+bar. The web app has the same list in `src/pages/coveragePages.ts` there, for
+its own menu and for the header of the map coverage page; each new page has to
+be added to it by hand.
+
+The map coverage page has a copy of this site's header, footer and colors
+(`coverage.html` and `src/globe/site/` in the web app). After changing the header
+or footer in `_layouts/default.html` or their styles in `styles.css`, change the
+copy too.
 
 ## Conventions
 
