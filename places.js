@@ -66,7 +66,11 @@ window.Places = (function () {
     function start(page) {
         var root = $('pl'), images = root.dataset.images, grid = $('pl-grid'), box = $('pl-box');
         var selects = [].slice.call(document.querySelectorAll('#pl-filters select[data-field]'));
-        var all = [], shown = [], count = 0, byId = {}, asked = null;
+        var all = [], shown = [], count = 0, byId = {}, asked = null, opened = null;
+        // An optional dropdown beside the app button (`choice` in the page's front matter).
+        var choice = $('pl-choice');
+        function setLink() { $('pl-app').href = appLink(opened, page.app(opened, choice && choice.value)); }
+        if (choice) choice.addEventListener('change', setLink);
 
         function picture(r, big) { return images + (big ? '/img/' : '/thumb/') + r.id + '.webp'; }
         function values(r, field) { return r[field] == null ? [] : [].concat(r[field]); }
@@ -128,7 +132,8 @@ window.Places = (function () {
             var big = $('pl-big');
             big.alt = page.alt(r, true);
             big.src = picture(r, true);
-            $('pl-app').href = appLink(r, page.app(r));
+            opened = r;
+            setLink();
             var left = $('pl-left'), right = $('pl-right');
             left.textContent = ''; right.textContent = '';
             page.details(r, left, right);

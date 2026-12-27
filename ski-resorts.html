@@ -23,6 +23,13 @@ places:
   filters:
     - { field: country, label: Country, all: All countries }
     - { field: type, label: Type, all: All types }
+  # Dropdown beside the app button; ski-resorts.js sets the app's print settings by the value.
+  choice:
+    label: Printing
+    options:
+      - { value: one, text: Print map in one go }
+      - { value: apart, text: Print all slopes separately }
+      - { value: joined, text: Print slopes together but separated from map }
   sorts:
     size: Largest first
     name: Name
