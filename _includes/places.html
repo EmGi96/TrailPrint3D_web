@@ -56,6 +56,15 @@
         </div>
         <img class="pl-big" id="pl-big" width="1200" height="900" alt="">
         <div class="pl-make">
+            {%- if p.choice %}
+            <label class="pl-choice">{{ p.choice.label }}
+                <select id="pl-choice">
+                    {%- for o in p.choice.options %}
+                    <option value="{{ o.value }}">{{ o.text }}</option>
+                    {%- endfor %}
+                </select>
+            </label>
+            {%- endif %}
             <a class="pl-app" id="pl-app" target="_blank" rel="noopener">Make a 3D map of this {{ p.one }}</a>
             <p>{{ p.app_note | default: 'Opens the free TrailPrint3D web app with this area already drawn.' }}</p>
         </div>

@@ -68,13 +68,19 @@
             about.append(links);
             if (r.unsure) about.append(el('p', '', 'The name comes from a business nearby and may be wrong.'));
         },
-        app: function () {
+        // `choice` is the "Printing" dropdown: in one go, each slope as its own part, or all
+        // slopes as one part apart from the map.
+        app: function (r, choice) {
             return {
-                settings: { elementSource: 'OVERTURE', scaleElevation: 1 },
+                // The print modes are always named, so nothing carries over from an earlier map.
+                settings: { elementSource: 'OVERTURE', scaleElevation: 1, elementMode: 'PAINT' },
                 // Every extra is named: what a link leaves out stays as the visitor had it in the app.
                 advanced: {
                     elXSkiActive: true, elXSkiAreaActive: false, elXBeachActive: false, elXPlazaActive: false,
-                    elXGolfActive: false, elXRunwayActive: false, elXSportsActive: false, elXCityWallActive: false
+                    elXGolfActive: false, elXRunwayActive: false, elXSportsActive: false, elXCityWallActive: false,
+                    ownSkiMode: choice === 'apart' || choice === 'joined' ? 'SINGLECOLORMODE_REMESH' : 'RAISED',
+                    elXSkiUnion: choice === 'joined',
+                    ownWaterMode: 'SHARED', ownForestMode: 'SHARED', ownScreeMode: 'SHARED', ownGlacierMode: 'SHARED'
                 },
                 elements: {
                     forest: true, scree: true, water: true, glacier: true, extras: true,
