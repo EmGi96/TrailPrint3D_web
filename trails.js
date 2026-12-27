@@ -1,8 +1,10 @@
 // What is special about trails.html; the list itself is places.js.
 // Data: trails.json, one trail per line, best known first:
 // id, name, countries, continent, km, days (usual walking time), up (metres
-// climbed, short ups and downs left out), low and high (metres), loop (1 = ends where it starts), note, lat, lon
-// (start), box (north, south, east, west of the area for the app), osm (route on
+// climbed, short ups and downs left out), low and high (metres), loop (1 = ends
+// where it starts), ice (1 = glaciers
+// cover over 0.3% of the area), note, lat, lon (start), box (north, south, east,
+// west of the area for the app), osm (route on
 // OpenStreetMap), lines (the route, simplified, as encoded polylines).
 (function () {
     var el = Places.el, rank = 0;
@@ -43,15 +45,21 @@
             links.append(Places.link('Route on OpenStreetMap', 'https://www.openstreetmap.org/relation/' + r.osm));
             right.append(links);
         },
+        // The app leaves elements out of maps that are too big for them (forest from
+        // 100 km, water from 150 km), so larger areas take the land cover from ESA
+        // WorldCover instead. The app can't load that ahead: with `prefetch` it would
+        // say "No elements are enabled". It also warns when an area has no glacier.
         app: function (r) {
-            // Forest and small roads would only be specks on a map of a whole country.
-            var near = r.km <= 300;
+            var b = r.box, high = (b[0] - b[1]) * 111.2;
+            var wide = (b[2] - b[3]) * 111.3 * Math.cos((b[0] + b[1]) * Math.PI / 360);
+            var big = Math.max(high, wide) > 100;
             return {
+                prefetch: !big,
                 trail: { name: r.name, lines: r.lines },
-                settings: { elementSource: 'OVERTURE' },
+                settings: { elementSource: big ? 'WORLDCOVER' : 'OVERTURE' },
                 advanced: {},
                 elements: {
-                    water: true, glacier: near, forest: near, scree: false, extras: false,
+                    water: true, glacier: !!r.ice, forest: true, scree: false, extras: false,
                     roads: false, buildings: false, city: false, greenspace: false, farmland: false, mountain: false
                 }
             };

@@ -52,8 +52,9 @@ window.Places = (function () {
         var fit = Math.min(w / (b[2] - b[3]), h * Math.cos(r.lat * Math.PI / 180) / (b[0] - b[1])) * 0.9 * 360 / 256;
         // Elements not named here keep the visitor's own setting, so the others are switched off by name.
         // `prefetch` makes the app load the elements at once (app 1.07.00 and later; older ones ignore it).
+        // A page can switch that off with `prefetch: false`.
         var json = new TextEncoder().encode(JSON.stringify({
-            v: 1, shape: show.shape || 'rectangle', box: b, rotation: 0, prefetch: true,
+            v: 1, shape: show.shape || 'rectangle', box: b, rotation: 0, prefetch: show.prefetch !== false,
             view: [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2, Math.max(3, Math.min(16, Math.floor(Math.log2(fit))))],
             settings: show.settings, advanced: show.advanced, elements: show.elements,
             colors: show.colors || {}, trail: show.trail
