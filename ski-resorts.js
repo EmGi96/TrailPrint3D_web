@@ -71,7 +71,11 @@
         app: function () {
             return {
                 settings: { elementSource: 'OVERTURE', scaleElevation: 1 },
-                advanced: { elXSkiActive: true, elXSkiAreaActive: true },
+                // Every extra is named: what a link leaves out stays as the visitor had it in the app.
+                advanced: {
+                    elXSkiActive: true, elXSkiAreaActive: false, elXBeachActive: false, elXPlazaActive: false,
+                    elXGolfActive: false, elXRunwayActive: false, elXSportsActive: false, elXCityWallActive: false
+                },
                 elements: {
                     forest: true, scree: true, water: true, glacier: true, extras: true,
                     roads: false, buildings: false, city: false, greenspace: false, farmland: false, mountain: false
