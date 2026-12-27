@@ -321,6 +321,11 @@ The look:
   sea can end before the map's edge.
 - Element source Overture; for maps over 100 km ESA WorldCover, because the app
   leaves out forest above that size.
+- WorldCover links need `prefetch: false`: the app can't load WorldCover ahead and
+  would say "No elements are enabled".
+- Extras (beach, ski slopes, city walls, ...): `extras: false`, or name every
+  `elX...Active` setting in the link. What a link leaves out stays as the
+  visitor had it in the app.
 - Elevation scale: 1 for mountains, more for flat places so that the relief
   shows. It is stored per place (`scale`), and the page's app button uses the
   same value.
