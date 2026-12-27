@@ -43,15 +43,18 @@
             links.append(Places.link('Route on OpenStreetMap', 'https://www.openstreetmap.org/relation/' + r.osm));
             right.append(links);
         },
+        // The app leaves elements out of maps that are too big for them (forest from
+        // 100 km, water from 150 km), so larger areas take the land cover from ESA
+        // WorldCover instead. 95, because the app may measure a little differently.
         app: function (r) {
-            // Forest and small roads would only be specks on a map of a whole country.
-            var near = r.km <= 300;
+            var b = r.box, high = (b[0] - b[1]) * 111.2;
+            var wide = (b[2] - b[3]) * 111.3 * Math.cos((b[0] + b[1]) * Math.PI / 360);
             return {
                 trail: { name: r.name, lines: r.lines },
-                settings: { elementSource: 'OVERTURE' },
+                settings: { elementSource: Math.max(high, wide) > 95 ? 'WORLDCOVER' : 'OVERTURE' },
                 advanced: {},
                 elements: {
-                    water: true, glacier: near, forest: near, scree: false, extras: false,
+                    water: true, glacier: true, forest: true, scree: false, extras: false,
                     roads: false, buildings: false, city: false, greenspace: false, farmland: false, mountain: false
                 }
             };
