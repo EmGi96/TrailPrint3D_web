@@ -4,13 +4,18 @@
 // Writes <out>/img/<id>.webp (1200x900), <out>/thumb/<id>.webp (480x360) and <out>/log/<id>.json (where the
 // elements came from, warnings).
 // Maps that are already there are skipped, so it can be stopped and started again.
+// A job's "view" (compass direction) turns the camera there and lowers it to 27 degrees (mountains).
+// NO_OSM=1: a map that needs OpenStreetMap (Overpass) is not made; its id goes to <out>/needs-osm.txt.
+// Without NO_OSM only pass such ids on purpose, one page at a time, with PAUSE=120 (seconds between maps).
 // Needs: npm i playwright-core, and Chrome (or Edge: set BROWSER_CHANNEL=msedge). Nothing is counted in the app's usage stats: /api/track,
 // sendBeacon and Google Analytics are blocked. Use Chrome, not the Claude app's built-in browser:
 // there Overture maps silently fall back to OpenStreetMap (no nested workers).
 import fs from 'node:fs';import path from 'node:path';import { chromium } from 'playwright-core';
 const [list, out, n = '2', only] = process.argv.slice(2);
 const want = only && new Set(only.split(','));
-const jobs = JSON.parse(fs.readFileSync(list, 'utf8')).filter((j) => (!want || want.has(j.id)) && !fs.existsSync(path.join(out, 'log', j.id + '.json')));
+const NO_OSM = process.env.NO_OSM === '1', osmList = path.join(out, 'needs-osm.txt');
+const later = new Set(fs.existsSync(osmList) ? fs.readFileSync(osmList, 'utf8').split('\n').filter(Boolean) : []);
+const jobs = JSON.parse(fs.readFileSync(list, 'utf8')).filter((j) => (!want || want.has(j.id)) && !fs.existsSync(path.join(out, 'log', j.id + '.json')) && !(NO_OSM && later.has(j.id)));
 for (const d of ['img', 'thumb', 'log']) fs.mkdirSync(path.join(out, d), { recursive: true });
 const capture = fs.readFileSync(new URL('./app-capture.js', import.meta.url), 'utf8');
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true, args: ['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=d3d11'] });
@@ -22,6 +27,8 @@ async function one(job) {
   const t = Date.now(), info = { id: job.id, overture: 0, overtureBad: 0, osm: 0, worldcover: 0, tilesBad: 0, console: [] };
   try {
     await ctx.route(/\/api\/track|google-analytics|googletagmanager/, (r) => r.abort());
+    let osm; const needsOsm = new Promise((_, no) => { osm = no; }); needsOsm.catch(() => {});
+    if (NO_OSM) await ctx.route(/overpass/, (r) => { r.abort(); osm(new Error('needs OpenStreetMap')); });
     await ctx.addInitScript(() => { navigator.sendBeacon = () => true; });
     ctx.on('response', (r) => {
       const u = r.url(), bad = r.status() >= 400;
@@ -39,12 +46,12 @@ async function one(job) {
     await page.waitForTimeout(2500);
     for (const name of [/^decline$/i, /^got it$/i, /^close$/i]) await page.getByRole('button', { name }).first().click({ timeout: 400 }).catch(() => {});
     await page.click('#send');
-    await page.waitForURL(/post_process/, { timeout: 240000 });
+    await Promise.race([page.waitForURL(/post_process/, { timeout: 240000 }), needsOsm]);
     await page.waitForSelector('#viewport canvas', { timeout: 60000 });
     await page.waitForTimeout(4000);
     info.text = (await page.evaluate(() => [...document.querySelectorAll('[class*=toast],[class*=warn],[role=alert],[role=status]')].map((e) => e.textContent.trim()).filter(Boolean).join(' | '))).slice(0, 600);
     if (limited) throw new Error('stopped, 429 from ' + limited);
-    await page.evaluate(`(async()=>{${capture}})()`);
+    await page.evaluate(`(async()=>{const VIEW=${job.view??null};${capture}})()`);
     await page.waitForTimeout(600);
     const png = (await page.screenshot({ type: 'png' })).toString('base64');
     const small = await blank.evaluate(async (data) => {
@@ -57,8 +64,8 @@ async function one(job) {
     info.seconds = Math.round((Date.now() - t) / 1000);
     fs.writeFileSync(path.join(out, 'log', job.id + '.json'), JSON.stringify(info));
     console.log(++done + '/' + total, job.id, info.seconds + 's', 'overture', info.overture, 'osm', info.osm, 'bad tiles', info.tilesBad);
-  } catch (e) { console.log('FAIL', job.id, String(e).split('\n')[0], info.console.slice(-2).join(' / ')); } finally { await ctx.close(); }
+  } catch (e) { if (/needs OpenStreetMap/.test(e)) fs.appendFileSync(osmList, job.id + '\n'); console.log('FAIL', job.id, String(e).split('\n')[0], info.console.slice(-2).join(' / ')); } finally { await ctx.close(); }
 }
-await Promise.all(Array.from({ length: +n }, async () => { while (jobs.length) await one(jobs.shift()); }));
+await Promise.all(Array.from({ length: +n }, async () => { while (jobs.length) { await one(jobs.shift()); if (process.env.PAUSE && jobs.length) await new Promise((ok) => setTimeout(ok, process.env.PAUSE * 1000)); } }));
 await browser.close();
 if (limited) process.exitCode = 2;
