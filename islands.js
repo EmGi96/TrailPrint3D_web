@@ -52,9 +52,15 @@
         app: function (r) {
             var big = r.size > 100;
             return {
+                prefetch: !big,   // the app can't load WorldCover ahead and would say "No elements are enabled"
                 shape: 'square',
                 settings: { elementSource: big ? 'WORLDCOVER' : 'OVERTURE', scaleElevation: r.scale },
-                advanced: { elOActive: true, elXBeachActive: true, colOsmSmoothing: 0 },
+                // Every extra is named: what a link leaves out stays as the visitor had it in the app.
+                advanced: {
+                    elOActive: true, colOsmSmoothing: 0, elXBeachActive: true,
+                    elXSkiActive: false, elXSkiAreaActive: false, elXPlazaActive: false, elXGolfActive: false,
+                    elXRunwayActive: false, elXSportsActive: false, elXCityWallActive: false
+                },
                 elements: {
                     forest: true, scree: true, water: true, glacier: true, extras: true, mountain: big,
                     roads: false, buildings: false, city: false, greenspace: false, farmland: false

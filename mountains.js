@@ -51,12 +51,13 @@
         },
         app: function (r) {
             return {
+                prefetch: !r.cover,   // the app can't load WorldCover ahead and would say "No elements are enabled"
                 shape: 'square',
                 settings: { elementSource: r.cover ? 'WORLDCOVER' : 'OVERTURE', scaleElevation: 1 },
                 // Set here, because the app otherwise keeps what the visitor used last.
                 advanced: r.low < 2 ? { colOsmSmoothing: 0, elOActive: true } : { colOsmSmoothing: 0 },
                 elements: {
-                    forest: true, scree: true, water: !r.dry, glacier: true, extras: true,
+                    forest: true, scree: true, water: !r.dry, glacier: true, extras: false,
                     roads: false, buildings: false, city: false, greenspace: false, farmland: false,
                     mountain: !!r.cover   // rock, only with WorldCover
                 },
