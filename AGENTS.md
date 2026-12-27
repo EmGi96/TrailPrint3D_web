@@ -387,11 +387,16 @@ the site, in titles, addresses or picture names. Track names only say which plac
 explained at the top of `mountains.js`). A mountain's `id` is part of its
 address and the file name of its pictures in `images/mountains/` (`img/` and
 `thumb/`), so don't change ids. Places come from Overture Maps; published
-heights were compared with the ones there. The pictures are drawn from
-Copernicus GLO-30 or Terrain Tiles and ESA WorldCover (keep the credits on the
-page) by scripts that are not in this repo (project files,
-`mountain-page/scripts`). `box` is the area in the picture and in the app link:
-if one changes, redraw the other.
+heights were compared with the ones there. The pictures are
+renders from the web app (see "Pictures of place pages"), camera direction
+`view`. Where the map data has no rock or snow, `cover` switches picture and app
+link to ESA WorldCover with `mountain` on; `dry` leaves its false lakes out and
+`snow` paints Antarctica white, where there is no data at all. Links for the
+render script: `scripts/app-render/mountain-links.js`. `NO_OSM=1` there skips
+maps that would need the public OpenStreetMap server. The public app allows 300
+Overture maps a day per internet connection, so use a local copy for large runs.
+`box` is the area in the picture and in the app link: if one changes, render the
+other again.
 
 ### Long-distance trails
 

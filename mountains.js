@@ -4,7 +4,9 @@
 // range, country (list), group (list), top (countries whose highest mountain it
 // is), lat, lon, box (north, south, east, west of the area for the app and in the
 // picture), size (its side in km), low (lowest ground in it), view (compass
-// direction from which the picture looks at it), coarse (rough terrain data).
+// direction from which the picture looks at it), cover (1: colors from satellite land
+// cover, because the map data has no rock or snow there), dry (1: without water, the
+// satellite data takes shadows for lakes), snow (1: all snow, no map data).
 (function () {
     var el = Places.el, rank = 0;
     var SIDES = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
@@ -27,7 +29,7 @@
             high: function (a, b) { return b.height - a.height; },
             name: function (a, b) { return a.name.localeCompare(b.name); }
         },
-        alt: function (r) { return 'The terrain of ' + r.name + ' as a 3D block, seen from the ' + SIDES[Math.round(r.view / 45) % 8]; },
+        alt: function (r) { return '3D map of ' + r.name + ', seen from the ' + SIDES[Math.round(r.view / 45) % 8]; },
         details: function (r, left, right) {
             left.append(el('h3', '', 'Mountain'));
             line(left, 'Height', m(r.height) + ' (' + feet(r.height) + ')');
@@ -41,7 +43,7 @@
             right.append(el('h3', '', 'Picture and 3D map'));
             line(right, 'Area', r.size + ' × ' + r.size + ' km, from ' + m(r.low) + ' up');
             line(right, 'Seen from', 'the ' + SIDES[Math.round(r.view / 45) % 8]);
-            if (r.coarse) right.append(el('p', '', 'The free terrain data is rough here, so the mountain looks lower and smoother than it is.'));
+            line(right, 'Colors', r.snow ? 'white by hand, there is no map data here' : r.cover ? 'satellite land cover (ESA WorldCover)' : 'map data (OpenStreetMap, Overture)');
             line(right, 'Coordinates', r.lat.toFixed(5) + ', ' + r.lon.toFixed(5));
             var links = el('p');
             links.append(Places.osm(r));
@@ -50,13 +52,15 @@
         app: function (r) {
             return {
                 shape: 'square',
-                settings: { elementSource: 'OVERTURE', scaleElevation: 1 },
+                settings: { elementSource: r.cover ? 'WORLDCOVER' : 'OVERTURE', scaleElevation: 1 },
                 // Set here, because the app otherwise keeps what the visitor used last.
                 advanced: r.low < 2 ? { colOsmSmoothing: 0, elOActive: true } : { colOsmSmoothing: 0 },
                 elements: {
-                    forest: true, scree: true, water: true, glacier: true, extras: true,
-                    roads: false, buildings: false, city: false, greenspace: false, farmland: false, mountain: false
-                }
+                    forest: true, scree: true, water: !r.dry, glacier: true, extras: true,
+                    roads: false, buildings: false, city: false, greenspace: false, farmland: false,
+                    mountain: !!r.cover   // rock, only with WorldCover
+                },
+                colors: r.snow ? { BASE: '#EEF4EE' } : {}
             };
         }
     });
