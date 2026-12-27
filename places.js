@@ -13,9 +13,10 @@
 //   bar(r)                 colored bar on the card, [[share 0-1, color], ...] (optional)
 //   details(r, left, right) fills the two columns below the large picture
 //   app(r)    what the app should show: { settings, advanced, elements }, optionally
-//             shape ('square' for a square box; else 'rectangle'), and for a
-//             route also trail: { name, lines: [encoded polyline, ...] }. Keep the
-//             whole link under 8,000 characters, or the app calls it damaged.
+//             shape ('square' for a square box; else 'rectangle'), colors
+//             ({ BASE: '#rrggbb' }; stays in the visitor's app), and for a route
+//             also trail: { name, lines: [encoded polyline, ...] }. Keep the whole
+//             link under 8,000 characters, or the app calls it damaged.
 // Every place in the JSON list needs id (letters, digits, -), name, lat, lon and
 // box ([north, south, east, west] of the area for the app). en (English name) and
 // anything else is up to the page. With `lines` (encoded polylines, 5 decimals) the
@@ -55,7 +56,7 @@ window.Places = (function () {
             v: 1, shape: show.shape || 'rectangle', box: b, rotation: 0, prefetch: true,
             view: [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2, Math.max(3, Math.min(16, Math.floor(Math.log2(fit))))],
             settings: show.settings, advanced: show.advanced, elements: show.elements,
-            colors: {}, trail: show.trail
+            colors: show.colors || {}, trail: show.trail
         }));
         var n = json.length, bin = String.fromCharCode(1, n & 255, n >> 8, ~n & 255, ~n >> 8 & 255);
         json.forEach(function (c) { bin += String.fromCharCode(c); });
