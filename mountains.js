@@ -43,7 +43,7 @@
             right.append(el('h3', '', 'Picture and 3D map'));
             line(right, 'Area', r.size + ' × ' + r.size + ' km, from ' + m(r.low) + ' up');
             line(right, 'Seen from', 'the ' + SIDES[Math.round(r.view / 45) % 8]);
-            line(right, 'Colors', r.snow ? 'white by hand, there is no map data here' : r.cover ? 'satellite land cover (ESA WorldCover)' : 'map data (OpenStreetMap, Overture)');
+            line(right, 'Colors', r.snow ? 'plain white, there is no map data here' : r.cover ? 'satellite land cover (ESA WorldCover)' : 'map data (OpenStreetMap, Overture)');
             line(right, 'Coordinates', r.lat.toFixed(5) + ', ' + r.lon.toFixed(5));
             var links = el('p');
             links.append(Places.osm(r));
