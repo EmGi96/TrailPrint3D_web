@@ -31,11 +31,11 @@
         },
         alt: function (r) { return '3D relief of ' + r.name + ' in the sea'; },
         details: function (r, left, right) {
-            // App versions up to 1.07.00 can't make maps across the 180° line:
-            // take this out once a later version is live.
-            var across = r.box[2] > 180 || r.box[3] < -180;
-            document.getElementById('pl-app').style.display = across ? 'none' : '';
-            if (across) left.append(el('p', '', 'The web app can’t make this map yet, because it crosses the 180° line. An update will fix that.'));
+            // App versions up to 1.07.04 paint ESA's wetland as water, and these two
+            // lose land to it: take this out once a later version is live.
+            var wet = r.id === 'vanua-levu' || r.id === 'wrangel-island';
+            document.getElementById('pl-app').style.display = wet ? 'none' : '';
+            if (wet) left.append(el('p', '', 'The web app draws parts of this map as sea at the moment. An update will fix that.'));
             left.append(el('h3', '', 'Island'), el('p', '', 'Area: ' + area(r.area)),
                 el('p', '', 'Highest point: ' + (r.peak ? r.peak + ', ' : '') + height(r)));
             if (r.local) left.append(el('p', '', 'Local name: ' + r.local));
