@@ -63,20 +63,20 @@
             var links = el('p');
             links.append(Places.osm(r));
             about.append(links);
-            // The app can't take the lap from the link yet; as a file it can.
             var gpx = Places.link('Download the track as a GPX file', '#');
             gpx.removeAttribute('target');
             gpx.addEventListener('click', function (e) { e.preventDefault(); saveGpx(r); });
             var file = el('p');
-            file.append(gpx, '. Import it in the app to put the track on your map as a raised line.');
+            file.append(gpx, ', for other apps or your own projects. The button above already brings the track along.');
             about.append(file);
         },
         app: function (r) {
-            // Permanent tracks are a kind of road in the app; street circuits run on normal roads.
+            // The lap comes along as a trail. Overture has no race tracks, and where the app falls back
+            // to OpenStreetMap, its raceways would lie under the trail a second time: so they are off.
             return {
                 trail: { name: r.name, lines: r.lines },
-                settings: { elementSource: 'OSM', scaleElevation: 1 },
-                advanced: { elSRacewayActive: true, elSMajorActive: true, elSMinorActive: true },
+                settings: { elementSource: 'OVERTURE', scaleElevation: 1 },
+                advanced: { elSRacewayActive: false, elSMajorActive: true, elSMinorActive: true },
                 elements: {
                     forest: true, water: true, roads: true, buildings: true, greenspace: true,
                     scree: false, glacier: false, extras: false, city: false, farmland: false, mountain: false
