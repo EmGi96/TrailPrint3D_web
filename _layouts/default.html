@@ -23,9 +23,7 @@
     {% if page.page_styles == 'notfound' %}{% include styles-notfound.html %}{% endif %}
     {% if page.page_styles == 'guide' %}{% include styles-guide.html %}{% endif %}
     {% if page.page_styles == 'places' %}{% include styles-places.html %}{% endif %}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
@@ -35,14 +33,17 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-      if (localStorage.getItem('cookie_consent') === 'accepted') {
+      // Google Analytics is only loaded with consent; keep privacy-policy.html in step with this.
+      function loadAnalytics() {
         gtag('consent', 'update', { analytics_storage: 'granted' });
+        gtag('js', new Date());
+        gtag('config', 'G-YMJ4P3S5R6', { allow_google_signals: false, allow_ad_personalization_signals: false });
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-YMJ4P3S5R6';
         document.head.appendChild(s);
-        s.onload = function() { gtag('js', new Date()); gtag('config', 'G-YMJ4P3S5R6'); };
       }
+      if (localStorage.getItem('cookie_consent') === 'accepted') loadAnalytics();
     </script>
 </head>
 <body>
@@ -96,14 +97,14 @@
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
                 </a>
             </div>
-            <p class="footer-copy">&copy; 2026 TrailPrint3D. All rights reserved. &mdash; <a href="/impressum.html" class="footer-legal">Impressum</a> &mdash; <a href="/privacy-policy.html" class="footer-legal">Privacy Policy</a> &mdash; <a href="/attribution.html" class="footer-legal">Attribution</a></p>
+            <p class="footer-copy">&copy; 2026 TrailPrint3D. All rights reserved. &mdash; <a href="/impressum.html" class="footer-legal">Impressum</a> &mdash; <a href="/privacy-policy.html" class="footer-legal">Privacy Policy</a> &mdash; <a href="/attribution.html" class="footer-legal">Attribution</a> &mdash; <button type="button" class="footer-legal" onclick="openCookieSettings()">Cookie settings</button></p>
         </div>
     </footer>
 
     <!-- ── Cookie Banner ───────────────────────── -->
     <div id="cookie-banner" style="display:none;">
         <div class="cookie-text">
-            <strong>We use cookies</strong> to analyze site traffic via Google Analytics. You can accept or decline.
+            <strong>We use cookies</strong> to analyze site traffic via Google Analytics. You can accept or decline, and change your choice at any time under "Cookie settings" at the bottom of the page.
             <a href="/privacy-policy.html">Privacy Policy</a>
         </div>
         <div class="cookie-actions">
@@ -184,19 +185,37 @@
             }
         })();
 
+        function openCookieSettings() {
+            document.getElementById('cookie-banner').style.display = 'flex';
+            document.querySelector('.cookie-decline').focus();
+        }
+
+        // Removes the Google Analytics cookies on this host and its parent domain
+        function deleteAnalyticsCookies() {
+            var parts = location.hostname.split('.');
+            var domains = [''];
+            for (var i = 0; i < parts.length - 1; i++) domains.push('; domain=.' + parts.slice(i).join('.'));
+            document.cookie.split(';').forEach(function(c) {
+                var name = c.split('=')[0].trim();
+                if (!/^_ga(_|$)|^_gid$|^_gat/.test(name)) return;
+                domains.forEach(function(d) {
+                    document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+                });
+            });
+        }
+
         function cookieChoice(choice) {
+            var before = localStorage.getItem('cookie_consent');
             localStorage.setItem('cookie_consent', choice);
             document.getElementById('cookie-banner').style.display = 'none';
-            if (choice === 'accepted') {
-                var s = document.createElement('script');
-                s.async = true;
-                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-YMJ4P3S5R6';
-                document.head.appendChild(s);
-                s.onload = function() {
-                    gtag('consent', 'update', { analytics_storage: 'granted' });
-                    gtag('js', new Date());
-                    gtag('config', 'G-YMJ4P3S5R6');
-                };
+            if (choice === 'accepted' && before !== 'accepted') loadAnalytics();
+            if (choice === 'declined') {
+                deleteAnalyticsCookies();
+                // Consent withdrawn: reload so the running Analytics script is gone too
+                if (before === 'accepted') {
+                    window['ga-disable-G-YMJ4P3S5R6'] = true;
+                    location.reload();
+                }
             }
         }
     </script>

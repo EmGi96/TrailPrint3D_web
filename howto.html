@@ -560,22 +560,29 @@ page_styles: changelog
             var videoId = el.dataset.videoId;
             var title = el.dataset.title || '';
 
-            // Preload the thumbnail off-screen so it's fully decoded before
-            // it's ever painted — avoids showing a progressive-JPEG partial
-            // render (looks pixelated) on an uncached first load.
-            var img = new Image();
-            img.onload = function() {
-                el.style.backgroundImage = "url('https://img.youtube.com/vi/" + videoId + "/maxresdefault.jpg')";
-                el.style.backgroundSize = 'cover';
-                el.style.backgroundPosition = 'center';
-            };
-            img.src = 'https://img.youtube.com/vi/' + videoId + '/maxresdefault.jpg';
+            // Nothing is loaded from YouTube before the click (see privacy-policy.html),
+            // so the preview shows the title instead of YouTube's picture.
+            var label = document.createElement('span');
+            label.className = 'ht-video-label';
+            label.textContent = title;
+            var note = document.createElement('small');
+            note.textContent = 'Click to load the video from YouTube';
+            label.appendChild(note);
+            el.appendChild(label);
+            el.setAttribute('role', 'button');
+            el.setAttribute('tabindex', '0');
+            el.setAttribute('aria-label', 'Play video: ' + title + ' (loads from YouTube)');
+            el.addEventListener('keydown', function(e) {
+                if (e.target !== el || (e.key !== 'Enter' && e.key !== ' ')) return;
+                e.preventDefault();
+                el.click();
+            });
 
             el.addEventListener('click', function onClick() {
                 el.removeEventListener('click', onClick);
                 el.style.cursor = 'default';
-                el.style.backgroundImage = 'none';
-                el.innerHTML = '<iframe src="https://www.youtube.com/embed/' + videoId + '?autoplay=1" title="' + title + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 8px;"></iframe>';
+                ['role', 'tabindex', 'aria-label'].forEach(function(a) { el.removeAttribute(a); });
+                el.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1" title="' + title + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 8px;"></iframe>';
             });
         });
 

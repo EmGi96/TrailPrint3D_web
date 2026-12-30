@@ -15,20 +15,78 @@ page_styles: legal
         <h1>Attribution</h1>
         <p class="attr-intro">TrailPrint3D relies on several open data sources and third-party services to generate terrain and map data. This page lists those sources and the terms under which their data is used.</p>
 
+        <h2>Map &amp; Geographic Data</h2>
+
+        <div class="attr-card">
+            <a class="attr-card-link" href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">overturemaps.org ↗</a>
+            <span class="attr-card-name">Overture Maps</span>
+            <span class="attr-card-desc">Default source of map elements in the web app: roads, water, buildings, forests, ski slopes and more. The data comes from our own map server, which holds a changed copy made from Overture Maps and OpenStreetMap data: cut into regions, simplified and sorted by element. This copy is available under the same license. Write to us if you want to know how it was made (contact in the <a href="/impressum.html">Impressum</a>).</span>
+            <span class="attr-card-license">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, Overture Maps Foundation — <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL)</a>. <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">All of Overture's sources</a></span>
+        </div>
+
+        <div class="attr-card">
+            <a class="attr-card-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org ↗</a>
+            <span class="attr-card-name">OpenStreetMap</span>
+            <span class="attr-card-desc">Background map, and source of map elements such as water, forests, buildings and roads in the Blender add-on, and in the web app when it is selected or Overture is not available. This data is loaded through the Overpass API. Place search uses Nominatim, which also runs on OpenStreetMap data. The place lists on this website (such as ski resorts, islands and race tracks) contain OpenStreetMap and Overture data and are available under the ODbL too.</span>
+            <span class="attr-card-license">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> — <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL)</a></span>
+        </div>
+
+        <div class="attr-card">
+            <a class="attr-card-link" href="https://opentopomap.org/about" target="_blank" rel="noopener">opentopomap.org ↗</a>
+            <span class="attr-card-name">OpenTopoMap</span>
+            <span class="attr-card-desc">Topographic background map you can choose when selecting an area.</span>
+            <span class="attr-card-license">Map data: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, SRTM — map style: © OpenTopoMap (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC-BY-SA</a>)</span>
+        </div>
+
+        <div class="attr-card">
+            <a class="attr-card-link" href="https://esa-worldcover.org/en" target="_blank" rel="noopener">esa-worldcover.org ↗</a>
+            <span class="attr-card-name">ESA WorldCover</span>
+            <span class="attr-card-desc">Global 10m land-cover dataset available as an element source. It colors the terrain by land cover (forest, water, farmland, urban areas and more). Produced by the European Space Agency and partners from Sentinel-1 and Sentinel-2 satellite imagery. The web app loads it from the Microsoft Planetary Computer.</span>
+            <span class="attr-card-license">© ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+        </div>
+
+        <div class="attr-card">
+            <a class="attr-card-link" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">naturalearthdata.com ↗</a>
+            <span class="attr-card-name">Natural Earth</span>
+            <span class="attr-card-desc">Coastlines and borders of the globes on this website, and the Germany border that comes with the add-on.</span>
+            <span class="attr-card-license">Public domain</span>
+        </div>
+
         <h2>Elevation Data</h2>
 
         <div class="attr-card">
-            <a class="attr-card-link" href="https://www.opentopodata.org/" target="_blank" rel="noopener">opentopodata.org ↗</a>
-            <span class="attr-card-name">OpenTopoData</span>
-            <span class="attr-card-desc">Used as the primary elevation API. Provides access to multiple elevation datasets including SRTM, EU-DEM, and NZ-DEM. TrailPrint3D queries OpenTopoData to retrieve terrain height values along and around the loaded GPX route.</span>
-            <span class="attr-card-license">Open-source project — MIT License</span>
+            <a class="attr-card-link" href="https://mapterhorn.com/attribution/" target="_blank" rel="noopener">mapterhorn.com ↗</a>
+            <span class="attr-card-name">Mapterhorn</span>
+            <span class="attr-card-desc">Default elevation source in the web app and the add-on. It combines the global Copernicus DEM with detailed national and regional elevation data from many public providers.</span>
+            <span class="attr-card-license">© Mapterhorn and its data sources — <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noopener">full list of sources and licenses</a></span>
+        </div>
+
+        <div class="attr-card">
+            <a class="attr-card-link" href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf" target="_blank" rel="noopener">License (PDF) ↗</a>
+            <span class="attr-card-name">Copernicus DEM GLO-30</span>
+            <span class="attr-card-desc">Global elevation data, used through Mapterhorn. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</span>
+            <span class="attr-card-license">Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</span>
         </div>
 
         <div class="attr-card">
             <a class="attr-card-link" href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Open Data ↗</a>
             <span class="attr-card-name">Terrain Tiles (Tilezen / Mapzen)</span>
-            <span class="attr-card-desc">Used as an alternative elevation data source. Terrain Tiles provide global elevation data derived from multiple public-domain sources including SRTM, GMTED2010, and ETOPO1.</span>
-            <span class="attr-card-license">Mixed licensing — a global mosaic of public-domain, Creative Commons, and separately copyrighted regional sources (e.g. Australia, UK, Canada, Norway). Review the current terms for your area yourself before relying on this.</span>
+            <span class="attr-card-desc">Alternative elevation source: a global mosaic made from many public sources, including SRTM, GMTED2010 and ETOPO1.</span>
+            <span class="attr-card-license">Public-domain, Creative Commons and separately copyrighted regional sources — <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">required credits of all sources</a>. Check the terms for your area before relying on this</span>
+        </div>
+
+        <div class="attr-card">
+            <a class="attr-card-link" href="https://opentopography.org/" target="_blank" rel="noopener">opentopography.org ↗</a>
+            <span class="attr-card-name">OpenTopography</span>
+            <span class="attr-card-desc">Optional elevation source, used only if you select it and enter your own API key.</span>
+            <span class="attr-card-license">Terms depend on the dataset you choose</span>
+        </div>
+
+        <div class="attr-card">
+            <a class="attr-card-link" href="https://www.opentopodata.org/" target="_blank" rel="noopener">opentopodata.org ↗</a>
+            <span class="attr-card-name">OpenTopoData</span>
+            <span class="attr-card-desc">Optional elevation source in the Blender add-on. Provides access to several datasets, including the three below.</span>
+            <span class="attr-card-license">Open-source project — MIT License</span>
         </div>
 
         <div class="attr-card">
@@ -52,29 +110,6 @@ page_styles: legal
             <span class="attr-card-license">Creative Commons Attribution 4.0 — © Land Information New Zealand</span>
         </div>
 
-        <div class="attr-card">
-            <a class="attr-card-link" href="https://mapterhorn.com/" target="_blank" rel="noopener">mapterhorn.com ↗</a>
-            <span class="attr-card-name">Mapterhorn</span>
-            <span class="attr-card-desc">Open terrain tile service used as an elevation data source. Provides global Terrarium-encoded terrain tiles derived from ESA's Copernicus GLO-30 DEM, with high-resolution coverage for parts of Europe.</span>
-            <span class="attr-card-license">Open-source project — terrain data based on Copernicus DEM (free use with attribution)</span>
-        </div>
-
-        <h2>Map &amp; Geographic Data</h2>
-
-        <div class="attr-card">
-            <a class="attr-card-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org ↗</a>
-            <span class="attr-card-name">OpenStreetMap</span>
-            <span class="attr-card-desc">Used to generate environmental elements around the route — including water bodies, forests, urban areas, buildings, and roads. TrailPrint3D fetches OSM data via the Overpass API to place these features on the 3D map.</span>
-            <span class="attr-card-license">© OpenStreetMap contributors — Open Database License (ODbL)</span>
-        </div>
-
-        <div class="attr-card">
-            <a class="attr-card-link" href="https://esa-worldcover.org/en" target="_blank" rel="noopener">esa-worldcover.org ↗</a>
-            <span class="attr-card-name">ESA WorldCover</span>
-            <span class="attr-card-desc">Global 10m land-cover dataset available as an element source — colors the terrain from land-cover classification (forest, water, farmland, urban areas, and more) instead of individual OSM element toggles. Produced by the European Space Agency and partners from Sentinel-1 and Sentinel-2 satellite imagery.</span>
-            <span class="attr-card-license">Creative Commons Attribution 4.0 — © ESA WorldCover project</span>
-        </div>
-
         <h2>Landmarks</h2>
 
         <p class="attr-intro">The landmark models in the web app are our own work. Some of their dimensions were read from the open data sources below. The data was changed and simplified.</p>
@@ -82,32 +117,52 @@ page_styles: legal
         <div class="attr-card">
             <ul class="attr-list">
                 <li>© OpenStreetMap contributors — <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Open Database License (ODbL)</a></li>
-                <li>U.S. Geological Survey, 3D Elevation Program (public domain)</li>
-                <li>IGN France, LiDAR HD and BD ORTHO — Licence Ouverte / Open Licence 2.0</li>
-                <li>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>: © Environment Agency copyright and/or database right 2022. All rights reserved. Also Scottish Government, Natural Resources Wales / Welsh Government and OpenDataNI</li>
-                <li>Obra derivada de PNOA, MDS05 y MDT05, CC-BY 4.0 <a href="https://www.scne.es/" target="_blank" rel="noopener">scne.es</a> — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
-                <li>Institut Cartogràfic i Geològic de Catalunya — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
-                <li>Bundesamt für Eich- und Vermessungswesen (BEV), Austria — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
-                <li>Datenquelle: Stadt Wien – data.wien.gv.at — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>Microsoft Global ML Building Footprints — <a href="https://cdla.dev/permissive-2-0/" target="_blank" rel="noopener">CDLA-Permissive-2.0</a></li>
+                <li>U.S. Geological Survey, 3D Elevation Program (public domain). NOAA, USDA NAIP, NC OneMap and MassGIS</li>
+                <li>IGN France: Source: IGN, LiDAR HD, height models and BD ORTHO, read December 2026 — <a href="https://github.com/etalab/licence-ouverte/blob/master/LO.md" target="_blank" rel="noopener">Licence Ouverte / Open Licence 2.0</a></li>
+                <li>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>: © Environment Agency copyright and/or database right 2022. All rights reserved. Contains Welsh Government data, © Crown copyright, and Natural Resources Wales data. Contains OS data © Crown copyright and database right 2026. Contains Historic Environment Scotland data © Historic Environment Scotland - Scottish Charity No. SC045925 © Crown copyright and database right 2017</li>
+                <li>Scottish lidar, <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>: Crown copyright Scottish Government, SEPA and Scottish Water (2012). Copyright Scottish Government and SEPA (2014). Crown copyright Scottish Government, SEPA and Fugro (2020). Crown copyright Scottish Government and Fugro (2020), (2021) and (2022)</li>
+                <li>Belfast City LIDAR is provided by the Department for Infrastructure (Rivers) with the permission of the copyright owner, Cyient Europe Limited, and licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. Also OpenDataNI</li>
+                <li>Copyright Government of Ireland. Geological Survey Ireland, New York University, Office of Public Works — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>Obra derivada de PNOA, MDS y MDT, CC BY 4.0 <a href="https://www.scne.es/" target="_blank" rel="noopener">scne.es</a> — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>© Institut Cartogràfic i Geològic de Catalunya — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>Fonte: Direção-Geral do Território (DGT), Portugal, changed — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
                 <li>Bayerische Vermessungsverwaltung – www.geodaten.bayern.de — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, Daten geändert</li>
                 <li>Datenquelle: LGL, www.lgl-bw.de, <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>, Daten geändert</li>
                 <li>Quelle: GeoSN, <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>, Daten geändert</li>
                 <li>©GeoBasis-DE / LVermGeoRP 2026, <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>, www.lvermgeo.rlp.de [Daten bearbeitet]</li>
-                <li>GeoBasis-DE / LVermGeo LSA, GeoBasis-DE / LGB, Freie und Hansestadt Hamburg (LGV) — <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>, Daten geändert</li>
-                <li>LGLN and GeoBasis-DE / LVermGeo SH — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, Daten geändert</li>
-                <li>Geobasis NRW — dl-de/zero-2-0</li>
-                <li>Federal Office of Topography swisstopo</li>
-                <li>Head Office of Geodesy and Cartography (GUGiK), Poland</li>
+                <li>© GeoBasis-DE / LVermGeo ST, © GeoBasis-DE/LGB, and Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (LGV) — <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>, Daten geändert</li>
+                <li>© GDI-Th, <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>, Daten geändert</li>
+                <li>© GeoBasis-DE/LGLN 2026 and © GeoBasis-DE/LVermGeo SH — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, Daten geändert</li>
+                <li>Geobasis NRW — <a href="https://www.govdata.de/dl-de/zero-2-0" target="_blank" rel="noopener">dl-de/zero-2-0</a>. <a href="https://hvbg.hessen.de/open-data" target="_blank" rel="noopener">Hessische Verwaltung für Bodenmanagement und Geoinformation</a></li>
+                <li>© Bundesamt für Eich- und Vermessungswesen (BEV), Austria — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>Datenquelle: Stadt Wien – data.wien.gv.at — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>Datenquelle: <a href="https://basemap.at" target="_blank" rel="noopener">basemap.at</a> — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>Federal Office of Topography swisstopo — <a href="https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices" target="_blank" rel="noopener">terms of use</a></li>
+                <li>Source: Digitaal Vlaanderen — <a href="https://data.vlaanderen.be/doc/licentie/modellicentie-gratis-hergebruik/v1.0" target="_blank" rel="noopener">Modellicentie voor gratis hergebruik v1.0</a>. Paradigm Brussels, UrbIS — <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></li>
+                <li>Source : Service public de Wallonie (SPW) - <a href="https://geodata.wallonie.be/id/5a4c28fe-d30c-493e-861e-a80ebc703b64" target="_blank" rel="noopener">Relief de la Wallonie, MNS and MNT 2021-2022</a> — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>AHN, Netherlands — <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>; aerial picture via PDOK — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li><a href="https://www.kartverket.no" target="_blank" rel="noopener">©Kartverket</a>, Norway — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>Contains data from the National Land Survey of Finland, laser scanning data 2009, 2011 and 2015. City of Helsinki — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>Elevation data 2018: Republic of Estonia Land and Spatial Development Board — <a href="https://geoportaal.maaruum.ee/opendata-licence" target="_blank" rel="noopener">open data licence</a></li>
+                <li>Latvian Geospatial Information Agency (LĢIA) — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Vilnius city, Lithuania</li>
+                <li>Source: GUGiK, geoportal.gov.pl, Poland — <a href="https://www.geoportal.gov.pl/en/data/digital-surface-model-dsm/" target="_blank" rel="noopener">terms</a></li>
                 <li>Czech Office for Surveying, Mapping and Cadastre (ČÚZK) — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
-                <li>AHN and PDOK, Netherlands. Digitaal Vlaanderen, Paradigm Brussels (UrbIS) and Service public de Wallonie, Belgium</li>
-                <li>Contains information licensed under the Open Government Licence – Canada (Natural Resources Canada)</li>
-                <li>Kartverket, Norway. National Land Survey of Finland and City of Helsinki — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
-                <li>Geospatial Information Authority of Japan (GSI). Project PLATEAU (MLIT) — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
-                <li>Direção-Geral do Território, Portugal. Geological Survey Ireland — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
-                <li>Toitū Te Whenua LINZ, New Zealand — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. City of Melbourne and City of Adelaide — CC BY</li>
-                <li>Slovenian Environment Agency (ARSO). ÚGKK SR, Slovakia. Land and Spatial Development Board, Estonia. LGIA, Latvia. Vilnius city, Lithuania</li>
-                <li>Comune di Milano, Comune di Bologna and Regione Emilia-Romagna, Italy — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Regione Toscana. Città di Torino. Geoportale Nazionale, Ministero dell'Ambiente — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
-                <li>Gobierno de la Ciudad de Buenos Aires — CC BY 2.5 AR. Prefeitura de São Paulo (GeoSampa)</li>
+                <li>© ÚGKK SR, Slovakia. <a href="https://www.skgeodesy.sk/geoportal-en/zbgis/orthophotomosaic" target="_blank" rel="noopener">© GKÚ Bratislava, NLC</a> — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>Slovenian Environment Agency (ARSO), laser scanning of Slovenia, point cloud GKOT — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>Geoportale Nazionale, Ministero dell'Ambiente e della Sicurezza Energetica, Italy — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>© Agenzia delle Entrate, Cartografia Catastale, Italy, changed — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>Regione Toscana, <a href="https://www502.regione.toscana.it/geoscopio/geometa/html/r_toscan_c5c907bf-50cc-4a76-8787-abc547509c8d.htm" target="_blank" rel="noopener">DSM 2021</a> — CC BY</li>
+                <li>Regione Siciliana, SITR. © Regione Lombardia, Database Geo-Topografico (DBGT), changed. <a href="https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:da9b12ba-866a-4f0f-8704-5b7b753e4f15" target="_blank" rel="noopener">© Regione Piemonte, BDTRE 2026 and orthophoto ICE 2009–2011</a>, changed — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li><a href="https://dati.lazio.it/dataset/2014-carta-tecnica-regionale-numerica-scala-1-5-000-provincia-di-roma" target="_blank" rel="noopener">Regione Lazio, Carta Tecnica Regionale Numerica 1:5.000 (2014), Provincia di Roma</a>. Comune di Milano. Comune di Bologna. <a href="https://dati.emilia-romagna.it/dataset/r_emiro_dbtr_uvl_gpg" target="_blank" rel="noopener">Regione Emilia-Romagna, DBTR</a> — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Città di Torino</li>
+                <li>Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada" target="_blank" rel="noopener">Open Government Licence – Canada</a> (Natural Resources Canada)</li>
+                <li>Gobierno de la Ciudad de Buenos Aires — <a href="https://creativecommons.org/licenses/by/2.5/ar/" target="_blank" rel="noopener">CC BY 2.5 AR</a>. Prefeitura de São Paulo (GeoSampa)</li>
+                <li>Intendencia de Montevideo, <a href="https://catalogodatos.gub.uy/dataset/intendencia-montevideo-modelo-digital-de-superficie-2024" target="_blank" rel="noopener">Modelo Digital de Superficie 2024</a>, Licencia de Datos Abiertos – Uruguay; data simplified</li>
+                <li>Source: <a href="https://maps.gsi.go.jp/" target="_blank" rel="noopener">GSI website</a>, edited — <a href="https://www.gsi.go.jp/ENGLISH/page_e30286.html" target="_blank" rel="noopener">Public Data License 1.0</a></li>
+                <li>出典：国土交通省 PLATEAUウェブサイト（<a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">https://www.mlit.go.jp/plateau/</a>）を加工して作成. Data © City of Osaka and City of Kyoto — <a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0" target="_blank" rel="noopener">Public Data License 1.0</a></li>
+                <li>© Hyogo Prefecture. Tokyo Metropolitan Government, Digital Twin project — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>Contains data sourced from the LINZ Data Service licensed for reuse under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+                <li>© City of Adelaide and City of Melbourne — CC BY</li>
             </ul>
         </div>
 
@@ -118,6 +173,27 @@ page_styles: legal
             <span class="attr-card-name">Blender</span>
             <span class="attr-card-desc">TrailPrint3D is a Blender add-on and requires Blender (version 5.1 or higher) to run. Blender is a free and open-source 3D creation suite developed by the Blender Foundation.</span>
             <span class="attr-card-license">GNU General Public License v2+ (Blender itself)</span>
+        </div>
+
+        <div class="attr-card">
+            <a class="attr-card-link" href="https://pictogrammers.com/library/mdi/" target="_blank" rel="noopener">pictogrammers.com ↗</a>
+            <span class="attr-card-name">Material Design Icons</span>
+            <span class="attr-card-desc">Icons you can put into texts on the map, by Pictogrammers.</span>
+            <span class="attr-card-license">Pictogrammers Free License (Apache 2.0 / SIL OFL)</span>
+        </div>
+
+        <div class="attr-card">
+            <a class="attr-card-link" href="https://leafletjs.com/" target="_blank" rel="noopener">leafletjs.com ↗</a>
+            <span class="attr-card-name">Leaflet and three.js</span>
+            <span class="attr-card-desc">Leaflet and Leaflet.draw show the 2D maps, <a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> shows the 3D models in your browser.</span>
+            <span class="attr-card-license">Leaflet: BSD 2-Clause — Leaflet.draw and three.js: MIT License</span>
+        </div>
+
+        <div class="attr-card">
+            <a class="attr-card-link" href="https://github.com/rsms/inter" target="_blank" rel="noopener">github.com ↗</a>
+            <span class="attr-card-name">Inter and Space Grotesk</span>
+            <span class="attr-card-desc">Fonts of this website, by The Inter Project Authors and <a href="https://github.com/floriankarsten/space-grotesk" target="_blank" rel="noopener">The Space Grotesk Project Authors</a>.</span>
+            <span class="attr-card-license">SIL Open Font License 1.1 — <a href="/fonts/inter-license.txt">Inter</a>, <a href="/fonts/space-grotesk-license.txt">Space Grotesk</a></span>
         </div>
 
     </main>
