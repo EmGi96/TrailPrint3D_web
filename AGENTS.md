@@ -257,7 +257,11 @@ copy too.
   one (e.g. the single-open-at-a-time + shareable URL-hash behavior).
 - Analytics (GA4, `G-YMJ4P3S5R6`) only loads after explicit cookie consent —
   don't add tracking scripts that bypass the consent gate in
-  `_layouts/default.html`.
+  `_layouts/default.html`. "Cookie settings" in the footer reopens the banner;
+  withdrawing deletes the Analytics cookies and reloads.
+- Don't load fonts, pictures or videos from other companies' servers before a
+  click. Fonts are in `fonts/`. If a page contacts a new service, add it to
+  `privacy-policy.html` and update its date.
 - No test suite. Verify HTML/CSS/JS changes by opening the page directly and
   exercising the interaction (accordions, dropdowns, cookie banner), and
   check the mobile breakpoint in the relevant `styles-*.html` file
