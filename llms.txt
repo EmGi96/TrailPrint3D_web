@@ -18,6 +18,7 @@ A Premium tier (via Patreon subscription) adds: multi-GPX "MultiGeneration" maps
 - [Islands](https://trailprint3d.com/islands.html): searchable list of 545 islands with area, highest point and a 3D picture of each
 - [Famous Mountains](https://trailprint3d.com/mountains.html): searchable list of 340 famous mountains with height, place and a 3D relief picture of each
 - [National Parks](https://trailprint3d.com/national-parks.html): searchable list of 198 national parks with 267 print spots and a 3D picture of each
+- [3D Printed City Maps](https://trailprint3d.com/3d-printed-city-maps): how to make a printable map of any city, how large an area to choose, and printed examples
 - [Filaments](https://trailprint3d.com/filaments.html): recommended filaments for printing terrain maps
 - [Changelog](https://trailprint3d.com/changelog.html): full version history of the web app and the Blender add-on
 - [Attribution](https://trailprint3d.com/attribution.html): third-party data sources and licensing terms (OpenStreetMap, elevation providers, etc.)
