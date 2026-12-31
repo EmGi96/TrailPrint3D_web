@@ -19,7 +19,7 @@ coverage_order: 70
 
         <figure class="guide-figure">
             <img src="/images/examples/Dresden.webp" alt="Hexagonal 3D printed city map of Dresden with buildings, trees, white roads and the river Elbe" width="1600" height="1067" decoding="async">
-            <figcaption>Dresden's old town on the Elbe, printed with white roads. <a href="https://app.trailprint3d.com/#map=VY7NbsIwEITfZc8WIiQmkm89cKwqQdtL1cPibMDI2JG9CWkR716H_Ei9zcxqv5k7dKAyAfGMDYGCM_V48g4EHH0P6ktmq_V2vcnFIApZliLLV2WxLfKn2OSy_BYQPCOb9KbWCWV-EymTSTaBamJ9BsWhJQGdodsElSMglyKTiRCJ2bhTBHUHsnQlxwffBj1sevvc7d8_9rs0Kmq0tLPUTXXZQwBWHTpN1fh6eMWLDy-aTUdz7ZAa9z99iLnn2Vn7QJHnhxsyhdkEj1WczbE1thqHjsEpELnYoF7aok4RqBptHO4WtRlgk6eeA8bFasM_i6kxXC26agmuvnWMxk1B2qy99WFYnHQCGQvKtdY-_gA" target="_blank" rel="noopener">Open Dresden in the app</a></figcaption>
+            <figcaption>Dresden's old town on the Elbe, printed with white roads. <a href="https://app.trailprint3d.com/#map=bVFNU8IwEP0vOWcYWqhgb-rgeHFkCnpxPCzJtl0NCZOkBWT47wZqi2O57b4372OTA6tZGnHmStggS1mJOyiMZpytzI6l70k0GCa3kyk_DeObOObRaDAZJ5NmiMfx9IMzazx4CrJ0GKzoOzhFSRg3FnP0omSptxVyVhNuW9PR2WCU8CgJDg69J104lh4YKlyj9gtTWXHq9PI2y5av2SyUcgIUzhTWv3HRkTOQNWiBspEunqgot7B3d8JTjW1yIJ7h09g-SvoKmqEjGToQqB43R4nOWwLdlwGpkN3DF2hrEtjiOSjXEI_G-D-CC_GwFwrvLUl1RbW0IL768Bx82UczEPg_4sjbRz4_eG5suKjtuwWPtl2sAenaZVWRks0vNUBhEbXbgOiOdSJAXXyhQNDJrK2z8xZctwry-27Jwa4VaNkBa1NpD6QvnYVRxp4ahzkYkWKprpQ6_gA" target="_blank" rel="noopener">Open Dresden in the app</a></figcaption>
         </figure>
 
         <div class="guide-answer">
@@ -29,30 +29,38 @@ coverage_order: 70
         <h2>How to make a 3D printed city map</h2>
         <ol class="guide-steps">
             <li><strong>Find your city.</strong> Open <a href="https://app.trailprint3d.com" target="_blank" rel="noopener">the app</a> and search for the city, or type in coordinates.</li>
-            <li><strong>Draw the area.</strong> Choose a hexagon, square, circle, octagon or rectangle, click the pencil and drag over the part you want. Start with one or two kilometers around a place you know.</li>
+            <li><strong>Draw the area.</strong> Choose a hexagon, square, circle, octagon or rectangle, click the pencil and drag over the part you want. Keep the <a href="#scale">scale</a> between 1:2,500 and 1:10,000.</li>
             <li><strong>Set the size.</strong> <strong>Size (mm)</strong> is how wide the finished print will be. It has to fit on your print bed.</li>
-            <li><strong>Turn on the city.</strong> Under <strong>Map Elements</strong>, switch on Buildings, Roads, Water, Forest and Greenspace.</li>
+            <li><strong>Turn on the city.</strong> Under <strong>Map Elements</strong>, switch on Buildings, Roads, Water, Forest and Greenspace. Then choose <a href="#roads">which roads</a> to show.</li>
             <li><strong>Generate and export.</strong> Check the 3D preview, then download a 3MF with the colors already separated, or an STL for a single color.</li>
         </ol>
 
-        <h2>How much of the city should you choose?</h2>
-        <p>This decides more than any other setting how your map will look. The larger the area, the smaller each house. A normal 0.4&nbsp;mm nozzle can't print walls much thinner than its own line, so small houses disappear first. This is what a 10&nbsp;meter wide house becomes on a map that is 150&nbsp;mm wide:</p>
+        <h2 id="scale">The right scale: 1:2,500 to 1:10,000</h2>
+        <p>The scale decides more than any other setting how your city map will look. Stay between <strong>1:2,500</strong> and <strong>1:10,000</strong>. Past 1:10,000, the buildings get too small and are hard to print. The app shows the scale next to the width while you draw. Hold <strong>Ctrl</strong> to snap to a round scale, or click the scale to type one in.</p>
         <div class="guide-table">
             <table>
-                <thead><tr><th>Area width</th><th>10 m house</th><th>Good for</th></tr></thead>
+                <thead><tr><th>Scale</th><th>Area on a 150 mm map</th><th>Area on a 250 mm map</th><th>10 m wide house</th></tr></thead>
                 <tbody>
-                    <tr><td>1 km</td><td>1.5 mm</td><td>One district, every house visible</td></tr>
-                    <tr><td>2 km</td><td>0.75 mm</td><td>An old town or city center</td></tr>
-                    <tr><td>4 km</td><td>0.4 mm</td><td>City blocks and large buildings</td></tr>
-                    <tr><td>5 km or more</td><td>0.3 mm or less</td><td>Streets, rivers and parks rather than houses</td></tr>
+                    <tr><td>1:2,500</td><td>375 m</td><td>625 m</td><td>4 mm</td></tr>
+                    <tr><td>1:5,000</td><td>750 m</td><td>1.25 km</td><td>2 mm</td></tr>
+                    <tr><td>1:7,500</td><td>1.1 km</td><td>1.9 km</td><td>1.3 mm</td></tr>
+                    <tr><td>1:10,000</td><td>1.5 km</td><td>2.5 km</td><td>1 mm</td></tr>
                 </tbody>
             </table>
         </div>
-        <p>Want a larger area with the same detail? Print it larger. The app adds buildings on maps up to 15&nbsp;km across. For wall-sized cities, the Multi Tile generator <span class="guide-premium">Premium</span> splits one map into tiles that you print one by one.</p>
+        <p>To show more of the city, print a larger map instead of a smaller scale. For wall-sized cities, the Multi Tile generator <span class="guide-premium">Premium</span> splits one map into tiles that you print one by one.</p>
+
+        <h2 id="roads">Which roads to turn on</h2>
+        <p>The app draws every kind of road equally wide, so a footpath takes up as much space as a main road. With all of them on, the gaps between the buildings fill up. For a city map, choose these under Roads:</p>
+        <ul>
+            <li><strong>Turn on:</strong> Highways, Major roads, Minor roads, Residential and Pedestrian streets. Add Railways if you want the tracks on the map.</li>
+            <li><strong>Only for close-ups, about 1:2,500 to 1:5,000:</strong> Service roads, which are mostly driveways, alleys and parking lots.</li>
+            <li><strong>Leave off:</strong> Footways, Cycle &amp; bridle paths, Tracks and Trails.</li>
+        </ul>
 
         <figure class="guide-figure">
             <img src="/images/examples/Heilbronn.webp" alt="Hexagonal 3D printed city map of Heilbronn with buildings, trees, dark roads and the river Neckar" width="1600" height="1067" loading="lazy" decoding="async">
-            <figcaption>Heilbronn on the Neckar. Dark roads make the city blocks stand out. <a href="https://app.trailprint3d.com/#map=VY7NbsIwEITfZc8WIgl_8a0HjlUlaHupelicTXBlbGRvAi3i3Ws3OFJPnhlrv5kbDCALAeGIZwIJR7pi5ywIOLgryI9FPSsWdbURSVTrVSnqWVmu6iq983q-_hTgHSPreCTnEaR_IqdYRnn21BKrI0j2PQkYNF0yslomQLERxTISAjFr2wWQNyBDJ7K8d71XadHL-3b3-rbbxklBoaGtoeFRV9wFYDOgVdSMp_tn_HL-SbEeKNemVNv_6V3knr_O1nkKnA8uyOSz8Q6bkM2h16YZh45B54lsOKOa2oKKEcgWTUj_BpVOsIenK3sMk1WavyfToj8ZtM0UnFxvGbV9BHGzcsb5tDjqCNIGpO2Nuf8C" target="_blank" rel="noopener">Open Heilbronn in the app</a></figcaption>
+            <figcaption>Heilbronn on the Neckar. Dark roads make the city blocks stand out. <a href="https://app.trailprint3d.com/#map=bVFLT8MwDP4vOUdo3bu9ARrigpi6wQVx8BK3NWTJlKTdxrT_Tkpph-hOsT_re9g5sYolEWeugB2yhBV4gNxoxtnGHFjyNo5vonE8mvO6GM2mQx7fDIfTeFS_g3gwe-fMGg-eAikZBCH6CjrRJJQ7ixl6UbDE2xI5qwj3reRoUgtEcx5NgoJD70nnjiUnhgq3qP3KlFbUiZ5fF-n6JV2ESE6AwoXC6tcuOnMGsgItUDbU1SPlxR6O7lZ4qrB1DoMn-DC2j5K-gqboSIYMBKo3W6JE5y2B7tOAVPDu4Su0FQls8QyUawYPxvg_hMvg_igU3lmS6gprbUF89uEl-KKPpiDwv8WZt0f-OXhmbNiozbsHj7ZtrAHp2mZTkpLNLzVAbhG124HolnUiQJ19rkBQLdbGOXgLrmsF-WPXZGC3CrTsgK0ptQfSl8zCKGPrxKEOQqRYokulzt8" target="_blank" rel="noopener">Open Heilbronn in the app</a></figcaption>
         </figure>
 
         <h2>What's on the map</h2>
@@ -67,14 +75,14 @@ coverage_order: 70
 
         <figure class="guide-figure">
             <img src="/images/examples/Vatikanstadt.webp" alt="Hexagonal 3D printed city map of Vatican City with St. Peter's Basilica, St. Peter's Square and the Vatican Gardens" width="1600" height="1067" loading="lazy" decoding="async">
-            <figcaption>Vatican City with St. Peter's Basilica, the square and the gardens. <a href="https://app.trailprint3d.com/#map=VY7NboMwEITfZc9WBClE4FsPHKtKSdtL1cPGLMSVY0f2QmijvHtN-JF6m5nVfjM36EGmAsIJLwQSTjRg6ywIOLoB5GeWbsqkzAsRRVHukq1It5ts95TkD5FlZf4lwDtG1vFNJhGlfyMpzaO8eGqI1Qkk-44E9JquC3RbPAh5JtIREYhZ2zaAvAEZOpPlg-u8Gke9flT7t_d9FVcFhYYqQ_3cl94FYN2jVVRPr4cX_Hb-WbHuaekdU23_p3ex9Dw6G-cp8PJwRSa_GO-wDos5dtrU09ApaD2RDRdUa1tQMQLZoAnj3aDSI2z2NLDHsFql-Wc1DfqzQVuvwdl1llHbOYiblTPOj4ujjiBtQNrOmPsf" target="_blank" rel="noopener">Open Vatican City in the app</a></figcaption>
+            <figcaption>Vatican City with St. Peter's Basilica, the square and the gardens. <a href="https://app.trailprint3d.com/#map=bVHLTsMwEPwXny2UlKRqcgNUxAVRpYUL4rB1NsmCa1e2k7ZU_XechqSI9LY7o3msfWQNS0PObAVbZCmrcA-lVoyztd6z9D0Kb5IgiWfcD7NkGkx4OLmJprdBfB6iKIk_ODPagSMvSwNvRd_eKYz9uDVYoBMVS52pkbOGcNebTmZnhzjiYWth0TlSpWXpkaHEDSq31LURbamXt3m2es3mvpUVIHEusfnNC0-cQd6AEph30uUTldUODvZOOGqwj_bEM3xqM0ZJXUEztJT7DgRyxC0wR-sMgRrLgKTPHuFLNA0J7PECpO2IR63dH8GFeDgIifeGcnlFtTIgvsbwAlw1RjMQ-D_ixPtHPj94oY2_qO-7A4emX4yG3PbLuiaZd7_UAaVBVHYLYjjWCg8N8aUEQa1ZX2fvDNhhFeQOw1KA2UhQ-QBsdK0ckLp0Flpq0zb2szciyVJVS3n6AQ" target="_blank" rel="noopener">Open Vatican City in the app</a></figcaption>
         </figure>
 
         <h2>Printing it in one color or many</h2>
         <ul>
             <li><strong>Multicolor printer:</strong> export a 3MF. Buildings, roads, water and green areas arrive in your slicer as separate colors.</li>
-            <li><strong>Printer without color changing:</strong> use <a href="/howto.html#ht-singlecolor">Single Extruder Mode</a>. The map is split into pieces that you print one color at a time and put together.</li>
             <li><strong>One color only:</strong> export an STL. Buildings and streets still stand out through their height.</li>
+            <li><strong>More colors than your printer has:</strong> with <a href="/howto.html#ht-singlecolor">Single Extruder Mode</a> you can print some elements separately, such as the water or the forest, and put them into the map afterwards. Buildings are always printed together with the map.</li>
         </ul>
         <p>Every setting is explained in the <a href="/howto.html">How To</a>, and more finished prints are in the <a href="/examples.html">examples</a>.</p>
 
