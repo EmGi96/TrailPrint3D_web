@@ -222,6 +222,16 @@
         vertical-align: middle;
     }
 
+    .guide-table { margin: 6px 0 20px; }
+    .guide-table table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+    .guide-table th, .guide-table td {
+        padding: 10px 14px 10px 0;
+        text-align: left;
+        color: var(--text-dim);
+        border-bottom: 1px solid var(--border);
+    }
+    .guide-table th, .guide-table td:first-child { color: var(--text); font-weight: 600; }
+
     @media (max-width: 560px) {
         .guide-wrap { padding: 100px 20px 60px; }
         .guide-wrap h1 { font-size: 1.6rem; }
